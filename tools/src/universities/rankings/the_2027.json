@@ -1,0 +1,750 @@
+{
+ "meta": {
+  "publisher": "泰晤士高等教育（Times Higher Education, THE）",
+  "edition": "世界大学排名 2027",
+  "released": "2026-09-30",
+  "note": "中国内地上榜 102 所。i 是内地位次，n 校名，en 榜单上的英文名，r 是世界排名（前 300 名左右是具体名次，之后是区间，如 326–350、2001+），tie 表示并列，s 是总分（区间排名的只给分数区间）。校名的中文写法按学校自己的写法。",
+  "source": {
+   "publisher": "Times Higher Education",
+   "title": "World University Rankings 2027",
+   "url": "https://www.timeshighereducation.com/world-university-rankings/2027/world-ranking",
+   "date": "2026-09-30",
+   "use": "官方排名页内嵌的全部 2,297 所数据，取 location 为 China 的 102 所"
+  }
+ },
+ "rows": [
+  {
+   "i": 1,
+   "n": "清华大学",
+   "en": "Tsinghua University",
+   "r": "11",
+   "s": "93.9"
+  },
+  {
+   "i": 2,
+   "n": "北京大学",
+   "en": "Peking University",
+   "r": "13",
+   "s": "92.8"
+  },
+  {
+   "i": 3,
+   "n": "浙江大学",
+   "en": "Zhejiang University",
+   "r": "34",
+   "tie": true,
+   "s": "80.9"
+  },
+  {
+   "i": 4,
+   "n": "复旦大学",
+   "en": "Fudan University",
+   "r": "38",
+   "s": "80.2"
+  },
+  {
+   "i": 5,
+   "n": "上海交通大学",
+   "en": "Shanghai Jiao Tong University",
+   "r": "39",
+   "s": "80.0"
+  },
+  {
+   "i": 6,
+   "n": "中国科学技术大学",
+   "en": "University of Science and Technology of China",
+   "r": "51",
+   "tie": true,
+   "s": "76.3"
+  },
+  {
+   "i": 7,
+   "n": "南京大学",
+   "en": "Nanjing University",
+   "r": "59",
+   "s": "75.2"
+  },
+  {
+   "i": 8,
+   "n": "哈尔滨工业大学",
+   "en": "Harbin Institute of Technology",
+   "r": "96",
+   "s": "66.8"
+  },
+  {
+   "i": 9,
+   "n": "武汉大学",
+   "en": "Wuhan University",
+   "r": "121",
+   "tie": true,
+   "s": "65.2"
+  },
+  {
+   "i": 10,
+   "n": "同济大学",
+   "en": "Tongji University",
+   "r": "124",
+   "s": "64.9"
+  },
+  {
+   "i": 11,
+   "n": "北京师范大学",
+   "en": "Beijing Normal University",
+   "r": "125",
+   "s": "64.8"
+  },
+  {
+   "i": 12,
+   "n": "南方科技大学",
+   "en": "Southern University of Science and Technology (SUSTech)",
+   "r": "163",
+   "tie": true,
+   "s": "61.7"
+  },
+  {
+   "i": 13,
+   "n": "南开大学",
+   "en": "Nankai University",
+   "r": "173",
+   "tie": true,
+   "s": "61.2"
+  },
+  {
+   "i": 14,
+   "n": "北京航空航天大学",
+   "en": "Beihang University",
+   "r": "185",
+   "tie": true,
+   "s": "59.9"
+  },
+  {
+   "i": 15,
+   "n": "华中科技大学",
+   "en": "Huazhong University of Science and Technology",
+   "r": "191",
+   "tie": true,
+   "s": "59.8"
+  },
+  {
+   "i": 16,
+   "n": "天津大学",
+   "en": "Tianjin University",
+   "r": "196",
+   "tie": true,
+   "s": "59.4"
+  },
+  {
+   "i": 17,
+   "n": "西安交通大学",
+   "en": "Xi’an Jiaotong University",
+   "r": "196",
+   "tie": true,
+   "s": "59.4"
+  },
+  {
+   "i": 18,
+   "n": "中山大学",
+   "en": "Sun Yat-sen University",
+   "r": "205",
+   "tie": true,
+   "s": "59.1"
+  },
+  {
+   "i": 19,
+   "n": "西北工业大学",
+   "en": "Northwestern Polytechnical University",
+   "r": "224",
+   "tie": true,
+   "s": "58.1"
+  },
+  {
+   "i": 20,
+   "n": "四川大学",
+   "en": "Sichuan University",
+   "r": "224",
+   "tie": true,
+   "s": "58.1"
+  },
+  {
+   "i": 21,
+   "n": "厦门大学",
+   "en": "Xiamen University",
+   "r": "224",
+   "tie": true,
+   "s": "58.1"
+  },
+  {
+   "i": 22,
+   "n": "北京理工大学",
+   "en": "Beijing Institute of Technology",
+   "r": "234",
+   "s": "57.8"
+  },
+  {
+   "i": 23,
+   "n": "华东师范大学",
+   "en": "East China Normal University",
+   "r": "242",
+   "tie": true,
+   "s": "57.3"
+  },
+  {
+   "i": 24,
+   "n": "东南大学",
+   "en": "Southeast University",
+   "r": "247",
+   "tie": true,
+   "s": "57.2"
+  },
+  {
+   "i": 25,
+   "n": "湖南大学",
+   "en": "Hunan University",
+   "r": "263",
+   "tie": true,
+   "s": "56.7"
+  },
+  {
+   "i": 26,
+   "n": "山东大学",
+   "en": "Shandong University",
+   "r": "263",
+   "tie": true,
+   "s": "56.7"
+  },
+  {
+   "i": 27,
+   "n": "华南理工大学",
+   "en": "South China University of Technology",
+   "r": "265",
+   "s": "56.6"
+  },
+  {
+   "i": 28,
+   "n": "中南大学",
+   "en": "Central South University",
+   "r": "277",
+   "tie": true,
+   "s": "55.9"
+  },
+  {
+   "i": 29,
+   "n": "南方医科大学",
+   "en": "Southern Medical University",
+   "r": "284",
+   "tie": true,
+   "s": "55.6"
+  },
+  {
+   "i": 30,
+   "n": "大连理工大学",
+   "en": "Dalian University of Technology",
+   "r": "326–350",
+   "s": "52.3–53.3"
+  },
+  {
+   "i": 31,
+   "n": "深圳大学",
+   "en": "Shenzhen University",
+   "r": "351–375",
+   "s": "51.6–52.2"
+  },
+  {
+   "i": 32,
+   "n": "电子科技大学",
+   "en": "University of Electronic Science and Technology of China",
+   "r": "351–375",
+   "s": "51.6–52.2"
+  },
+  {
+   "i": 33,
+   "n": "重庆大学",
+   "en": "Chongqing University",
+   "r": "376–400",
+   "s": "50.5–51.5"
+  },
+  {
+   "i": 34,
+   "n": "吉林大学",
+   "en": "Jilin University",
+   "r": "376–400",
+   "s": "50.5–51.5"
+  },
+  {
+   "i": 35,
+   "n": "东华大学",
+   "en": "Donghua University",
+   "r": "451–500",
+   "s": "47.4–48.7"
+  },
+  {
+   "i": 36,
+   "n": "东北大学",
+   "en": "Northeastern University, China",
+   "r": "451–500",
+   "s": "47.4–48.7"
+  },
+  {
+   "i": 37,
+   "n": "中国石油大学(北京)",
+   "en": "China University of Petroleum, Beijing",
+   "r": "501–550",
+   "s": "46.0–47.3"
+  },
+  {
+   "i": 38,
+   "n": "江苏大学",
+   "en": "Jiangsu University",
+   "r": "501–550",
+   "s": "46.0–47.3"
+  },
+  {
+   "i": 39,
+   "n": "暨南大学",
+   "en": "Jinan University (China)",
+   "r": "501–550",
+   "s": "46.0–47.3"
+  },
+  {
+   "i": 40,
+   "n": "上海大学",
+   "en": "Shanghai University",
+   "r": "501–550",
+   "s": "46.0–47.3"
+  },
+  {
+   "i": 41,
+   "n": "浙江工业大学",
+   "en": "Zhejiang University of Technology",
+   "r": "501–550",
+   "s": "46.0–47.3"
+  },
+  {
+   "i": 42,
+   "n": "北京化工大学",
+   "en": "Beijing University of Chemical Technology",
+   "r": "551–600",
+   "s": "44.5–45.9"
+  },
+  {
+   "i": 43,
+   "n": "华东理工大学",
+   "en": "East China University of Science and Technology",
+   "r": "551–600",
+   "s": "44.5–45.9"
+  },
+  {
+   "i": 44,
+   "n": "南京理工大学",
+   "en": "Nanjing University of Science and Technology (NJUST)",
+   "r": "551–600",
+   "s": "44.5–45.9"
+  },
+  {
+   "i": 45,
+   "n": "苏州大学",
+   "en": "Soochow University, China",
+   "r": "551–600",
+   "s": "44.5–45.9"
+  },
+  {
+   "i": 46,
+   "n": "对外经济贸易大学",
+   "en": "University of International Business and Economics",
+   "r": "551–600",
+   "s": "44.5–45.9"
+  },
+  {
+   "i": 47,
+   "n": "扬州大学",
+   "en": "Yangzhou University",
+   "r": "551–600",
+   "s": "44.5–45.9"
+  },
+  {
+   "i": 48,
+   "n": "江南大学",
+   "en": "Jiangnan University",
+   "r": "601–650",
+   "s": "43.4–44.4"
+  },
+  {
+   "i": 49,
+   "n": "中国海洋大学",
+   "en": "Ocean University of China",
+   "r": "601–650",
+   "s": "43.4–44.4"
+  },
+  {
+   "i": 50,
+   "n": "西安电子科技大学",
+   "en": "Xidian University",
+   "r": "601–650",
+   "s": "43.4–44.4"
+  },
+  {
+   "i": 51,
+   "n": "浙江师范大学",
+   "en": "Zhejiang Normal University",
+   "r": "601–650",
+   "s": "43.4–44.4"
+  },
+  {
+   "i": 52,
+   "n": "哈尔滨工程大学",
+   "en": "Harbin Engineering University",
+   "r": "651–700",
+   "s": "42.4–43.3"
+  },
+  {
+   "i": 53,
+   "n": "南京林业大学",
+   "en": "Nanjing Forestry University",
+   "r": "651–700",
+   "s": "42.4–43.3"
+  },
+  {
+   "i": 54,
+   "n": "南京航空航天大学",
+   "en": "Nanjing University of Aeronautics and Astronautics",
+   "r": "651–700",
+   "s": "42.4–43.3"
+  },
+  {
+   "i": 55,
+   "n": "西交利物浦大学",
+   "en": "Xi’an Jiaotong-Liverpool University",
+   "r": "651–700",
+   "s": "42.4–43.3"
+  },
+  {
+   "i": 56,
+   "n": "郑州大学",
+   "en": "Zhengzhou University",
+   "r": "651–700",
+   "s": "42.4–43.3"
+  },
+  {
+   "i": 57,
+   "n": "福州大学",
+   "en": "Fuzhou University",
+   "r": "701–800",
+   "s": "40.2–42.3"
+  },
+  {
+   "i": 58,
+   "n": "广东工业大学",
+   "en": "Guangdong University of Technology",
+   "r": "701–800",
+   "s": "40.2–42.3"
+  },
+  {
+   "i": 59,
+   "n": "南京工业大学",
+   "en": "Nanjing Tech University",
+   "r": "701–800",
+   "s": "40.2–42.3"
+  },
+  {
+   "i": 60,
+   "n": "东北师范大学",
+   "en": "Northeast Normal University",
+   "r": "701–800",
+   "s": "40.2–42.3"
+  },
+  {
+   "i": 61,
+   "n": "青岛大学",
+   "en": "Qingdao University",
+   "r": "701–800",
+   "s": "40.2–42.3"
+  },
+  {
+   "i": 62,
+   "n": "华南师范大学",
+   "en": "South China Normal University",
+   "r": "701–800",
+   "s": "40.2–42.3"
+  },
+  {
+   "i": 63,
+   "n": "西南交通大学",
+   "en": "Southwest Jiaotong University",
+   "r": "701–800",
+   "s": "40.2–42.3"
+  },
+  {
+   "i": 64,
+   "n": "武汉理工大学",
+   "en": "Wuhan University of Technology",
+   "r": "701–800",
+   "s": "40.2–42.3"
+  },
+  {
+   "i": 65,
+   "n": "海南大学",
+   "en": "Hainan University",
+   "r": "801–1000",
+   "s": "36.4–40.1"
+  },
+  {
+   "i": 66,
+   "n": "南京医科大学",
+   "en": "Nanjing Medical University",
+   "r": "801–1000",
+   "s": "36.4–40.1"
+  },
+  {
+   "i": 67,
+   "n": "南京师范大学",
+   "en": "Nanjing Normal University",
+   "r": "801–1000",
+   "s": "36.4–40.1"
+  },
+  {
+   "i": 68,
+   "n": "南京信息工程大学",
+   "en": "Nanjing University of Information Science and Technology",
+   "r": "801–1000",
+   "s": "36.4–40.1"
+  },
+  {
+   "i": 69,
+   "n": "华北电力大学",
+   "en": "North China Electric Power University",
+   "r": "801–1000",
+   "s": "36.4–40.1"
+  },
+  {
+   "i": 70,
+   "n": "汕头大学",
+   "en": "Shantou University",
+   "r": "801–1000",
+   "s": "36.4–40.1"
+  },
+  {
+   "i": 71,
+   "n": "温州肯恩大学",
+   "en": "Wenzhou–Kean University",
+   "r": "801–1000",
+   "s": "36.4–40.1"
+  },
+  {
+   "i": 72,
+   "n": "温州大学",
+   "en": "Wenzhou University",
+   "r": "801–1000",
+   "s": "36.4–40.1"
+  },
+  {
+   "i": 73,
+   "n": "浙江工商大学",
+   "en": "Zhejiang Gongshang University",
+   "r": "801–1000",
+   "s": "36.4–40.1"
+  },
+  {
+   "i": 74,
+   "n": "安徽大学",
+   "en": "Anhui University",
+   "r": "1001–1200",
+   "s": "33.3–36.3"
+  },
+  {
+   "i": 75,
+   "n": "首都医科大学",
+   "en": "Capital Medical University",
+   "r": "1001–1200",
+   "s": "33.3–36.3"
+  },
+  {
+   "i": 76,
+   "n": "长安大学",
+   "en": "Chang’an University",
+   "r": "1001–1200",
+   "s": "33.3–36.3"
+  },
+  {
+   "i": 77,
+   "n": "福建农林大学",
+   "en": "Fujian Agriculture and Forestry University",
+   "r": "1001–1200",
+   "s": "33.3–36.3"
+  },
+  {
+   "i": 78,
+   "n": "福建师范大学",
+   "en": "Fujian Normal University",
+   "r": "1001–1200",
+   "s": "33.3–36.3"
+  },
+  {
+   "i": 79,
+   "n": "杭州电子科技大学",
+   "en": "Hangzhou Dianzi University (HDU)",
+   "r": "1001–1200",
+   "s": "33.3–36.3"
+  },
+  {
+   "i": 80,
+   "n": "杭州师范大学",
+   "en": "Hangzhou Normal University",
+   "r": "1001–1200",
+   "s": "33.3–36.3"
+  },
+  {
+   "i": 81,
+   "n": "河南大学",
+   "en": "Henan University",
+   "r": "1001–1200",
+   "s": "33.3–36.3"
+  },
+  {
+   "i": 82,
+   "n": "江苏科技大学",
+   "en": "Jiangsu University of Science and Technology",
+   "r": "1001–1200",
+   "s": "33.3–36.3"
+  },
+  {
+   "i": 83,
+   "n": "西北大学",
+   "en": "Northwest University (China)",
+   "r": "1001–1200",
+   "s": "33.3–36.3"
+  },
+  {
+   "i": 84,
+   "n": "上海师范大学",
+   "en": "Shanghai Normal University",
+   "r": "1001–1200",
+   "s": "33.3–36.3"
+  },
+  {
+   "i": 85,
+   "n": "温州医科大学",
+   "en": "Wenzhou Medical University",
+   "r": "1001–1200",
+   "s": "33.3–36.3"
+  },
+  {
+   "i": 86,
+   "n": "湘潭大学",
+   "en": "Xiangtan University",
+   "r": "1001–1200",
+   "s": "33.3–36.3"
+  },
+  {
+   "i": 87,
+   "n": "长沙理工大学",
+   "en": "Changsha University of Science and Technology",
+   "r": "1201–1400",
+   "s": "30.5–33.2"
+  },
+  {
+   "i": 88,
+   "n": "常州大学",
+   "en": "Changzhou University",
+   "r": "1201–1400",
+   "s": "30.5–33.2"
+  },
+  {
+   "i": 89,
+   "n": "华侨大学",
+   "en": "Huaqiao University",
+   "r": "1201–1400",
+   "s": "30.5–33.2"
+  },
+  {
+   "i": 90,
+   "n": "武汉纺织大学",
+   "en": "Wuhan Textile University",
+   "r": "1201–1400",
+   "s": "30.5–33.2"
+  },
+  {
+   "i": 91,
+   "n": "浙江中医药大学",
+   "en": "Zhejiang Chinese Medical University",
+   "r": "1201–1400",
+   "s": "30.5–33.2"
+  },
+  {
+   "i": 92,
+   "n": "浙江财经大学",
+   "en": "Zhejiang University of Finance and Economics",
+   "r": "1201–1400",
+   "s": "30.5–33.2"
+  },
+  {
+   "i": 93,
+   "n": "海南医科大学",
+   "en": "Hainan Medical University",
+   "r": "1401–1600",
+   "s": "27.3–30.4"
+  },
+  {
+   "i": 94,
+   "n": "江西师范大学",
+   "en": "Jiangxi Normal University (JXNU)",
+   "r": "1401–1600",
+   "s": "27.3–30.4"
+  },
+  {
+   "i": 95,
+   "n": "天津工业大学",
+   "en": "Tiangong University",
+   "r": "1401–1600",
+   "s": "27.3–30.4"
+  },
+  {
+   "i": 96,
+   "n": "天津师范大学",
+   "en": "Tianjin Normal University",
+   "r": "1401–1600",
+   "s": "27.3–30.4"
+  },
+  {
+   "i": 97,
+   "n": "燕山大学",
+   "en": "Yanshan University",
+   "r": "1401–1600",
+   "s": "27.3–30.4"
+  },
+  {
+   "i": 98,
+   "n": "中国传媒大学",
+   "en": "Communication University of China",
+   "r": "1601–1800",
+   "s": "24.2–27.1"
+  },
+  {
+   "i": 99,
+   "n": "昆明医科大学",
+   "en": "Kunming Medical University",
+   "r": "1601–1800",
+   "s": "24.2–27.1"
+  },
+  {
+   "i": 100,
+   "n": "西南石油大学",
+   "en": "Southwest Petroleum University",
+   "r": "1601–1800",
+   "s": "24.2–27.1"
+  },
+  {
+   "i": 101,
+   "n": "大连大学",
+   "en": "Dalian University",
+   "r": "1801–2000",
+   "s": "20.4–24.1"
+  },
+  {
+   "i": 102,
+   "n": "中国民航大学",
+   "en": "Civil Aviation University of China",
+   "r": "2001+",
+   "s": "12.2–20.3"
+  }
+ ]
+}

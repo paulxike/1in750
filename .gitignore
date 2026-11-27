@@ -1,0 +1,13 @@
+# Local administrator credentials
+tools/src/universities/sync.json
+
+# Local runtime logs
+server-*.log
+
+# OS and editor leftovers
+.DS_Store
+Thumbs.db
+*.swp
+
+# Dependencies and build caches
+node_modules/

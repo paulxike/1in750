@@ -1,0 +1,49 @@
+{
+  "schema": "d750/income-distribution/1",
+  "verifiedOn": "2026-11-25",
+  "disposableIncome": {
+    "year": 2025,
+    "mean": 43377,
+    "median": 36231,
+    "unit": "元/人/年",
+    "quintiles": [
+      { "group": "低收入组（最低 20%）", "mean": 10150 },
+      { "group": "中间偏下收入组", "mean": 22702 },
+      { "group": "中间收入组", "mean": 35536 },
+      { "group": "中间偏上收入组", "mean": 55586 },
+      { "group": "高收入组（最高 20%）", "mean": 103778 }
+    ],
+    "note": "全国居民人均可支配收入，按调查户人均收入五等分；站点只用它定收入分布的形状（宽窄），不用它的绝对水平"
+  },
+  "startingSalary": {
+    "cohort": "2025 届毕业生，毕业半年后的月收入（税前，含奖金、提成、补贴）",
+    "bachelorMonthly": 6435,
+    "collegeMonthly": 4882,
+    "tier1Monthly": 8051,
+    "newTier1Monthly": 6622,
+    "note": "麦可思《2026 年中国大学生就业报告》，2026 年 6 月发布；站点用它和学历占比定 22 岁同龄人的平均收入"
+  },
+  "netWorth": {
+    "year": 2019,
+    "urbanMean": 2890000,
+    "urbanMedian": 1410000,
+    "urbanHouseholdsSurveyed": 30000,
+    "nationalMedianEstimate": 836000,
+    "nationalMeanEstimate": 2073000,
+    "note": "城镇的均值、中位数来自中国人民银行调查统计司 2019 年城镇居民家庭资产负债调查（30 个省、3 万余户）；全国的数字是媒体按西南财大 CHFS 和国家金融与发展实验室的调查做的测算，标为估算。城镇的均值 ÷ 中位数 = 2.05，全国的 = 2.48"
+  },
+  "model": {
+    "sigmaIncome": 0.75,
+    "sigmaNetWorth": 1.3,
+    "educationShare": { "bachelor": 0.48, "college": 0.42, "other": 0.1 },
+    "ageNetWorthMedianRatio": { "22": 0.2, "25": 0.3, "30": 0.45, "35": 0.65, "40": 0.85, "45": 1, "50": 1.15, "55": 1.25, "60": 1.3, "65": 1.25, "70": 1.1 },
+    "note": "站点把同年龄的人的收入和净资产各看成一条对数正态曲线。宽窄（sigma）：收入按 2025 年五等分分组的头尾拟合，取 0.75；净资产按均值 ÷ 中位数的比例反推，取 1.3。水平：22 岁的收入用应届起薪按学历占比加权（本科 48%、高职 42%、其余 10%），之后按站点的工作年限曲线增长；净资产以全国中位数 83.6 万为锚，各年龄的倍率是按「随户主年龄先增后减、56～64 岁最高、18～25 岁最低」（央行调查的结论）画的，是模型估计"
+  },
+  "sources": [
+    { "field": "disposableIncome", "publisher": "国家统计局", "title": "中华人民共和国 2025 年国民经济和社会发展统计公报（居民收入和消费支出）", "url": "https://www.stats.gov.cn/sj/zxfb/", "date": "2026-02-28" },
+    { "field": "disposableIncome.quintiles", "publisher": "国家统计局 2024、2025 年统计公报（中国劳动数据台整理）", "title": "全国居民按收入五等份分组的人均可支配收入", "url": "https://dashboard.laodongqushi.com/datasets/wage/disposable_income_quintiles/", "date": "2026-11-15" },
+    { "field": "startingSalary", "publisher": "麦可思研究院", "title": "2026 年中国大学生就业报告（就业蓝皮书）", "url": "https://baike.baidu.com/item/2026%E5%B9%B4%E4%B8%AD%E5%9B%BD%E5%A4%A7%E5%AD%A6%E7%94%9F%E5%B0%B1%E4%B8%9A%E6%8A%A5%E5%91%8A/68611184", "date": "2026-06-11" },
+    { "field": "netWorth.urban*", "publisher": "中国人民银行调查统计司城镇居民家庭资产负债调查课题组", "title": "2019 年中国城镇居民家庭资产负债情况调查（《中国金融》）", "url": "https://www.thepaper.cn/newsDetail_forward_7150083", "date": "2020-04-24" },
+    { "field": "netWorth.national*", "publisher": "媒体按西南财大 CHFS 与国家金融与发展实验室调查的测算", "title": "4.94 亿户家庭净资产中位数是 83.6 万（2019 年数据）", "url": "https://m.toutiao.com/w/1874103299049482/", "date": "2026-08-21" }
+  ]
+}

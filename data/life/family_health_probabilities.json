@@ -1,0 +1,669 @@
+{
+ "schema": "life/family_health_probabilities",
+ "verifiedOn": "2026-11-26",
+ "mortality": {
+  "source": "联合国《世界人口展望2024版》2023年中国完全生命表（男女合计），经腾讯新闻「何亚福园地」2024-09-20 文章转引；逐岁死亡概率由尚存人数锚点拟合冈珀茨曲线推算，男女按预期寿命之差平移年龄",
+  "url": "https://news.qq.com/rain/a/20240920A01DZB00",
+  "year": 2023,
+  "estimated": true,
+  "method": "以文章给出的尚存人数 l(50)=95556、l(60)=90881、l(90)=16213、l(100)=427 为锚点，拟合冈珀茨模型 S(x)=exp(-(a/b)(e^{bx}-1))：用 50～60 岁与 60～90 岁两段的平均死亡风险之比解出 b=0.1050，再由 50～60 岁的平均风险定出 a=1.4878e-5；逐年死亡概率 q(x)=1-S(x+1)/S(x)。复核：90～100 岁平均风险拟合 0.335、官方 0.364；60 岁余寿拟合 20.70 年、官方 21.42 年。男女合计为 total。性别区分按七普预期寿命（男 75.37、女 80.88）做年龄平移：男性取 q(x+2.7)，女性取 q(x-2.8)，为估计值。40～49 岁不含意外死亡的小高峰，略偏低。",
+  "lifeExpectancy": {
+   "year": 2020,
+   "male": 75.37,
+   "female": 80.88,
+   "source": "第七次全国人口普查"
+  },
+  "table": [
+   {
+    "age": 40,
+    "male": 0.00139,
+    "female": 0.00078,
+    "total": 0.00105
+   },
+   {
+    "age": 41,
+    "male": 0.00154,
+    "female": 0.00087,
+    "total": 0.00116
+   },
+   {
+    "age": 42,
+    "male": 0.00171,
+    "female": 0.00096,
+    "total": 0.00129
+   },
+   {
+    "age": 43,
+    "male": 0.0019,
+    "female": 0.00107,
+    "total": 0.00143
+   },
+   {
+    "age": 44,
+    "male": 0.00211,
+    "female": 0.00119,
+    "total": 0.00159
+   },
+   {
+    "age": 45,
+    "male": 0.00235,
+    "female": 0.00132,
+    "total": 0.00177
+   },
+   {
+    "age": 46,
+    "male": 0.0026,
+    "female": 0.00146,
+    "total": 0.00196
+   },
+   {
+    "age": 47,
+    "male": 0.00289,
+    "female": 0.00162,
+    "total": 0.00218
+   },
+   {
+    "age": 48,
+    "male": 0.00321,
+    "female": 0.0018,
+    "total": 0.00242
+   },
+   {
+    "age": 49,
+    "male": 0.00357,
+    "female": 0.002,
+    "total": 0.00269
+   },
+   {
+    "age": 50,
+    "male": 0.00396,
+    "female": 0.00223,
+    "total": 0.00299
+   },
+   {
+    "age": 51,
+    "male": 0.0044,
+    "female": 0.00247,
+    "total": 0.00331
+   },
+   {
+    "age": 52,
+    "male": 0.00488,
+    "female": 0.00274,
+    "total": 0.00368
+   },
+   {
+    "age": 53,
+    "male": 0.00542,
+    "female": 0.00305,
+    "total": 0.00409
+   },
+   {
+    "age": 54,
+    "male": 0.00602,
+    "female": 0.00339,
+    "total": 0.00454
+   },
+   {
+    "age": 55,
+    "male": 0.00669,
+    "female": 0.00376,
+    "total": 0.00504
+   },
+   {
+    "age": 56,
+    "male": 0.00743,
+    "female": 0.00417,
+    "total": 0.0056
+   },
+   {
+    "age": 57,
+    "male": 0.00824,
+    "female": 0.00464,
+    "total": 0.00622
+   },
+   {
+    "age": 58,
+    "male": 0.00915,
+    "female": 0.00515,
+    "total": 0.0069
+   },
+   {
+    "age": 59,
+    "male": 0.01016,
+    "female": 0.00572,
+    "total": 0.00766
+   },
+   {
+    "age": 60,
+    "male": 0.01128,
+    "female": 0.00635,
+    "total": 0.00851
+   },
+   {
+    "age": 61,
+    "male": 0.01252,
+    "female": 0.00705,
+    "total": 0.00944
+   },
+   {
+    "age": 62,
+    "male": 0.0139,
+    "female": 0.00782,
+    "total": 0.01048
+   },
+   {
+    "age": 63,
+    "male": 0.01542,
+    "female": 0.00869,
+    "total": 0.01164
+   },
+   {
+    "age": 64,
+    "male": 0.01712,
+    "female": 0.00964,
+    "total": 0.01292
+   },
+   {
+    "age": 65,
+    "male": 0.01899,
+    "female": 0.01071,
+    "total": 0.01434
+   },
+   {
+    "age": 66,
+    "male": 0.02107,
+    "female": 0.01188,
+    "total": 0.01591
+   },
+   {
+    "age": 67,
+    "male": 0.02338,
+    "female": 0.01319,
+    "total": 0.01766
+   },
+   {
+    "age": 68,
+    "male": 0.02593,
+    "female": 0.01464,
+    "total": 0.01959
+   },
+   {
+    "age": 69,
+    "male": 0.02876,
+    "female": 0.01625,
+    "total": 0.02174
+   },
+   {
+    "age": 70,
+    "male": 0.03189,
+    "female": 0.01803,
+    "total": 0.02412
+   },
+   {
+    "age": 71,
+    "male": 0.03536,
+    "female": 0.02001,
+    "total": 0.02675
+   },
+   {
+    "age": 72,
+    "male": 0.0392,
+    "female": 0.0222,
+    "total": 0.02967
+   },
+   {
+    "age": 73,
+    "male": 0.04344,
+    "female": 0.02462,
+    "total": 0.0329
+   },
+   {
+    "age": 74,
+    "male": 0.04814,
+    "female": 0.02731,
+    "total": 0.03647
+   },
+   {
+    "age": 75,
+    "male": 0.05332,
+    "female": 0.03029,
+    "total": 0.04043
+   },
+   {
+    "age": 76,
+    "male": 0.05905,
+    "female": 0.03358,
+    "total": 0.0448
+   },
+   {
+    "age": 77,
+    "male": 0.06537,
+    "female": 0.03723,
+    "total": 0.04964
+   },
+   {
+    "age": 78,
+    "male": 0.07233,
+    "female": 0.04127,
+    "total": 0.05498
+   },
+   {
+    "age": 79,
+    "male": 0.08001,
+    "female": 0.04573,
+    "total": 0.06088
+   },
+   {
+    "age": 80,
+    "male": 0.08847,
+    "female": 0.05066,
+    "total": 0.06738
+   },
+   {
+    "age": 81,
+    "male": 0.09777,
+    "female": 0.05611,
+    "total": 0.07456
+   },
+   {
+    "age": 82,
+    "male": 0.10799,
+    "female": 0.06213,
+    "total": 0.08247
+   },
+   {
+    "age": 83,
+    "male": 0.1192,
+    "female": 0.06876,
+    "total": 0.09117
+   },
+   {
+    "age": 84,
+    "male": 0.13149,
+    "female": 0.07608,
+    "total": 0.10073
+   },
+   {
+    "age": 85,
+    "male": 0.14494,
+    "female": 0.08414,
+    "total": 0.11124
+   },
+   {
+    "age": 86,
+    "male": 0.15964,
+    "female": 0.09301,
+    "total": 0.12277
+   },
+   {
+    "age": 87,
+    "male": 0.17566,
+    "female": 0.10276,
+    "total": 0.1354
+   },
+   {
+    "age": 88,
+    "male": 0.19311,
+    "female": 0.11346,
+    "total": 0.14922
+   },
+   {
+    "age": 89,
+    "male": 0.21205,
+    "female": 0.12521,
+    "total": 0.1643
+   },
+   {
+    "age": 90,
+    "male": 0.23256,
+    "female": 0.13807,
+    "total": 0.18074
+   },
+   {
+    "age": 91,
+    "male": 0.25473,
+    "female": 0.15213,
+    "total": 0.19863
+   },
+   {
+    "age": 92,
+    "male": 0.2786,
+    "female": 0.16748,
+    "total": 0.21803
+   },
+   {
+    "age": 93,
+    "male": 0.30421,
+    "female": 0.1842,
+    "total": 0.23904
+   },
+   {
+    "age": 94,
+    "male": 0.3316,
+    "female": 0.20238,
+    "total": 0.26171
+   },
+   {
+    "age": 95,
+    "male": 0.36075,
+    "female": 0.2221,
+    "total": 0.2861
+   },
+   {
+    "age": 96,
+    "male": 0.39165,
+    "female": 0.24344,
+    "total": 0.31224
+   },
+   {
+    "age": 97,
+    "male": 0.42422,
+    "female": 0.26645,
+    "total": 0.34016
+   },
+   {
+    "age": 98,
+    "male": 0.45835,
+    "female": 0.29118,
+    "total": 0.36984
+   },
+   {
+    "age": 99,
+    "male": 0.4939,
+    "female": 0.31768,
+    "total": 0.40125
+   },
+   {
+    "age": 100,
+    "male": 0.53066,
+    "female": 0.34596,
+    "total": 0.4343
+   }
+  ]
+ },
+ "marriage": {
+  "meanFirstMarriageAge": {
+   "year": 2020,
+   "male": 29.38,
+   "female": 27.95,
+   "total": 28.67,
+   "source": "第七次全国人口普查"
+  },
+  "unmarriedByAge": [
+   {
+    "ageRange": "20-24",
+    "male": 0.92,
+    "female": 0.85,
+    "estimated": true,
+    "note": "由 20 岁（男 98.93%、女 97.26%）与 25 岁（2023 年男 80.80%、女 64.09%）内插估算的组均值"
+   },
+   {
+    "ageRange": "25-29",
+    "male": 0.63,
+    "female": 0.45,
+    "estimated": true,
+    "note": "组合计 54.70% 为 2024 年原值（《中国人口和就业统计年鉴2025》）；分性别由 25 岁、30 岁两端的单岁值估算"
+   },
+   {
+    "ageRange": "30-34",
+    "male": 0.277,
+    "female": 0.13,
+    "estimated": false,
+    "note": "2024 年，组合计 20.67%；分性别见《中国婚姻报告2026》引年鉴2025"
+   },
+   {
+    "ageRange": "35-39",
+    "male": 0.12,
+    "female": 0.045,
+    "estimated": true,
+    "note": "由 35 岁（男 15.93%、女 6.01%）与 40 岁（男 7.58%、女 2.89%）估算的组均值"
+   },
+   {
+    "ageRange": "40-44",
+    "male": 0.06,
+    "female": 0.021,
+    "estimated": true,
+    "note": "由 40 岁与 45 岁（男 4.70%、女 1.32%）估算的组均值"
+   },
+   {
+    "ageRange": "45-49",
+    "male": 0.044,
+    "female": 0.012,
+    "estimated": true,
+    "note": "由 45 岁与 49 岁（男 4.05%、女 1.06%）估算的组均值"
+   }
+  ],
+  "singleAge": {
+   "year": 2024,
+   "total": {
+    "20": 0.9814,
+    "25": 0.73,
+    "27": 0.5523,
+    "28": 0.4615,
+    "30": 0.3126,
+    "35": 0.1113,
+    "40": 0.0527,
+    "45": 0.0304,
+    "49": 0.0258
+   },
+   "male": {
+    "20": 0.9893,
+    "30": 0.3887,
+    "35": 0.1593,
+    "40": 0.0758,
+    "45": 0.047,
+    "49": 0.0405
+   },
+   "female": {
+    "20": 0.9726,
+    "30": 0.2016,
+    "35": 0.0601,
+    "40": 0.0289,
+    "45": 0.0132,
+    "49": 0.0106
+   },
+   "note": "单岁值来自何亚福据《中国人口和就业统计年鉴2025》表2-36 的计算（2024 年抽样调查）；30 岁、35 岁分性别为 2023 年值（年鉴2024）"
+  },
+  "neverMarried45to49": {
+   "male": 0.044,
+   "female": 0.012,
+   "estimated": true
+  },
+  "note": "五岁组未婚比例是某个时点「从未结婚」的人占比，站点用它推出单身者逐年结婚的概率。"
+ },
+ "divorce": {
+  "registrations": {
+   "2024": 6106000,
+   "2025": 6765100
+  },
+  "divorces": {
+   "2024": 3513000,
+   "2025": 3937200
+  },
+  "divorcesCourtOnly": {
+   "2025": 1194000
+  },
+  "divorcesRegisteredOnly": {
+   "2024": 2622000,
+   "2025": 2744000
+  },
+  "crudeRatePerThousand": {
+   "2024": 2.5,
+   "2025": 2.8
+  },
+  "marriedPopulationShare15plus": {
+   "year": 2024,
+   "share": 0.71,
+   "source": "《中国人口和就业统计年鉴2025》抽样调查：有配偶 865541 人 / 15 岁及以上样本 1218532 人"
+  },
+  "marriedCouples": 420000000,
+  "marriedCouplesEstimated": true,
+  "marriedCouplesSource": "自媒体据上述 71% 推算（15 岁及以上约 11.9 亿人 × 71% ÷ 2 ≈ 4.2 亿对），非官方",
+  "annualDivorceHazard": 0.0094,
+  "note": "annualDivorceHazard = 2025 年离婚 393.72 万对（含法院判决、调解 119.4 万对）÷ 婚姻存续夫妻约 4.2 亿对。registrations 是结婚登记对数；divorces 是离婚对数。粗离婚率按总人口计，不能当作夫妻的离婚概率。"
+ },
+ "fertility": {
+  "asfr": [
+   {
+    "ageRange": "15-19",
+    "ratePerThousand": 3.5
+   },
+   {
+    "ageRange": "20-24",
+    "ratePerThousand": 32.6
+   },
+   {
+    "ageRange": "25-29",
+    "ratePerThousand": 81.2
+   },
+   {
+    "ageRange": "30-34",
+    "ratePerThousand": 58.6
+   },
+   {
+    "ageRange": "35-39",
+    "ratePerThousand": 28.2
+   },
+   {
+    "ageRange": "40-44",
+    "ratePerThousand": 5.5
+   },
+   {
+    "ageRange": "45-49",
+    "ratePerThousand": 0.7
+   }
+  ],
+  "birthOrder": {},
+  "meanAgeAtFirstBirth": null,
+  "tfr": {},
+  "asfrYear": 2022,
+  "asfrNote": "单位‰。国家统计局人口变动情况抽样调查 2022 年的育龄妇女分年龄生育率（《中国人口和就业统计年鉴 2023》表 2-40），经「中国生育报告 2024」转引；第七次人口普查 2020 年同口径为 20～24 岁 55.2‰、25～29 岁 99.0‰、30～34 岁 95.1‰。"
+ },
+ "bridePrice": {},
+ "dualEarnerShare": {},
+ "chronic": {
+  "hypertensionByAge": [
+   {
+    "ageRange": "18-29",
+    "prevalencePercent": 4.5
+   },
+   {
+    "ageRange": "30-39",
+    "prevalencePercent": 12
+   },
+   {
+    "ageRange": "40-49",
+    "prevalencePercent": 23
+   },
+   {
+    "ageRange": "50-59",
+    "prevalencePercent": 36
+   },
+   {
+    "ageRange": "60-69",
+    "prevalencePercent": 46
+   },
+   {
+    "ageRange": "70-79",
+    "prevalencePercent": 56
+   }
+  ],
+  "hypertensionNote": "单位%，男女平均。中国慢性病前瞻性研究（CKB，2004～2008 年入组）：35～39 岁 12.6% 升到 70～74 岁 58.4%；InterASIA（2000～2001 年，35～74 岁）：35～44 岁男 17.4%、女 10.7%，45～54 岁 28.2%、26.8%，55～64 岁 40.7%、38.9%，65～74 岁 47.3%、50.2%。各五岁组按这两项调查内插；18～29 岁一组是外推的估计。全国成人加权患病率 23.2%（2012～2015 年全国高血压调查，《中国心血管健康与疾病报告 2022》）。",
+  "diabetesByAge": [
+   {
+    "ageRange": "18-29",
+    "prevalencePercent": 3
+   },
+   {
+    "ageRange": "30-39",
+    "prevalencePercent": 6
+   },
+   {
+    "ageRange": "40-49",
+    "prevalencePercent": 11
+   },
+   {
+    "ageRange": "50-59",
+    "prevalencePercent": 16
+   },
+   {
+    "ageRange": "60-69",
+    "prevalencePercent": 20
+   },
+   {
+    "ageRange": "70-79",
+    "prevalencePercent": 20
+   }
+  ],
+  "diabetesNote": "单位%。总数按《中国居民营养与慢性病状况报告 2020》的中国成人糖尿病患病率 11.9%；分年龄的值是估计（按患病率随年龄上升的常见形态定，各年龄组加权后约为 12%）。"
+ },
+ "healthCheckup": {},
+ "sources": [
+  {
+   "field": "mortality",
+   "publisher": "联合国《世界人口展望2024版》（经腾讯新闻「何亚福园地」转引）",
+   "title": "平均预期寿命不是平均死亡年龄，附2023年中国人口生命表",
+   "url": "https://news.qq.com/rain/a/20240920A01DZB00",
+   "date": "2024-09-20"
+  },
+  {
+   "field": "mortality.lifeExpectancy",
+   "publisher": "第七次全国人口普查（同上文转引）",
+   "title": "2020 年人均预期寿命 77.93 岁，男 75.37、女 80.88",
+   "url": "https://news.qq.com/rain/a/20240920A01DZB00",
+   "date": "2024-09-20"
+  },
+  {
+   "field": "marriage.singleAge / unmarriedByAge",
+   "publisher": "国家统计局《中国人口和就业统计年鉴2025》（何亚福据表 2-36 计算）",
+   "title": "最新人口统计年鉴：20-49岁男性和女性的未婚比例",
+   "url": "https://view.inews.qq.com/wxn/20260130A074NM00",
+   "date": "2026-01-30"
+  },
+  {
+   "field": "marriage.unmarriedByAge 30-34 分性别",
+   "publisher": "《中国婚姻报告2026》（任泽平团队，东方财富转载）",
+   "title": "中国婚姻报告2026：2024 年 30-34 岁男性未婚 27.7%、女性 13%",
+   "url": "https://emcreative.eastmoney.com/app_fortune/article/index.html?artCode=20260907091246803333000",
+   "date": "2026-09-07"
+  },
+  {
+   "field": "divorce.divorces / crudeRate",
+   "publisher": "《中国统计年鉴2026》、民政部（媒体转引）",
+   "title": "中国统计年鉴2026：2025 年离婚 393.72 万对，粗离婚率 2.8‰",
+   "url": "https://www.bilibili.com/video/BV1Nks366EWz",
+   "date": "2026-11-14"
+  },
+  {
+   "field": "divorce.marriedCouples",
+   "publisher": "自媒体据《中国人口和就业统计年鉴2025》推算",
+   "title": "15 岁及以上人口有配偶占 71%，婚姻存续夫妻约 4.2 亿对",
+   "url": "https://m.toutiao.com/w/1877221752653962/",
+   "date": "2026-09-24"
+  },
+  {
+   "field": "fertility.asfr",
+   "publisher": "国家统计局（人口变动情况抽样调查）",
+   "title": "全国育龄妇女分年龄、孩次的生育状况（2022 年）",
+   "url": "https://finance.sina.cn/cj/2024-07-21/detail-incevhrv3166514.d.html?vt=4",
+   "date": "2024-07-21",
+   "note": "经「中国生育报告 2024」（育娲人口研究）转引；七普 2020 年的分年龄生育率见《中国人口普查年鉴 2020》表 B6-3"
+  },
+  {
+   "field": "chronic.hypertensionByAge",
+   "publisher": "中国慢性病前瞻性研究（CKB，2016 年发表）；InterASIA（中华流行病学杂志 2003）",
+   "title": "高血压患病率随年龄上升：35～39 岁 12.6% → 70～74 岁 58.4%；35～44 岁男 17.4%、女 10.7%……65～74 岁 47.3%、50.2%",
+   "url": "https://www.wanfangdata.com.cn/details/detail.do?_type=perio&id=zhyfyx200302005",
+   "date": "2026-11-26",
+   "note": "见《中国脑卒中防治报告（2019）》的转引；分年龄的各五岁组是内插"
+  },
+  {
+   "field": "chronic.diabetesByAge",
+   "publisher": "《中国居民营养与慢性病状况报告 2020》（国家卫生健康委）",
+   "title": "中国成人糖尿病患病率 11.9%",
+   "date": "2026-11-26",
+   "note": "分年龄的值是估计"
+  }
+ ]
+}

@@ -1,0 +1,141 @@
+{
+  "meta": {
+    "title": "意外和诱惑：烟、酒、赌，以及事故、诈骗、火灾、工伤、住院的公开统计",
+    "updated": "2026-11-26",
+    "note": "这里只放公开统计，每个数带出处。卡片出现的频率、点了以后走到哪一步的比例是模型设定，写在 site/js/mishaps.js 的 W.MISHAP 里，按这些统计校准。"
+  },
+  "gamble": {
+    "disorderLifetime": [0.006, 0.012],
+    "maleToFemale": 3,
+    "peakAges": [18, 45],
+    "progressionAmongGamblers": 0.05,
+    "onlineShare": [0.4, 0.5],
+    "metaWorldwide": { "anyProblem": 0.087, "problem12m": 0.014 },
+    "sources": [
+      { "title": "中国赌博障碍诊疗指南（2025年版）", "url": "https://m.renrendoc.com/paper/525974424.html", "note": "我国赌博障碍终身患病率约 0.6%～1.2%，男性高于女性（约 3:1），高发年龄 18～45 岁；网络赌博相关障碍近年占 40%～50%" },
+      { "publisher": "国家卫生健康委", "title": "精神障碍诊疗规范（2020 年版）· 赌博障碍诊疗规范", "url": "https://m.renrendoc.com/paper/518527871.html", "note": "美国普通人群终身患病率 0.4%～1.0%；新加坡 1.2%（2008）、中国香港 1.8%（2013）；有赌博行为的人里不到 5% 会发展成赌博障碍" },
+      { "title": "Tran 等，2024，基于人群研究的系统综述与荟萃分析（转引自中国生物物理网）", "url": "https://cdn.ebiotrade.com/newsf/2026-5/20260508001246001.htm", "note": "全球 8.7% 的成年人有过某种程度的赌博相关问题，过去 12 个月符合问题赌博标准的 1.4%" }
+    ]
+  },
+  "alcohol": {
+    "audLifetime": 0.044,
+    "aud12m": 0.018,
+    "abuseLifetime": 0.031,
+    "abuse12m": 0.011,
+    "drink12m": { "all": 0.398, "m": 0.603, "f": 0.191 },
+    "drink30d": { "all": 0.283, "m": 0.462, "f": 0.102 },
+    "harmfulAmongDrinkers": { "all": 0.086, "m": 0.107, "f": 0.016 },
+    "bingeAmongDrinkers": { "all": 0.398, "m": 0.468, "f": 0.175 },
+    "drink12m2024": { "all": 0.276, "m": 0.445, "f": 0.102 },
+    "dui": {
+      "h1_2019": { "total": 901000, "drunk": 177000 },
+      "first3Years": { "dui": 1273000, "drunkCases": 222000 },
+      "criminalSince": 2011
+    },
+    "sources": [
+      { "authors": "黄悦勤等", "title": "中国精神卫生调查（CMHS），Lancet Psychiatry 2019；中文摘录见心理学空间", "url": "https://www.psychspace.com/psych/viewnews-14658.html", "note": "任何酒精使用障碍加权终生患病率 4.4%、12 月患病率 1.8%；酒精滥用 3.1%、1.1%" },
+      { "publisher": "中国疾病预防控制中心", "title": "中国慢性病及危险因素监测报告（2018）", "url": "https://m.wbook.qq.com/read/1053696612/6", "note": "18 岁及以上居民 12 个月内饮酒率 39.8%（男 60.3%、女 19.1%）；饮酒者有害饮酒率 8.6%（男 10.7%、女 1.6%）；单次大量饮酒率 39.8%（男 46.8%）" },
+      { "publisher": "中国疾控中心周刊（China CDC Weekly）", "title": "2024 年中国 15 岁及以上人群饮酒情况调查", "url": "https://weekly.chinacdc.cn/news/193", "note": "过去 12 个月饮酒率 27.6%（男 44.5%、女 10.2%）；现在饮酒者中 42.9% 有重度间歇性饮酒（男 48.0%）" },
+      { "publisher": "公安部交通管理局", "title": "2019 年上半年全国查处酒驾醉驾 90.1 万起", "url": "https://m.thepaper.cn/newsDetail_forward_4016542", "note": "其中醉驾 17.7 万起；20～49 岁驾驶人占 85.2%" },
+      { "title": "「醉驾入刑」以来酒驾致死率降近四成（公安部交管局数据）", "url": "http://www.cnqjw.com/qfb/ndabv/62859.html", "note": "入刑三年共查处酒驾 127.3 万起、办理醉驾案件 22.2 万件；2011 年 5 月 1 日起醉驾入刑" }
+    ]
+  },
+  "smoke": {
+    "current2018": { "all": 0.262, "m": 0.5, "f": 0.021 },
+    "daily2018": { "m": 0.449, "f": 0.018 },
+    "survey2018": { "all": 0.266, "m": 0.505, "f": 0.021 },
+    "survey2024": { "all": 0.232, "quitRate": 0.226 },
+    "startAge": 20.0,
+    "startAgeM": 19.8,
+    "cigsPerDay": 15.4,
+    "sources": [
+      { "publisher": "中国疾病预防控制中心", "title": "2018 年中国成人烟草调查（央视新闻、环球网报道）", "url": "https://china.huanqiu.com/article/9CaKrnKkMqk", "note": "15 岁及以上吸烟率 26.6%，男性 50.5%，女性 2.1%" },
+      { "publisher": "中国疾病预防控制中心", "title": "中国慢性病及危险因素监测报告（2018）", "url": "https://m.wbook.qq.com/read/1053696612/6", "note": "18 岁及以上现在吸烟率 26.2%（男 50.0%、女 2.1%）；现在每日吸烟率男 44.9%；开始每日吸烟年龄平均 20.0 岁（男 19.8）；日均 15.4 支" },
+      { "publisher": "新华社", "title": "2024 中国成人烟草调查（新浪财经转载）", "url": "https://finance.sina.cn/tech/2025-05-31/detail-ineykqsq8269079.d.html", "note": "15 岁及以上现在吸烟率 23.2%；吸烟人群戒烟率 22.6%" }
+    ]
+  },
+  "traffic": {
+    "cases": { "2010": 219521, "2022": 256409, "2023": 254700 },
+    "killed": { "2010": 65225, "2022": 60676, "2023": 60000 },
+    "injured": { "2010": 254075, "2022": 263621, "2023": 253900 },
+    "minorCases2010": 3686652,
+    "sources": [
+      { "publisher": "国家统计局", "title": "中国统计年鉴：道路交通事故情况（2022 年、2023 年）", "url": "https://xueqiu.com/2378300031/288125178", "note": "2023 年 25.47 万起、死亡 6 万余人、受伤 25.39 万人；2022 年 25.64 万起、死亡 60,676 人、受伤 263,621 人" },
+      { "publisher": "公安部交通管理局（中新网，2011）", "title": "2010 年全国接报道路交通事故情况", "url": "https://zhidao.baidu.com/question/502528977/answer/3610634676.html", "note": "2010 年伤亡事故 21.95 万起、死亡 65,225 人、受伤 254,075 人；适用简易程序的 368.7 万起" }
+    ]
+  },
+  "crime": {
+    "theftCases": { "2014": 4435984, "2023": 981800, "2024": 707800 },
+    "fraudCases": { "2023": 1694800, "2024": 1328800 },
+    "telecomFraudSolved": { "2019": 200000, "2020": 322000, "2023": 437000 },
+    "sources": [
+      { "publisher": "国家统计局（数据 GO 整理）", "title": "中国历年刑事案件数量及分布（1995—2024）", "url": "https://www.163.com/dy/article/KEKMN1510556A0XW.html", "note": "2023 年立案盗窃刑事案件 98.18 万起、诈骗 169.48 万起；2024 年盗窃 70.78 万起、诈骗 132.88 万起；2014 年盗窃 443.6 万起（旧统计口径）" },
+      { "publisher": "公安部", "title": "2023 年公安机关破获电信网络诈骗案件 43.7 万起", "url": "https://www.thepaper.cn/newsDetail_forward_25950050", "note": "2019 年 20 万起、2020 年 32.2 万起、2023 年 43.7 万起" }
+    ]
+  },
+  "injury": {
+    "recognized2021": 1299000,
+    "disabled2021": 771000,
+    "insured2021": 282870000,
+    "sources": [
+      { "publisher": "人力资源和社会保障部", "title": "2021 年度人力资源和社会保障事业发展统计公报", "url": "https://baike.baidu.com/item/%E5%B7%A5%E4%BC%A4%E4%BF%9D%E9%99%A9/1835823", "note": "全年认定（视同）工伤 129.9 万人，评定伤残等级 77.1 万人，年末参保 28,287 万人" }
+    ]
+  },
+  "fire": {
+    "fires2025": 841000,
+    "deaths2025": 1827,
+    "injured2025": 2161,
+    "loss2025Yuan": 8530000000,
+    "homeFires2025": 280000,
+    "sources": [
+      { "publisher": "国家消防救援局", "title": "2025 年消防安全形势（中国经营报、央广网报道）", "url": "https://finance.eastmoney.com/a/202603173674941427.html", "note": "2025 年共接报火灾 84.1 万起，亡 1827 人、伤 2161 人，直接财产损失 85.3 亿元；居住场所火灾 28 万起" }
+    ]
+  },
+  "hospital": {
+    "rate": { "2003": 0.047, "2008": 0.068, "2009": 0.0995, "2013": 0.09, "2019": 0.1903, "2022": 0.175, "2023": 0.214 },
+    "workerRate2023": 0.1193,
+    "retiredRate2023": 0.4902,
+    "cost": { "employee": 12175, "resident": 7674 },
+    "reimbursed": { "employee": 0.846, "resident": 0.681 },
+    "costHistory": { "2011": 6632, "2021": 11003 },
+    "sources": [
+      { "publisher": "国家卫生健康委", "title": "2023 年我国卫生健康事业发展统计公报", "url": "https://baike.baidu.com/item/%E4%BD%8F%E9%99%A2%E7%8E%87/0", "note": "全国医疗卫生机构入院 30,187.3 万人次，居民年住院率 21.4%（2022 年 17.5%）" },
+      { "publisher": "国家医保局", "title": "2023 年全国医疗保障事业发展统计公报", "url": "http://cinic.org.cn/xw/tjsj/1547627.html", "note": "在职职工住院率 11.93%、退休人员 49.02%；职工医保次均住院费用 12,175 元、目录内基金支付 84.6%；居民医保 7,674 元、支付 68.1%" },
+      { "title": "2009 年至 2019 年我国住院率变化情况分析（卫生统计年鉴数据）", "url": "https://www.aminer.cn/pub/62f9ae8990e50fcafddc8f90/analysis-on-the-change-of-hospitalization-rate-in-china-from-to", "note": "住院率从 2009 年的 9.95% 升到 2019 年的 19.03%" },
+      { "title": "第五次国家卫生服务调查（2013 年）", "url": "https://m.chuangshi.qq.com/read/27613785/153", "note": "2013 年城乡合计住院率 9.0%，比 2008 年高 2.2 个百分点" }
+    ]
+  },
+  "stocks": {
+    "lossUnder100k": 0.2053,
+    "loss100to500k": 0.1356,
+    "gainInstitutions": 0.1122,
+    "period": "2016 年 1 月—2019 年 6 月",
+    "sources": [
+      { "authors": "张晓燕、施东辉、Charles M. Jones 等", "title": "基于上海证券交易所 2016.1—2019.6 全部账户数据的研究（中央财经大学绿色金融国际研究院转载）", "url": "https://iigf.cufe.edu.cn/info/1012/11794.htm", "note": "账户市值 10 万元以下的散户平均亏损 20.53%，10 万～50 万元的亏损 13.56%，机构投资者平均收益 11.22%" }
+    ]
+  },
+  "p2p": {
+    "peakPlatforms": 5000,
+    "zeroAt": "2020-11",
+    "unpaidBy2020_06": "8000 多亿元，涉及几千万出借人",
+    "exited": { "2018": 1279, "2019": 732 },
+    "sources": [
+      { "publisher": "银保监会（刘福寿，2020-11-27）；郭树清（2020-08）", "title": "全国实际运营的 P2P 网贷机构 11 月中旬完全归零", "url": "http://www.defenselawyer.cn/Article/lawnews/23641.html", "note": "高峰时约 5000 家；截至 2020 年 6 月还有出借人的 8000 多亿元没有回收" },
+      { "publisher": "网贷之家（新浪财经专栏「反思 P2P」）", "title": "从遍地开花到完全归零", "url": "https://finance.sina.cn/zl/2020-11-30/zl-iiznctke3925198.d.html", "note": "2018 年 1279 家、2019 年 732 家平台退出" }
+    ]
+  },
+  "lottery": {
+    "game": "中国福利彩票双色球",
+    "jackpotOdds": 17721088,
+    "prizeShare": 0.51,
+    "currentDrawShare": 0.49,
+    "adjustShare": 0.02,
+    "feeShare": 0.13,
+    "welfareShare": 0.36,
+    "prizes": { "first": "浮动，单注封顶 500 万～1000 万元", "second": "浮动", "third": 3000, "fourth": 200, "fifth": 10, "sixth": 5 },
+    "sources": [
+      { "publisher": "中国福利彩票发行管理中心", "title": "中国福利彩票双色球游戏规则", "url": "https://m.baike.so.com/doc/30506856.html", "note": "按当期销售额的 51%、13%、36% 分别计提彩票奖金、彩票发行费和彩票公益金；三至六等奖单注 3000 元、200 元、10 元、5 元" },
+      { "title": "双色球一等奖（百度百科）", "url": "https://baike.baidu.com/item/%E5%8F%8C%E8%89%B2%E7%90%83%E4%B8%80%E7%AD%89%E5%A5%96/67509211", "note": "红球 C(33,6) = 1,107,568 种，蓝球 16 种，一等奖概率 1/17,721,088" }
+    ]
+  }
+}

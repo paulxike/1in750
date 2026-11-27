@@ -1,0 +1,54 @@
+{
+  "schema": "d750/marriage-matching/1",
+  "verifiedOn": "2026-11-25",
+  "education": {
+    "homogamyRate": 0.5,
+    "observed": [
+      { "value": 0.48, "year": 2021, "note": "教育同质婚比例（夫妻学历相同）" },
+      { "value": 0.526, "cohort": "妻子出生于 1990～1994 年", "note": "CFPS 2010～2020 年六轮、12523 对初婚夫妻；1970～1974 年队列是 57.0%" },
+      { "value": 0.477, "note": "CGSS 微观入户调查各期的平均值" }
+    ],
+    "heteroByCohort": { "cohort": "妻子出生于 1990～1994 年", "husbandHigher": 0.217, "wifeHigher": 0.258, "note": "传统的「梯度婚」（丈夫学历高于妻子）降到 21.7%，女性「向下婚」（妻子学历高于丈夫）升到 25.8%" },
+    "spouseEducationCorrelation": [0.5, 0.6],
+    "incomeAssort": { "similarIncomeShare": 0.33, "similarOccupationShare": 0.42, "note": "2014～2018 年 CFPS：夫妻收入匹配的婚姻约三分之一，职业社会经济地位相当的 42%；超过一半的婚姻里妻子收入低于丈夫" }
+  },
+  "ageDifference": {
+    "definition": "丈夫年龄减妻子年龄",
+    "mean": 2.0,
+    "medianRange": [1, 2],
+    "p10_p90": [-1, 6],
+    "p25_p75": [0, 3.5],
+    "p05": -2,
+    "p95": [7, 8],
+    "share": { "sameAge": [0.60, 0.65], "husbandOlder": [0.21, 0.26], "wifeOlder": [0.10, 0.18] },
+    "table": { "-3": 1.5, "-2": 2.5, "-1": 8, "0": 18, "1": 17, "2": 14, "3": 11, "4": 8, "5": 6, "6": 5, "7": 4, "8": 2, "9": 3 },
+    "note": "1980 年以来夫妻年龄差的分布基本不变（中位数 1～2 岁、平均 2 岁）；七普 2020 年平均初婚年龄男 29.38 岁、女 27.95 岁，差 1.43 岁。站点按上面的百分位数画成一张离散表（百分比）"
+  },
+  "familyBackground": {
+    "sameHukouRate": 0.82,
+    "note": "城乡户籍同质婚的匹配率超过 80%（2021 年）；家境五分位没有公开的分位相关系数，站点按「一半以上的婚姻门当户对」取标准差 0.9 个分位，是模型估计",
+    "sdQuintile": 0.9
+  },
+  "incomeCorrelation": 0.4,
+  "laborParticipation": {
+    "husband": 0.95,
+    "wife": null,
+    "note": "妻子在不在上班用 data/labor/career_probabilities.json 里的女性劳动参与率（16 岁以上全口径 59.1%， World Bank）；丈夫取 95%，是模型估计（全口径的男性 69.9% 里包含学生和老人，25～45 岁的已婚男性接近都在工作，没有找到分年龄的已婚男性口径）"
+  },
+  "model": {
+    "incomeNoiseSd": 0.25,
+    "child2HomogamyHighEdu": 0.8,
+    "child2WifeHigher": 0.8,
+    "divorceWifeHigher": 1.25,
+    "note": "收入相关取 0.4（配偶学历相关 0.5～0.6、收入匹配约三分之一之间）；收入随机项的对数标准差 0.25；高学历同质夫妇和「妻子学历高出丈夫」的夫妇二孩概率各乘 0.8（CFPS：同质婚里教育与生育负相关，妻子高出丈夫越多二孩概率越小）；「女高男低」的婚姻危机概率乘 1.25（CFPS 2010～2022：女高男低型异质婚离婚风险偏高）。乘数是模型估计"
+  },
+  "sources": [
+    { "field": "education.homogamyRate, education.heteroByCohort", "publisher": "中国家庭追踪调查 CFPS 2010～2020（媒体转述的研究）", "title": "女性学历「向下婚」正反超「向上婚」，对生育有何影响", "url": "https://view.inews.qq.com/a/20241024A00WPH00", "date": "2024-10-24" },
+    { "field": "education.observed[0], familyBackground.sameHukouRate", "publisher": "百度百科「同质婚」词条转引的研究", "title": "2021 年教育同质婚比例约 48%；户籍同质婚匹配率超过 80%", "url": "https://baike.quark.cn/baike?id=9b9e210c07184edc9e2288c31ea27e48", "date": "2026-09-05" },
+    { "field": "education.observed[2]", "publisher": "中国综合社会调查 CGSS（期刊论文摘要）", "title": "中国婚姻匹配模式及其对家庭收入不平等的影响：同学历婚姻组合平均占 47.73%", "url": "http://dianda.cqvip.com/Qikan/Article/Detail?id=7001302418", "date": "" },
+    { "field": "education.incomeAssort", "publisher": "CFPS 2010～2018（媒体转述）", "title": "上岸第一剑，为什么要先斩意中人：收入匹配约三分之一、职业相当 42%", "url": "https://www.sohu.com/a/819030970_121123957", "date": "2024-10-22" },
+    { "field": "ageDifference", "publisher": "学术研究（网易转载）", "title": "中国婚姻的年龄与教育匹配：1980 年以来的变与不变", "url": "https://www.163.com/dy/article/KMAF5N5Q0516CCR1.html", "date": "2026-02-21" },
+    { "field": "ageDifference（平均初婚年龄）", "publisher": "《中国人口普查年鉴-2020》", "title": "2020 年平均初婚年龄 28.67 岁，男 29.38 岁、女 27.95 岁", "url": "https://baike.baidu.com/item/%E5%B9%B3%E5%9D%87%E5%88%9D%E5%A9%9A%E5%B9%B4%E9%BE%84/22604537", "date": "" },
+    { "field": "model.divorceWifeHigher", "publisher": "上海政法学院、华东师范大学（CFPS 2010～2022）", "title": "婚姻匹配、性别观念与离婚风险：女高男低型异质婚离婚风险较高", "url": "https://guoyanwang.clcn.net.cn/DRCNet.Mirror.Documents.Web/DocSummary.aspx?DocID=8178976", "date": "2026-04-28" }
+  ]
+}
