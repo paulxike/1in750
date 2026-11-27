@@ -33,9 +33,9 @@ p { margin: 0 0 10px; }
 .china-map svg { display: block; width: 100%; height: auto; }
 .china-map .prov { fill: var(--paper); stroke: var(--rule); stroke-width: 5; stroke-linejoin: round; transition: fill .18s, stroke .18s; }
 .china-map .prov.avail { cursor: pointer; }
-.china-map .prov.avail:hover, .china-map .prov.avail:focus-visible { fill: color-mix(in srgb, var(--stamp) 24%, var(--paper)); stroke: var(--stamp); outline: none; }
+.china-map .prov.avail:hover, .china-map .prov.avail:focus-visible { fill: color-mix(in srgb, var(--accent) 72%, var(--paper)); stroke: var(--accent); outline: none; }
 .china-map .prov.on { fill: var(--accent); stroke: var(--accent); }
-.china-map .prov.unavailable { opacity: .38; cursor: default; }
+.china-map .prov.unavailable { cursor: default; }
 .top-actions { display: flex; align-items: center; gap: 12px; min-width: 0; }
 .top-stats { display: none; align-items: center; gap: 10px; min-width: 0; }
 .top.ingame .top-stats { display: flex; }
