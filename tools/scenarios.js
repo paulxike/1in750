@@ -2605,6 +2605,13 @@ CMath.random = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed /
       ['ironbowl', 'veteran', 'quitsmoke', 'm2', 'manykids', 'phd', 'hopper', 'early', 'divorce', 'all40', 'bp', 'boomerang'].every(x => rA.split(',').indexOf(x) >= 0) && rA.indexOf('smoketill') < 0 && rA.indexOf('dink') < 0 &&
       rB.split(',').indexOf('hometown') >= 0 && rB.indexOf('boomerang') < 0 && tA === '读书人' && tB.name === '普通人' && tB.why === '在株洲做30 年会计，到了年纪退休' && tC === '闯海人' && tD === '被裁过的人',
       [rA, rB, tA, tB.why, tC, tD].join(' | '));
+    const known40 = ['ironbowl', 'ironbowl', 'not-an-achievement', null];
+    const merge40 = W.mergeAchievementIds(known40, ['wave1', 'ironbowl', 'wave1', 'bad-id']);
+    const reopen40 = W.mergeAchievementIds(merge40.ids, ['wave2']);
+    const broken40 = W.mergeAchievementIds(null, 'wave1');
+    check('  本机成就收藏：合并后是「' + merge40.ids.join(',') + '」，只把「' + merge40.added.join(',') + '」算作新解锁；下一段再加入「' + reopen40.added.join(',') + '」后仍保留「' + reopen40.ids.join(',') + '」；重复编号、未知编号和坏存档不报错、不改动原记录',
+      merge40.ids.join(',') === 'ironbowl,wave1' && merge40.added.join(',') === 'wave1' && reopen40.ids.join(',') === 'ironbowl,wave1,wave2' && reopen40.added.join(',') === 'wave2' &&
+      broken40.ids.length === 0 && broken40.added.length === 0 && known40.join(',') === 'ironbowl,ironbowl,not-an-achievement,', merge40.ids.join(' '));
     // 真的人生里：每段解锁几个、有多少种解锁得到、称号的分布
     const achN = [], achSet = {}, titleSet = {};
     for (const r of reps40) { const a = W.achievementList(r); achN.push(a.length); for (const x of a) achSet[x.id] = 1; const t = W.lifeTitle(r).name; titleSet[t] = (titleSet[t] || 0) + 1; }

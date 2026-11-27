@@ -80,6 +80,17 @@ window.D750 = window.D750 || {};
     { id: 'lucky', name: '锦鲤', desc: '彩票中过奖', test: r => said(r, /中了个四等奖|中了个末等奖/) }
   ];
   W.achievementList = function (r) { return W.ACHIEVEMENTS.filter(a => { try { return !!r && a.test(r); } catch (e) { return false; } }); };
+  W.mergeAchievementIds = function (known, unlocked) {
+    const valid = new Set(W.ACHIEVEMENTS.map(a => a.id));
+    const ids = Array.isArray(known) ? known.filter(id => valid.has(id)) : [];
+    const merged = Array.from(new Set(ids)), added = [];
+    for (const id of Array.isArray(unlocked) ? unlocked : []) {
+      if (!valid.has(id) || merged.indexOf(id) >= 0) continue;
+      merged.push(id);
+      added.push(id);
+    }
+    return { ids: merged, added };
+  };
 
   // 称号：按先后顺序，第一条对得上的
   const TITLES = [

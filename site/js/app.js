@@ -1208,21 +1208,31 @@ window.D750 = window.D750 || {};
   const ACHV_KEY = 'd750.achv';
   // 称号和这一段解锁的成就。fresh：是刚走完的这一段，新解锁的记进 d750.achv（往届纪录里翻出来的、重走的、平行时空里的都不算新解锁）
   function awardPanel(r, fresh) {
-    const all = W.ACHIEVEMENTS, got = W.achievementList(r), ids = got.map(a => a.id), known = load(ACHV_KEY, []), isNew = {};
-    if (fresh) { for (const id of ids) if (known.indexOf(id) < 0) { known.push(id); isNew[id] = true; } store(ACHV_KEY, known); }
-    const t = W.lifeTitle(r), locked = all.filter(a => ids.indexOf(a.id) < 0);
-    const li = a => { const on = ids.indexOf(a.id) >= 0; return '<li class="achv' + (on ? ' got' : ' lock') + (isNew[a.id] ? ' new' : '') + '"><b>' + esc(a.name) + '</b><span>' + esc(a.desc) + '</span>' + (isNew[a.id] ? '<em>新解锁</em>' : '') + '</li>'; };
+    const all = W.ACHIEVEMENTS, got = W.achievementList(r), ids = got.map(a => a.id);
+    const saved = W.mergeAchievementIds(load(ACHV_KEY, []), ids), known = saved.ids, isNew = {};
+    if (fresh && saved.added.length) {
+      for (const id of saved.added) isNew[id] = true;
+      store(ACHV_KEY, known);
+    }
+    const t = W.lifeTitle(r), previous = all.filter(a => ids.indexOf(a.id) < 0 && known.indexOf(a.id) >= 0), locked = all.filter(a => known.indexOf(a.id) < 0);
+    const li = a => {
+      const here = ids.indexOf(a.id) >= 0, kept = known.indexOf(a.id) >= 0;
+      const note = isNew[a.id] ? '新解锁' : here ? '这一生' : '之前已解锁';
+      return '<li class="achv' + (kept ? ' got' : ' lock') + (isNew[a.id] ? ' new' : '') + '"><b>' + esc(a.name) + '</b><span>' + esc(a.desc) + '</span>' + (kept ? '<em>' + note + '</em>' : '') + '</li>';
+    };
     return '<div class="panel awards"><div class="kicker">这一生的称号</div><p class="lifetitle">' + esc(t.name) + '</p><p class="tiny">' + esc(t.why) + '。</p>' +
-      '<div class="kicker" style="margin-top:18px">解锁的成就 · ' + got.length + ' / ' + all.length + '</div>' +
-      (got.length ? '<ul class="achvs">' + got.map(li).join('') + '</ul>' : '<p class="hint">这一生一个成就也没有解锁。</p>') +
+      '<div class="kicker" style="margin-top:18px">本机成就收藏 · ' + known.length + ' / ' + all.length + '</div>' +
+      '<p class="tiny">成就会对应这一生的实际经历解锁，并一直保存在这个浏览器里；重开、刷新或走另一段人生都不会清除。</p>' +
+      (got.length ? '<ul class="achvs">' + got.map(li).join('') + '</ul>' : '<p class="hint">这一生没有新成就，以前解锁过的仍会保留。</p>') +
+      (previous.length ? '<details class="own"><summary>这一生之外，还解锁过 ' + previous.length + ' 个</summary><ul class="achvs">' + previous.map(li).join('') + '</ul></details>' : '') +
       (locked.length ? '<details class="own"><summary>还有 ' + locked.length + ' 个没解锁</summary><ul class="achvs">' + locked.map(li).join('') + '</ul></details>' : '') + '</div>';
   }
   // 成就图鉴（首页）：跨着所有走过的人生
   function awardDex() {
-    const known = load(ACHV_KEY, []), all = W.ACHIEVEMENTS;
+    const known = W.mergeAchievementIds(load(ACHV_KEY, []), []).ids, all = W.ACHIEVEMENTS;
     const li = a => '<li class="achv' + (known.indexOf(a.id) >= 0 ? ' got' : ' lock') + '"><b>' + esc(a.name) + '</b><span>' + esc(a.desc) + '</span></li>';
     const got = all.filter(a => known.indexOf(a.id) >= 0);
-    return '<details class="own" style="margin-top:12px"><summary>成就图鉴 · 解锁过 ' + got.length + ' / ' + all.length + '</summary><p class="tiny" style="margin:8px 0 0">走过的每一段人生里解锁过的都算，只留在这个浏览器里。</p><ul class="achvs">' + got.map(li).join('') + all.filter(a => known.indexOf(a.id) < 0).map(li).join('') + '</ul></details>';
+    return '<details class="own" style="margin-top:12px"><summary>成就图鉴 · 解锁过 ' + got.length + ' / ' + all.length + '</summary><p class="tiny" style="margin:8px 0 0">对应每一段人生的实际经历解锁，保存在这个浏览器里；重开、刷新或走另一段人生都不会清除，清除网站数据会一起清掉。</p><ul class="achvs">' + got.map(li).join('') + all.filter(a => known.indexOf(a.id) < 0).map(li).join('') + '</ul></details>';
   }
   // 这一生的账单（W.ledgerRows 把两边对平）
   function ledgerPanel(r) {
