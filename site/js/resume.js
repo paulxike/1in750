@@ -22,7 +22,7 @@ window.D750 = window.D750 || {};
 
   // 新开一段人生时的存档
   W.newJournal = function (L, o) {
-    return { v: 1, seed: L.seed, year: o.year || null, mode: o.mode === 'custom' ? 'custom' : 'random', custom: o.custom || null, yearMs: o.yearMs, auto: false, talent: o.talent || null,
+    return { v: 1, lifeVersion: 2, seed: L.seed, year: o.year || null, mode: o.mode === 'custom' ? 'custom' : 'random', custom: o.custom || null, yearMs: o.yearMs, auto: false, talent: o.talent || null,
       elapsed: 0, waits: 0, pending: null, fp: '', choices: [], ev: [], head: null, savedAt: 0 };
   };
 
@@ -41,6 +41,7 @@ window.D750 = window.D750 || {};
   W.replayLife = async function (rp, cfg, opts, alter) {
     if (!rp || !rp.seed) return null;
     const L = W.createLife(rp.seed, cfg), ch = rp.choices || [], ev = rp.ev || [], cards = [];
+    if (!(rp.lifeVersion >= 2)) delete L.flags.trajectoryLife;
     let ptr = 0, waits = 0, off = false, forked = false, missed = 0, clsPtr = 0;
     const ctx = { opts: opts || {}, ui: true, note: () => '', classmates: () => [],
       ask: async card => {

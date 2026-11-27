@@ -176,6 +176,7 @@ window.D750 = window.D750 || {};
     L.tm = -1;
     log(L, ctx, L.retireAge + ' 岁这一年，你退休了。', '+', null, 7);
     if (W.retireChoice) await W.retireChoice(L, ctx);
+    if (W.trajectoryRetireChoices) await W.trajectoryRetireChoices(L, ctx);
     // 还投在外面、借在外面的钱：到了期的见分晓，没到期的收回来
     if (W.mishapsSettle) await W.mishapsSettle(L, ctx);
     // 住房公积金：退休时整笔取出来，并进存款
@@ -706,6 +707,7 @@ W.armySavings = function (L) {
         const card = cardSophomore(L, false);
         card.apply(L, await ctx.ask(card));
       }
+      if (W.trajectorySchoolChoices && L.flags.askedYear !== L.year) await W.trajectorySchoolChoices(L, ctx);
       // 重修的课没过：这一年的毕业作废，再读一年
       if (L.flags.delayGrad && L.edu.year >= total) {
         L.flags.delayGrad = false; L.edu.year--;
@@ -727,6 +729,7 @@ W.armySavings = function (L) {
     if (ph === 'master') {
       L.edu.year++;
       if (L.edu.year === 2 && !L.flags.sbldAsked) { L.flags.sbldAsked = true; await W.sbld(L, ctx); return; }
+      if (W.trajectorySchoolChoices && L.flags.askedYear !== L.year) await W.trajectorySchoolChoices(L, ctx);
       // 硕士毕业（去工作、考公、接着读博都算毕业了）：记下毕业的年份，身份纪录的学历才不会一直写着「在读」
       if (L.edu.year >= 3) { L.edu.gradYear = L.year; await W.masterGraduate(L, ctx); }
       return;
@@ -737,6 +740,7 @@ W.armySavings = function (L) {
       if (n === 1) log(L, ctx, '这一年开始博士课题，文献读到了眼睛发花。', '', null, 6);
       if (n === 2) log(L, ctx, W.chance(L, 0.6) ? '这一年第一篇投稿被拒了，审稿意见有十四条。' : '这一年你的第一篇论文录用了。', W.chance(L, 0.5) ? '-' : '+', null, 6);
       if (n === 3) log(L, ctx, '这一年你开始帮导师带本科生的毕业论文。', '', null, 6);
+      if (W.trajectorySchoolChoices && L.flags.askedYear !== L.year) await W.trajectorySchoolChoices(L, ctx);
       if (n >= plan) {
         // 论文没赶上这一年的答辩，就再读一年
         if (n === plan && W.chance(L, 0.25)) { log(L, ctx, '论文还差一章，导师让你延期一年再答辩。', '-', null, 6); return; }
@@ -768,6 +772,7 @@ W.armySavings = function (L) {
     }
     if (ph === 'abroad') {
       L.edu.year++;
+      if (W.trajectorySchoolChoices && L.flags.askedYear !== L.year) await W.trajectorySchoolChoices(L, ctx);
       if (L.edu.year >= (L.flags.abroadUg ? 4 : 2)) {
         if (L.flags.abroadUg) { L.edu.gradYear = L.year; L.edu.tier = upTier('public'); log(L, ctx, '你从国外的学校本科毕业，回国了。', '+', null, 6); }
         else { L.edu.level = 'master'; L.edu.gradYear = L.year; L.edu.tier = upTier(L.edu.tier); L.edu.masterFrom = '海外'; log(L, ctx, '你从国外的学校硕士毕业，回国了。', '+', null, 6); }

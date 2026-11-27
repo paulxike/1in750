@@ -33,6 +33,7 @@ CMath.random = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed /
   }
   const cfg = W.buildConfig(raw);
   W.cfgData = cfg;
+  W.NO_TRAJECTORY = true;
   let failures = 0, checks = 0;
   const check = (name, ok, detail) => { checks++; if (!ok) failures++; console.log((ok ? '  ok  ' : '  FAIL') + ' ' + name + (detail ? '：' + detail : '')); };
 
@@ -41,6 +42,7 @@ CMath.random = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed /
     reseed(Number(String(tag).replace(/\D/g, '')) || 7);
     const L = W.createLife(tag, cfg);
     L.flags.expandedLife = !!(opts && opts.expandedLife);
+    L.flags.trajectoryLife = !!(opts && opts.trajectoryLife);
     const seen = [], bad = { civilOverAge: 0, armyOverAge: 0, grassOver: 0 };
     const ctx = {
       opts: opts || {},
@@ -2802,6 +2804,63 @@ CMath.random = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed /
       const card = { id, options: [{ id: 'a', label: '甲' }, { id: 'b', label: '乙', disabled: true }] };
       return W.autoChoice(card) === 'a';
     }));
+  }
+
+  console.log('\n【43】人生轨迹事件：教育、职业、迁移、家庭、法律与晚年');
+  {
+    const HEN43 = cfg.provinces.find(p => p.name === '河南');
+    const trajBase = tag => {
+      const L = W.createLife(tag, cfg);
+      L.flags.trajectoryLife = true; L.baseYear = 2026; L.year = 2030; L.age = 35; L.phase = 'work';
+      L.cand = { prov: HEN43, urban: true, gender: 'm', q: 3 };
+      L.st = { k: 75, h: 70, s: 65, he: 80 };
+      L.money = { savings: 500000, debt: 0, income: 0, house: { balance: 100000, pay: 5000, rate: 0.04, value: 500000, base: 500000, year: 2028 } };
+      L.family = { partner: '小安', married: true, marriedYear: 2028, childBorn: [2018], children: 1, kids: [{ name: '小安', born: 2018 }] };
+      L.job = { title: '经理', jobs: ['专员', '主管', '经理'], salary: 240000, base: 240000, monthly: 20000, sector: 'corporate', stab: 0.7, level: 2, startYear: 2025, track: 'sales' };
+      L.cityTier = '二线'; L.city = '郑州'; L.workProv = '河南'; L.log = [];
+      return L;
+    };
+    const school = trajBase('trajSchool43'); school.phase = 'bachelor'; school.edu.year = 3; school.age = 21; school.year = 2010; school.flags.lab = true;
+    const schoolEvents = W.trajectorySchoolEvents(school);
+    check('  联合培养与科研转化在大学和研究生阶段进入事件池', schoolEvents.map(e => e.id).sort().join(',') === 'jointTraining,researchTransfer', schoolEvents.map(e => e.id).join(','));
+    for (const e of schoolEvents) {
+      const card = e.card();
+      check('  ' + e.id + ' 提供多个长期分支且自动策略可选', card.options.length >= 3 && card.options.some(o => o.id === W.autoChoice(card)), card.options.map(o => o.label).join(' / '));
+    }
+
+    const states = [trajBase('trajWork43')];
+    const policy = trajBase('trajPolicy43'); policy.year = 2022; policy.job.track = 'edutrain'; states.push(policy);
+    const single = trajBase('trajSingle43'); single.family.married = false; single.family.marriedYear = null; states.push(single);
+    const noKid = trajBase('trajAdopt43'); noKid.family.childBorn = []; noKid.family.children = 0; noKid.family.kids = []; states.push(noKid);
+    const care = trajBase('trajCare43'); care.age = 42; states.push(care);
+    const expected = ['degreeRequired', 'industryOffer', 'companyRestructure', 'newVenture', 'policyShift', 'familyBusiness', 'workVisible', 'megaProject', 'partnerMove', 'buyHukou', 'returnHome', 'immigrate', 'disasterMove', 'prenup', 'partnerBiz', 'careSpouse', 'kidPath', 'adopt', 'legacy', 'legalDispute', 'patent', 'viral', 'volunteer', 'communityLead'];
+    const pool = [], seen = new Set();
+    for (const L of states) for (const e of W.trajectoryWorkEvents(L)) { pool.push(e); seen.add(e.id); }
+    check('  职业、迁移、家庭、法律与社会事件全部进入可选池', expected.every(id => seen.has(id)), expected.filter(id => !seen.has(id)).join(',') || expected.length + ' 类');
+    const badCard = pool.filter(e => { const c = e.card(); return !c.options.length || c.options.map(o => o.id).indexOf(W.autoChoice(c)) < 0; });
+    check('  所有轨迹卡都有可选项，自动策略不会选到禁用项', !badCard.length, badCard.map(e => e.id).join(','));
+
+    const origChance = W.chance, origWpick = W.wpick, origNo = W.NO_TRAJECTORY;
+    try {
+      W.NO_TRAJECTORY = false; W.chance = () => true; W.wpick = (L, es) => es[0];
+      const L = trajBase('trajAsk43'); let asked = null;
+      const ran = await W.trajectoryWorkChoices(L, async c => { asked = c; return c.options[0].id; }, {});
+      check('  工作阶段每年最多接一张轨迹卡，并写入年度预算', ran && asked && asked.id === 'degreeRequired' && L.flags.askedYear === L.year && L.flags.degreeRequiredAsked, asked && asked.title);
+      const old = trajBase('trajOld43'); delete old.flags.trajectoryLife; const oldFp = W.lifeFingerprint(old); let oldAsked = false;
+      const oldRan = await W.trajectoryWorkChoices(old, async () => { oldAsked = true; return 'stay'; }, {});
+      check('  旧存档没有轨迹标记时跳过新事件，重放不中断', !oldRan && !oldAsked && W.lifeFingerprint(old) === oldFp);
+      check('  新存档带有轨迹版本标记，旧标记不会被误开启', W.newJournal(trajBase('trajVersion43'), {}).lifeVersion === 2);
+    } finally { W.chance = origChance; W.wpick = origWpick; W.NO_TRAJECTORY = origNo; }
+
+    W.NO_TRAJECTORY = false;
+    const retire = trajBase('trajRetire43'); retire.age = 60; retire.year = 2068; retire.retireAge = 60; let retireCard = null;
+    await W.trajectoryRetireChoices(retire, { ask: async c => { retireCard = c; return 'home'; } });
+    check('  退休后可以选择迁居，并改变居住城市', retireCard && retireCard.id === 'retireMove' && retire.flags.retireMove === 'home' && retire.city.indexOf('家乡') >= 0, retireCard && retireCard.title);
+    const full = await live('trajFull43', { army: 'no', early: 'none', graduate: 'job' }, { year: 2026, province: HEN43, trackId: 'physics', score: 610, expandedLife: true, trajectoryLife: true });
+    W.NO_TRAJECTORY = true;
+    const tids = full.seen.map(s => s.id).filter(id => expected.indexOf(id) >= 0 || id === 'retireMove' || id === 'jointTraining' || id === 'researchTransfer');
+    check('  完整人生能走到退休迁居，轨迹卡与报告映射齐全', tids.indexOf('retireMove') >= 0 && expected.every(id => W.DECISIONS[id]) && ['jointTraining', 'researchTransfer', 'retireMove'].every(id => W.DECISIONS[id]), tids.join(','));
+    check('  所有轨迹卡都有自动策略且只选可用项', expected.concat(['jointTraining', 'researchTransfer', 'retireMove']).every(id => W.DECISIONS[id] && W.autoChoice({ id, options: [{ id: 'a', label: '甲' }, { id: 'b', label: '乙', disabled: true }] }) === 'a'));
   }
 
   console.log('\n共 ' + checks + ' 项检查，' + (failures ? failures + ' 项没通过' : '全部通过'));

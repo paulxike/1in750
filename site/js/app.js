@@ -881,7 +881,7 @@ window.D750 = window.D750 || {};
           L.report.incomes = L.series.map(x => x.income);
           // 这一局是怎么走下来的：种子、开局、每张卡片问的是什么、选了哪一项、等待时做了什么。往后的算法更新了，可以照着它重走一遍；
           // t、a、o 是卡片的标题、岁数和选项，报告页的「平行时空」从这里列出可以改的选择
-          L.report.replay = { seed: L.seed, year: J.year, mode: J.mode, custom: J.custom, talent: J.talent, choices: (S.journal.choices || []).map(c => ({ id: c.id, c: c.c, n: c.n, y: c.y, t: c.t, a: c.a, o: c.o })), ev: (S.journal.ev || []).slice(0), cls: (S.journal.cls || []).slice(0) };
+          L.report.replay = { seed: L.seed, lifeVersion: S.journal.lifeVersion, year: J.year, mode: J.mode, custom: J.custom, talent: J.talent, choices: (S.journal.choices || []).map(c => ({ id: c.id, c: c.c, n: c.n, y: c.y, t: c.t, a: c.a, o: c.o })), ev: (S.journal.ev || []).slice(0), cls: (S.journal.cls || []).slice(0) };
           // 问过的每一张卡片（和 replay.choices 的次序一一对应，平行时空按这个次序号找到要改的那一张）
           L.report.cards = (S.journal.choices || []).map(c => ({ id: c.id, title: c.t || '', year: c.y, age: c.a, options: (c.o || []).map(x => ({ id: x[0], label: x[1] })), chosen: c.c }));
           clearResume();
@@ -914,6 +914,7 @@ window.D750 = window.D750 || {};
       }
     }
     const L = W.createLife(J ? J.seed : String(Date.now()) + '-' + Math.random().toString(36).slice(2, 8), cfg);
+    if (J && !(J.lifeVersion >= 2)) delete L.flags.trajectoryLife;
     S.life = L; S.peers = []; S.peersPromise = null; S.classmates = []; S.classmatesPromise = null; S.same = []; S.samePromise = null; S.netSel = null; S.speed = 1; S.paused = false; S.auto = false;
     if (!J) clearResume();                      // 新开一段：先清掉上一段的存档（它会把内存里的档也清掉，所以要放在建新档之前）
     S.journal = J || W.newJournal(L, { mode: S.mode, custom: customSnap(), yearMs: S.yearMs, year: examYear(), talent: S.talent || null });
