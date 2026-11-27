@@ -532,9 +532,11 @@ window.D750 = window.D750 || {};
     const xLabels = xYears.map((y, i) => '<span style="left:' + ((y - first + 0.5) / n * 100).toFixed(2) + '%">' + y + '</span>').join('');
     // 图上方：选定的那一年（默认今年；今年不是最多的一年时顺带说出最多的一年）
     const head = sel === cur ? candCurSub(cs) : candSelSub(cs, sel);
+    const headSize = years.reduce((longest, y) => [candSub(cs, y), candSelSub(cs, y)].reduce((a, text) => text.length > a.length ? text : a, longest), candCurSub(cs));
     return '<figure class="candchart" id="candchart">' +
       '<figcaption><div class="kicker">1977 年恢复高考以来，每年的报名人数 · 红色的那一年是你选定的时间</div>' +
-      '<div class="chead"><b class="num" id="ccNum">' + esc(wanTxt(by[sel])) + '</b><span id="ccSub">' + esc(head) + '</span></div></figcaption>' +
+      '<div class="chead"><b class="num" id="ccNum">' + esc(wanTxt(by[sel])) + '</b><span id="ccSub">' + esc(head) + '</span>' +
+      '<span class="chead-sizer" aria-hidden="true">' + esc(headSize) + '</span></div></figcaption>' +
       '<div class="cbody"><div class="cy" aria-hidden="true">' + yLabels + '</div>' +
       '<div class="cplot"><svg id="ccSvg" viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none" tabindex="0" role="img" aria-label="柱状图：1977 年到 ' + cs.last + ' 年每年的高考报名人数，选定的年份是 ' + sel + ' 年，' + esc(wanTxt(by[sel])) + '人报名。左右方向键逐年移动，回车选定。">' + grid + bars + '</svg></div></div>' +
       '<div class="cx" aria-hidden="true">' + xLabels + '</div>' +

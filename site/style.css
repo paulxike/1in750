@@ -59,9 +59,10 @@ p { margin: 0 0 10px; }
 .panel.resume p b { font-size: 17px; }
 /* 首页：1977 年恢复高考以来逐年的报名人数（柱状图）。左边是纵轴刻度，中间是柱子，下面是年份 */
 .candchart { margin: 22px 0; background: var(--card); border: 1px solid var(--rule); border-radius: 6px; padding: 16px 18px 12px; }
-.candchart .chead { display: flex; align-items: baseline; flex-wrap: wrap; gap: 2px 14px; margin: 6px 0 12px; }
-.candchart .chead .num { font-size: clamp(34px, 6vw, 46px); line-height: 1.1; font-variant-numeric: tabular-nums; }
-.candchart .chead span { color: var(--ink2); font-size: 14.5px; }
+.candchart .chead { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: start; gap: 2px 14px; margin: 6px 0 12px; }
+.candchart .chead .num { grid-area: 1 / 1; min-width: 3.3em; font-size: clamp(34px, 6vw, 46px); line-height: 1.1; font-variant-numeric: tabular-nums; }
+.candchart .chead span { grid-area: 1 / 2; color: var(--ink2); font-size: 14.5px; }
+.candchart .chead .chead-sizer { visibility: hidden; pointer-events: none; user-select: none; }
 .candchart .cbody { display: flex; gap: 8px; padding-bottom: 7px; }
 .candchart .cy, .candchart .cplot { position: relative; height: 220px; }
 .candchart .cy { flex: none; width: 3.8em; font-size: 12px; color: var(--ink3); font-variant-numeric: tabular-nums; }
