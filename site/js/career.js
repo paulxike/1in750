@@ -352,14 +352,14 @@ window.D750 = window.D750 || {};
     const ids = item.majors || [];
     return ids.indexOf(m.id) >= 0 || (item.track && W.trackMatch(L, W.TRACK(item.track)) >= 1);
   }
-  function jobChance(L, cluster, industry, job) {
+  W.jobChance = function (L, cluster, industry, job) {
     const fit = majorMatches(L, industry) && (!job.track || W.trackMatch(L, W.TRACK(job.track)) >= 1);
     const demand = clamp(0.72 + nz(cluster.demand, 1) * 0.22 + nz(industry.scale, 3) * 0.035, 0.65, 1.12);
     const edu = { hs: 0.82, co: 0.86, ba: 0.9, ma: 0.94, ph: 0.96 }[W.levelKey(L)] || 0.9;
     const skill = clamp((L.st.k - 55) / 250, -0.12, 0.16);
     const base = fit ? 0.7 : 0.22;
     return clamp(base * demand * edu + skill + (fit ? (W.employRate(L) - 0.86) * 0.35 : 0), 0.06, 0.95);
-  }
+  };
   function clusterChoices(L, excluded) {
     const all = L.cfg.cityClusters || [];
     const major = L.edu.major && L.edu.major.id;
@@ -414,12 +414,12 @@ window.D750 = window.D750 || {};
         major ? '你的专业是' + major.name + '。对口岗位更容易通过筛选；不对口也能投，只是机会明显少一些。' : '你还没有大学专业，先从能入行的岗位看起。'],
       options: jobs.map((j, i) => {
         const fit = majorMatches(L, industry) && (!j.track || W.trackMatch(L, W.TRACK(j.track)) >= 1);
-        return { id: 'j' + i, label: j.title, hint: '税前约 ' + wan(j.min) + '–' + wan(j.max) + ' 万/年（2026 年口径） · 录用机会约 ' + Math.round(jobChance(L, cluster, industry, j) * 100) + '% · ' + (fit ? '专业相关' : '需从基础岗切入') };
+        return { id: 'j' + i, label: j.title, hint: '税前约 ' + wan(j.min) + '–' + wan(j.max) + ' 万/年（2026 年口径） · 录用机会约 ' + Math.round(W.jobChance(L, cluster, industry, j) * 100) + '% · ' + (fit ? '专业相关' : '需从基础岗切入') };
       })
     });
     const job = jobs[Number(String(r).slice(1))] || jobs[0];
     const fit = majorMatches(L, industry) && (!job.track || W.trackMatch(L, W.TRACK(job.track)) >= 1);
-    if (W.chance(L, jobChance(L, cluster, industry, job))) return marketOffer(L, cluster, industry, job, fit);
+    if (W.chance(L, W.jobChance(L, cluster, industry, job))) return marketOffer(L, cluster, industry, job, fit);
     return { missed: true, job, fit };
   }
   W.chooseMarketCareer = async function (L, ctx) {
@@ -496,6 +496,36 @@ window.D750 = window.D750 || {};
     const market = L.year >= 2012 && L.edu.level !== 'phd' && L.cfg.cityClusters && L.cfg.cityClusters.length;
     if (!market) return offerLegacyCareer(L, ctx);
     const o = await W.chooseMarketCareer(L, ctx);
+    const choice = await ctx.ask({
+      id: 'careerStart', kicker: '毕业去向', title: '第一份工作，怎么开始', meta: meta(L),
+      text: ['你拿到了' + o.cluster + '的' + o.title + '录用通知，税前年包约 ' + wan(o.annual) + ' 万。', '也可以不马上接受：先实习攒经历、留一年整理方向，或者靠自己的一技之长先做起来。'],
+      options: [
+        { id: 'accept', label: '接受录用，正式入职', hint: '去' + o.city + ' · 税前约 ' + wan(o.annual) + ' 万/年 · ' + (o.jobMatch ? '专业对口' : '跨行就业') },
+        { id: 'intern', label: '先实习一年，再找工作', hint: '收入较低 · 积累经验，明年重新择业' },
+        { id: 'gap', label: '间隔一年，先想清楚', hint: '备考、休息或做项目 · 明年再进入就业市场' },
+        { id: 'self', label: '先做自由职业 / 小生意', hint: '时间自由，收入不稳定 · 从接单和个体经营开始' }
+      ],
+      w: { accept: 0.72, intern: 0.12, gap: 0.08, self: 0.08 }
+    });
+    if (choice !== 'accept') {
+      L.phase = 'work'; L.flags.careerWaitUntil = L.year + 1;
+      if (choice === 'intern') {
+        const annual = Math.round(o.annual * 0.3 / 1000) * 1000;
+        L.job = { title: '实习生', jobs: ['实习生', '助理'], salary: annual, base: annual, monthly: Math.round(annual / 12), sector: 'corporate', stab: 1, level: 0, startYear: L.year, tag: '毕业实习', track: o.track, major: L.edu.major, tempYears: 1 };
+        L.cityTier = o.cityTier; L.city = o.city; L.workProv = W.CITY_PROV[L.city] || L.cand.prov.name;
+        log(L, ctx, '你没有急着签正式合同，先在' + L.city + '做起了实习生，打算一年后再认真选一次。', '', null, 8);
+      } else if (choice === 'gap') {
+        L.job = null;
+        L.cityTier = '三四线'; L.city = L.cand.prov.name + '（家）'; L.workProv = L.cand.prov.name;
+        log(L, ctx, '你把录用通知婉拒了，先在家乡休整一年。这一年用来备考、做项目，也把想去的方向想清楚。', '', null, 8);
+      } else {
+        const annual = 96000, monthly = Math.round(annual / 12 / 100) * 100;
+        L.job = { title: '自由职业者', jobs: ['自由职业者', '小团队负责人'], salary: annual, base: annual, monthly, sector: 'flex', stab: 0.7, level: 0, startYear: L.year, tag: '自由职业 / 个体经营', track: 'freelance', major: L.edu.major, selfStart: true };
+        L.cityTier = '三四线'; L.city = L.cand.prov.name + '（家）'; L.workProv = L.cand.prov.name;
+        log(L, ctx, '你没有去公司报到，而是在家乡做起了自由职业。接单、报价、交付，每一件事都得自己张罗。', '', null, 8);
+      }
+      return;
+    }
     const pay = W.thenNow ? W.thenNow(L, o.salary * W.eraLevel(L).inc) : Math.round(o.salary) + ' 元';
     L.job = { title: o.title, jobs: o.jobs, salary: o.salary * 12, base: o.salary * 12, monthly: o.salary, sector: o.sector || 'corporate', stab: o.stab, level: 0, startYear: L.year, tag: o.tag, major: L.edu.major, track: o.track || '', tenure: !!o.tenure, tempYears: o.tempYears || 0,
       cluster: o.cluster, clusterId: o.clusterId, industry: o.industry, industryId: o.industryId, jobMatch: o.jobMatch, marketSalary: o.annual };

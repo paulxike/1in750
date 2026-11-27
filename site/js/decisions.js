@@ -7,7 +7,11 @@ window.D750 = window.D750 || {};
   // 工作阶段每一年结束时检查的抉择。一年里最多弹一张可选的卡片，免得一局里卡片太多、超过 20 分钟。
   W.workDecisions = async function (L, ctx) {
     const A = W.ASSUME, cfg = L.cfg, job = L.job;
-    if (!job) return W.startCareer(L, ctx);
+    if (!job) {
+      if (L.flags.careerWaitUntil > L.year) return;
+      return W.startCareer(L, ctx);
+    }
+    if (L.flags.careerWaitUntil > L.year) return;
     let asked = false;
     const ask = async card => { asked = true; L.flags.askedYear = L.year; return ctx.ask(card); };
     const locked = L.year < (L.flags.lockUntil || 0);   // 公费师范生的 6 年服务期
@@ -540,7 +544,7 @@ window.D750 = window.D750 || {};
       if (r === 'early') L.elastic = -Math.min(nz(cfg.ret.elasticEarlier, 3), Math.max(0, base - orig), Math.max(0, base - L.age - 1));
       else if (r === 'late') L.elastic = Math.min(nz(cfg.ret.elasticLater, 3), 3);
       else L.elastic = 0;
-      log(L, ctx, r === 'early' ? '你申请了弹性提前退休。' : r === 'late' ? '你和单位说好，再多干三年。' : '你打算到点就退。');
+      log(L, ctx, r === 'early' ? '你申请了弹性提前退休。' : r === 'late' ? '你和单位说好，把退休时间延后三年。' : '你打算到点就退。');
     }
   };
 

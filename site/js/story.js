@@ -655,6 +655,7 @@ W.armySavings = function (L) {
 
   // 一年的开头（7 月到 9 月）：退伍的人回校，刚毕业的人找工作，最后一年的安排，征兵
   async function startOfYear(L, ctx) {
+    if (L.flags.careerWaitUntil === L.year) { L.flags.careerWaitUntil = null; L.flags.careerDue = true; }
     if (L.flags.demobilized) { L.flags.demobilized = false; log(L, ctx, '你退伍复学，回到了原来的班级。', '+', null, 9); }
     if (L.flags.gongfeiStart) { L.flags.gongfeiStart = false; log(L, ctx, '按协议，你回到本省的中小学当了老师，有编制，至少要教满 6 年。', '+', null, 8); }
     if (L.flags.careerDue) { L.flags.careerDue = false; await W.offerCareer(L, ctx); return; }

@@ -1674,8 +1674,8 @@ CMath.random = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed /
     check('  应届起薪相当于平均工资的倍数：本科 1993 年 1.25、2005 年 1.0、2012 年 0.78、2020 年 0.61，专科 2012 年 0.64、2020 年 0.52；高中毕业的 1993 年 0.5、2005 年 0.37；2024 年起都是 1', W.startRatio(cfg, 'ba', 1995) > W.startRatio(cfg, 'ba', 2020) && W.startRatio(cfg, 'ba', 1995) > 1.8 && Math.abs(W.startRatio(cfg, 'ba', 2020) - 1.02) < 0.03 && W.startRatio(cfg, 'hs', 1985) > W.startRatio(cfg, 'hs', 2010) && ['hs', 'co', 'ba', 'ma', 'ph'].every(k => W.startRatio(cfg, k, 2024) === 1 && W.startRatio(cfg, k, 2033) === 1), ['ba', 'co', 'hs'].map(k => [1985, 1995, 2005, 2012, 2020].map(y => W.startRatio(cfg, k, y).toFixed(2)).join('/')).join(' '));
     const firstPay = {};
     for (const y of [1985, 1998, 2026]) for (let i = 1; i <= 40; i++) {
-      const r = await live('pay' + y + '_' + i, {}, { year: y, province: HEN27, trackId: 'physics', score: [665, 610, 560, 500, 450][i % 5] });
-      const L = r.L, s23 = L.series.find(x => x.year === L.job.startYear + 1 && x.income > 0) || L.series.find(x => x.age === 23 && x.income > 0) || L.series.find(x => x.income > 0);
+      const r = await live('pay' + y + '_' + i, { careerStart: 'accept' }, { year: y, province: HEN27, trackId: 'physics', score: [665, 610, 560, 500, 450][i % 5] });
+      const L = r.L, s23 = L.series.find(x => x.year === L.job.startYear + 1 && x.income > 0);
       if (!s23) continue;
       const cy = L.baseYear + s23.age - 18, inc = W.eraLevel({ cfg, baseYear: L.baseYear, year: cy, cand: { urban: true } }).inc, avg = cfg.wages.nonPrivate / 12 * inc;
       const k = ['bachelor', 'master', 'phd'].indexOf(L.edu.level) >= 0 ? 'ba' : L.edu.level === 'college' ? 'co' : 'hs';
@@ -2483,7 +2483,7 @@ CMath.random = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed /
     // 4. 真的人生：虚拟货币（2013 年高考的）、银行理财（2012 年高考的）、第二套房（2012 年高考的）、长租公寓（2015 年高考的）、期房（今年高考的）
     const run38 = async (tag, force, year, n) => { const out = []; for (let i = 1; i <= n; i++) { const r = await live(tag + i, Object.assign({ early: 'none', army: 'no' }, force), { year, province: HEN38, trackId: 'physics', score: [665, 560, 450, 400][i % 4] }); out.push(r); } return out; };
     const has38 = (r, re) => r.L.log.some(x => re.test(x.text));
-    const crypto = (await run38('cr38_', { crypto: 'buy', house: 'no', car: 'no' }, 2013, 240)).filter(r => r.seen.some(s => s.id === 'crypto'));
+    const crypto = (await run38('cr38_', { crypto: 'buy', house: 'no', car: 'no' }, 2013, 320)).filter(r => r.seen.some(s => s.id === 'crypto'));
     const cryptoDone = crypto.filter(r => has38(r, /币价/));
     const wmCard0 = W.MISHAP.invest.wm.card; W.MISHAP.invest.wm.card = 0.5;
     const wm = (await run38('wm38_', { wm: 'put', house: 'no', car: 'no' }, 2005, 150)).filter(r => r.seen.some(s => s.id === 'wm'));
@@ -2720,8 +2720,21 @@ CMath.random = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed /
         return W.autoChoice(card);
       }));
       const role = cards.find(c => c.id === 'jobRole');
-      check('  2026 年计算机本科：先选长三角，再选数字经济，最后选软件开发工程师', L.job && L.job.clusterId === 'yangtze' && L.job.industryId === 'digital' && L.job.title === '软件开发工程师' && L.job.jobMatch === true && cards.map(c => c.id).join(',') === 'jobCluster,jobIndustry,jobRole', [L.job && L.job.cluster, L.job && L.job.industry, L.job && L.job.title].join(' / '));
+      check('  2026 年计算机本科：先选长三角，再选数字经济，最后选软件开发工程师', L.job && L.job.clusterId === 'yangtze' && L.job.industryId === 'digital' && L.job.title === '软件开发工程师' && L.job.jobMatch === true && cards.map(c => c.id).join(',') === 'jobCluster,jobIndustry,jobRole,careerStart', [L.job && L.job.cluster, L.job && L.job.industry, L.job && L.job.title].join(' / '));
+      const direct = cards.find(c => c.id === 'careerStart');
+      check('  毕业去向提供正式入职、实习、间隔年和自由职业四条路，权重合计为 1', !!direct && direct.options.length === 4 && direct.options.reduce((s, o) => s + direct.w[o.id], 0).toFixed(6) === '1.000000' && direct.options.every(o => direct.w[o.id] > 0), direct && direct.options.map(o => o.label).join(' / '));
+      check('  岗位概率由公开函数计算，相关专业机会高于完全不对口', W.jobChance(L, L.cfg.cityClusters.find(c => c.id === 'yangtze'), L.cfg.cityClusters.find(c => c.id === 'yangtze').industries.find(i => i.id === 'digital'), { title: '软件开发工程师', track: 'tech' }) > W.jobChance(L, L.cfg.cityClusters.find(c => c.id === 'yangtze'), L.cfg.cityClusters.find(c => c.id === 'yangtze').industries.find(i => i.id === 'finance'), { title: '法务专员', track: 'law' }));
       check('  岗位卡显示薪资区间、录用概率和专业相关性，工资为 2026 年税前年包口径', !!role && role.options.every(o => /税前约/.test(o.hint) && /录用机会约/.test(o.hint)) && /专业相关/.test(role.options.find(o => o.label === '软件开发工程师').hint) && L.job.marketSalary > 0 && L.job.monthly * 12 === L.job.salary, role && role.options.map(o => o.hint).join(' | '));
+
+      for (const pair of [['intern', '先实习一年'], ['gap', '间隔一年'], ['self', '自由职业']]) {
+        const D = mk41(2026), path = [];
+        await W.offerCareer(D, ctx41(async card => {
+          path.push(card.id);
+          if (card.id === 'careerStart') return pair[0];
+          return card.options[0].id;
+        }));
+        check('  选择' + pair[1] + '后进入对应状态，并在次年重新取得择业机会', D.flags.careerWaitUntil === 2027 && (pair[0] === 'gap' ? !D.job : !!D.job) && path.indexOf('careerStart') >= 0 && (pair[0] !== 'self' || D.job.salary === 96000), D.job ? D.job.title + ' / 年 ' + D.job.salary : '无工作');
+      }
 
       W.chance = () => false;
       const M = mk41(2026), missed = [];
