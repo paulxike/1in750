@@ -3,6 +3,14 @@ window.D750 = window.D750 || {};
   const S = W.state;
   const $ = id => document.getElementById(id);
   const esc = W.esc, wan = W.wan, pct1 = W.pct1;
+  try {
+    const backup = localStorage.getItem('d750.achv-test-backup');
+    if (backup !== null) {
+      if (backup === '__NONE__') localStorage.removeItem('d750.achv');
+      else localStorage.setItem('d750.achv', backup);
+      localStorage.removeItem('d750.achv-test-backup');
+    }
+  } catch (e) { /* ignore */ }
   let cfg = null;
   // 在校阶段按月推进后，一年不再是固定格数，这三个档位按「走完一段约 8 / 12 / 16 分钟」重新标定
   const LEN = [{ ms: 3800, label: '约 8 分钟' }, { ms: 7000, label: '约 12 分钟' }, { ms: 10500, label: '约 16 分钟' }];
