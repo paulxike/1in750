@@ -40,7 +40,7 @@ window.D750 = window.D750 || {};
       lines += '<path class="move" d="M' + a.pos.x + ' ' + a.pos.y + 'Q' + Math.round((a.pos.x + b.pos.x) / 2 - dy * k) + ' ' + Math.round((a.pos.y + b.pos.y) / 2 + dx * k) + ' ' + b.pos.x + ' ' + b.pos.y + '" marker-end="url(#' + id + 'a)"><title>' + esc(a.why + ' → ' + b.why) + '</title></path>';
     }
     // 去过的地方（住过的地方不再画小圈），出差和旅游的小圈也按时间顺序连起来
-    let dots = '', tripLines = '', tripRoute = r.tripRoute || trips;
+    let dots = '', tripLines = '', tripRoute = r.tripRoute || [];
     for (let i = 1; i < tripRoute.length; i++) {
       const a = tripRoute[i - 1], b = tripRoute[i];
       if (!a.pos || !b.pos || (a.pos.x === b.pos.x && a.pos.y === b.pos.y)) continue;

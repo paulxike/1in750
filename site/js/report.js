@@ -205,17 +205,36 @@ window.D750 = window.D750 || {};
     out.sort((a, b) => b.n - a.n || String(a.city || a.place || '').localeCompare(String(b.city || b.place || ''), 'zh'));
     return out;
   };
-  // 出差、旅游按发生顺序连成虚线；连续去了同一个地方只留一个点
+  // 出差、旅游按趟连线：单站行程从居住地出发再回去；同一趟的多站行程才在目的地之间连续
   W.tripRoute = function (L) {
-    const out = [];
+    const out = [], series = L.series || [];
+    const push = p => {
+      if (!p || !p.pos) return;
+      const q = out[out.length - 1];
+      if (!q || q.pos.x !== p.pos.x || q.pos.y !== p.pos.y) out.push(p);
+    };
+    const stay = t => {
+      const rec = series.find(x => x.age === t.age && x.city) || series.slice().reverse().find(x => x.age <= t.age && x.city);
+      const city = rec && rec.city || '';
+      return { city: city || '居住地', pos: W.geoOf(L.cfg, city, rec && rec.cityProv) };
+    };
+    let group = [], tid = null;
+    const flush = () => {
+      if (!group.length) return;
+      const home = stay(group[0]);
+      push(home);
+      for (const t of group) push({ city: t.city, pos: W.geoOf(L.cfg, t.city, t.prov) });
+      push(home);
+      group = [];
+    };
     for (const t of L.trips || []) {
       if (t.kind === 'home' || t.kind === 'abroad' || !t.city) continue;
-      const pos = W.geoOf(L.cfg, t.city, t.prov);
-      if (!pos) continue;
-      const q = out[out.length - 1];
-      if (q && q.pos.x === pos.x && q.pos.y === pos.y) continue;
-      out.push({ city: t.city, prov: t.prov || '', pos, kind: t.kind, year: t.year, age: t.age });
+      if (tid !== null && t.tid !== tid) flush();
+      tid = t.tid == null ? null : t.tid;
+      if (tid === null) flush();
+      group.push(t);
     }
+    flush();
     return out;
   };
   // ---------- 重大抉择 ----------
