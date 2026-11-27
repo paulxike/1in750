@@ -41,6 +41,14 @@ window.D750 = window.D750 || {};
     }
     // 去过的地方（住过的地方不再画小圈），出差和旅游的小圈也按时间顺序连起来
     let dots = '', tripLines = '', tripRoute = r.tripRoute || [];
+    if (!tripRoute.length && trips.length) {
+      const homes = pts.some(p => p.kind !== 'home') ? pts.filter(p => p.kind !== 'home') : pts;
+      for (const t of trips) {
+        const home = homes.reduce((a, b) => Math.hypot(a.x - t.pos.x, a.y - t.pos.y) <= Math.hypot(b.x - t.pos.x, b.y - t.pos.y) ? a : b);
+        const p = { city: home.place, pos: { x: home.x, y: home.y } };
+        tripRoute.push(p, { city: t.city, pos: t.pos }, p);
+      }
+    }
     for (let i = 1; i < tripRoute.length; i++) {
       const a = tripRoute[i - 1], b = tripRoute[i];
       if (!a.pos || !b.pos || (a.pos.x === b.pos.x && a.pos.y === b.pos.y)) continue;
