@@ -622,17 +622,20 @@ window.D750 = window.D750 || {};
     $('main').classList.remove('wide');
     cancelAnimationFrame(S.raf);
     const provs = cfg.provinces.slice().sort((a, b) => b.candidatesTotal - a.candidatesTotal);
+    const mapProv = S.mode === 'custom' && S.custom ? S.custom.prov : '';
     const total = provs.reduce((a, p) => a + p.candidatesTotal, 0) || 1, max = provs.length ? provs[0].candidatesTotal : 1;
     const bar = p => '<li><span>' + esc(p.name) + '</span><span class="tr"><i style="width:' + (p.candidatesTotal / max * 100).toFixed(1) + '%"></i></span><b>' + (p.candidatesTotal / total * 100).toFixed(1) + '%</b></li>';
     const rest = provs.slice(8).reduce((a, p) => a + p.candidatesTotal, 0);
     $('foot').innerHTML = '<p>这是一个依照公开统计做的人生模拟，不是对任何人未来的预测。</p>';
     $('main').innerHTML =
-      '<section class="hero"><p class="kicker">免费人生模拟 · 根据 ' + provs.length + ' 个生源地的公开统计 · 15 岁以上</p>' +
+      '<section class="hero"><div class="hero-copy"><p class="kicker">免费人生模拟 · 根据 ' + provs.length + ' 个生源地的公开统计 · 15 岁以上</p>' +
       // 开屏只读 W.CORE_FILES 这 22 个（投档线到出分填志愿时再读），所以只和它比
       (S.dataLoaded < W.CORE_FILES.length ? '<p class="notice">有一小部分数据没能加载，这一部分按估计值计算。</p>' : '') +
       '<h1>750分之<em>1</em></h1>' +
       '<p class="lead">每年六月，一千多万人走进考场。出分那天，他们同时查到自己的分数。你将成为其中一个，从 18 岁一直活到退休。</p>' +
-      '<p class="lead">考多少分、在哪里考，都已经写在成绩单上了，无法选择。就像你当初一样。</p></section>' +
+      '<p class="lead">考多少分、在哪里考，都已经写在成绩单上了，无法选择。就像你当初一样。</p></div>' +
+      '<div class="hero-map panel"><div class="kicker">在地图上选择高考生源地</div><div id="homeMap" class="china-map">' + W.chinaMapSVG(cfg, mapProv) + '</div>' +
+      '<p class="tiny" id="mapPickHint">' + (mapProv ? '已选择 <b>' + esc(mapProv) + '</b>，也可以在下方「我来定生源地和分数」里修改。' : '点击省份即可选择；未收录的省份暂不能开始。') + '</p></div></section>' +
       resumePanel() +
       candChart() +
       homeSummary() +
@@ -715,7 +718,47 @@ window.D750 = window.D750 || {};
     fillTracks();
     setMode(S.mode);
     customHint();
-    cProv.addEventListener('change', () => { fillTracks(); cTrack.value = ''; customHint(); saveCustom(); });
+    const homeMap = $('homeMap');
+    const syncMapPick = name => {
+      if (!homeMap) return;
+      homeMap.querySelectorAll('[data-prov]').forEach(el => {
+        const on = el.getAttribute('data-prov') === name;
+        el.classList.toggle('on', on);
+        el.setAttribute('aria-pressed', String(on));
+      });
+      $('mapPickHint').innerHTML = name ? '已选择 <b>' + esc(name) + '</b>，也可以在下方「我来定生源地和分数」里修改。' : '点击省份即可选择；未收录的省份暂不能开始。';
+    };
+    const pickMapProv = name => {
+      const p = cfg.provinces.find(x => x.name === name);
+      if (!p) return flash('这个省份暂未收录。');
+      const prev = S.custom || {};
+      S.mode = 'custom';
+      S.custom = { prov: name, track: '', score: null, gender: prev.gender || '' };
+      store('d750.mode', S.mode);
+      store('d750.custom', S.custom);
+      cProv.value = name;
+      fillTracks();
+      customHint();
+      setMode('custom');
+      saveCustom();
+      syncMapPick(name);
+      flash('已选择 ' + name + '，填好分数后即可出分。');
+    };
+    if (homeMap) {
+      homeMap.addEventListener('click', ev => {
+        const el = ev.target.closest('[data-prov]');
+        if (el) pickMapProv(el.getAttribute('data-prov'));
+      });
+      homeMap.addEventListener('keydown', ev => {
+        if (ev.key !== 'Enter' && ev.key !== ' ') return;
+        const el = ev.target.closest('[data-prov]');
+        if (!el) return;
+        ev.preventDefault();
+        pickMapProv(el.getAttribute('data-prov'));
+      });
+      syncMapPick(mapProv);
+    }
+    cProv.addEventListener('change', () => { fillTracks(); cTrack.value = ''; customHint(); saveCustom(); syncMapPick(cProv.value); });
     cTrack.addEventListener('change', () => { customHint(); saveCustom(); });
     cScore.addEventListener('input', () => { customHint(); saveCustom(); });
     cGender.addEventListener('change', saveCustom);

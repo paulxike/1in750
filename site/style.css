@@ -27,6 +27,31 @@ p { margin: 0 0 10px; }
 .hero h1 { font-size: clamp(40px, 9vw, 64px); line-height: 1.05; margin: 10px 0 14px; }
 .hero h1 em { font-style: normal; color: var(--accent); }
 .lead { font-size: 17px; }
+.hero { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(300px, .95fr); gap: 26px; align-items: center; padding: 26px 0 10px; }
+.hero-copy { min-width: 0; }
+.hero-map { margin: 0; padding: 12px 14px 10px; }
+.china-map svg { display: block; width: 100%; height: auto; }
+.china-map .prov { fill: var(--paper); stroke: var(--rule); stroke-width: 5; stroke-linejoin: round; transition: fill .18s, stroke .18s; }
+.china-map .prov.avail { cursor: pointer; }
+.china-map .prov.avail:hover, .china-map .prov.avail:focus-visible { fill: color-mix(in srgb, var(--stamp) 24%, var(--paper)); stroke: var(--stamp); outline: none; }
+.china-map .prov.on { fill: var(--accent); stroke: var(--accent); }
+.china-map .prov.unavailable { opacity: .38; cursor: default; }
+.top-actions { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.top-stats { display: none; align-items: center; gap: 10px; min-width: 0; }
+.top.ingame .top-stats { display: flex; }
+.top-stats .kicker { white-space: nowrap; font-size: 12px; }
+.top-stat { color: var(--ink2); font-size: 12.5px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.top-stat b { color: var(--ink); font-size: 15px; margin-left: 3px; }
+@media (max-width: 760px) {
+  .hero { grid-template-columns: minmax(0, 1fr); gap: 18px; padding-top: 18px; }
+  .hero-map { max-width: 520px; }
+}
+@media (max-width: 560px) {
+  .top { gap: 8px; }
+  .top-actions { gap: 7px; }
+  .top-stats { gap: 7px; }
+  .top-stats .kicker span, .top-stat span { display: none; }
+}
 /* 首页：上一段人生还没有走完 */
 .panel.resume { border-color: var(--accent); }
 .panel.resume h2 { color: var(--accent); margin-top: 0; }
@@ -173,20 +198,29 @@ details.own summary { color: var(--ink2); font-size: 14.5px; }
 .peek span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .peek button { flex: none; border: 1px solid color-mix(in srgb, var(--paper) 45%, transparent); background: transparent; color: var(--paper); border-radius: 999px; padding: 4px 12px; font: inherit; font-size: 13.5px; cursor: pointer; }
 .scrim.min .peek { display: flex; pointer-events: auto; }
-/* 游戏主界面：左栏是重心、花钱和钱，中间是人生纪录，右栏是身份、家人和其余的数据（右栏按「身份 → 家人」挨着排）。
-   宽屏三栏各自固定在视口高度内、各自滚动，纪事一进来就能看到；中等宽度变两栏，数据横排在下面；手机单栏 */
+/* 游戏主界面：左栏是钱、地图和同年龄段，中间是重心、花钱和人生纪录，右栏是身份、家人和其余的数据。
+   宽屏三栏各自固定在视口高度内、各自滚动；中等宽度变两栏，数据横排在下面；手机单栏 */
 main.wide { max-width: none; }
 .top.ingame { padding: 10px 16px; }
-.game-grid { display: grid; grid-template-columns: minmax(250px, 300px) minmax(0, 1fr) minmax(290px, 320px); grid-template-areas: "left log right"; gap: 14px; max-width: 1320px; margin: 0 auto; padding: 14px 16px 0; align-items: start; }
+.game-grid { display: grid; grid-template-columns: minmax(250px, 300px) minmax(0, 1fr) minmax(290px, 320px); grid-template-areas: "left main right"; gap: 14px; max-width: 1320px; margin: 0 auto; padding: 14px 16px 0; align-items: start; }
 .rail { display: grid; gap: 14px; min-width: 0; align-content: start; }
 .game-grid > * { min-width: 0; }
-.rail, #logpanel { position: sticky; top: calc(var(--barh, 52px) + 10px); max-height: calc(100vh - var(--barh, 52px) - var(--toph, 60px) - 20px); overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: var(--rule) transparent; }
-/* 纪事固定占满一栏的高度，刚开局纪事少的时候三栏也是齐的 */
-#logpanel { height: calc(100vh - var(--barh, 52px) - var(--toph, 60px) - 20px); }
+.rail, .life-main { position: sticky; top: calc(var(--barh, 52px) + 10px); height: calc(100vh - var(--barh, 52px) - var(--toph, 60px) - 20px); overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: var(--rule) transparent; }
+.life-main { display: flex; flex-direction: column; gap: 14px; }
+.life-main > .panel { flex: none; }
+#logpanel { flex: 1; min-height: 260px; display: flex; flex-direction: column; }
+#logpanel .log { overflow-y: auto; min-height: 0; scrollbar-width: thin; scrollbar-color: var(--rule) transparent; }
 .rail-left { grid-area: left; }
 .rail-right { grid-area: right; }
-#logpanel { grid-area: log; }
+.life-main { grid-area: main; }
 .game-grid .panel { margin: 0; }
+.game-map .life-map svg { min-width: 0; margin: 4px 0; }
+.game-map .life-map .prov { stroke-width: 5; }
+.game-map .life-map .move { stroke-width: 9; stroke-dasharray: 16 13; }
+.game-map .life-map .live { stroke-width: 7; }
+.game-map .life-map .home { stroke-width: 10; }
+.game-map .life-map .trip { stroke-width: 6; }
+.game-map .life-map text { stroke-width: 12; }
 .strip { display: flex; flex-basis: 100%; flex-wrap: wrap; gap: 2px 14px; font-size: 12.5px; color: var(--ink2); padding-top: 4px; font-variant-numeric: tabular-nums; }
 .strip b { font-weight: 600; color: var(--ink); }
 .stat b.chg, .strip b.chg, dl.kv dd.chg { animation: pulse 1.1s ease-out; }
@@ -301,20 +335,21 @@ main.wide { max-width: none; }
   .rail-right .stat b { font-size: 22px; }
 }
 @media (min-width: 900px) and (max-width: 1099px) {
-  .game-grid { grid-template-columns: 300px minmax(0, 1fr); grid-template-areas: "left log" "right right"; }
-  .rail-right { position: static; max-height: none; overflow: visible; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
-  /* 身份、家人 / 状态、同年龄段 / 同分的人、同省同分的人 / 同班同学、曲线：正好四行两列 */
+  .game-grid { grid-template-columns: 300px minmax(0, 1fr); grid-template-areas: "left main" "right right"; }
+  .rail-right { position: static; height: auto; max-height: none; overflow: visible; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
   .rail-right #charts svg.chart { max-width: 460px; }
 }
 @media (max-width: 899px) {
   .game-grid { grid-template-columns: minmax(0, 1fr); grid-template-areas: none; }
-  .rail { display: contents; }
-  #logpanel, .rail-left, .rail-right { grid-area: auto; }
-  #logpanel { position: static; height: auto; max-height: 40vh; }
-  .game-grid .panel { order: 4; }
-  #logpanel { order: 1; }
-  #focus { order: 2; }
-  #spend { order: 3; }
+  .rail, .life-main { display: contents; }
+  .game-grid .panel { grid-area: auto; position: static; height: auto; max-height: none; overflow: visible; order: 10; }
+  #focus { order: 1; }
+  #spend { order: 2; }
+  #logpanel { order: 3; display: block; min-height: 0; max-height: 40vh; overflow-y: auto; }
+  #logpanel .log { overflow: visible; }
+  #money { order: 4; }
+  #gamemap { order: 5; }
+  #rank { order: 6; }
 }
 .top.ingame { max-width: 1320px; }
 .bar .in { max-width: 1320px; margin: 0 auto; padding: 10px 16px; display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; font-size: 13.5px; color: var(--ink2); }

@@ -250,7 +250,7 @@ window.D750 = window.D750 || {};
   W.renderGame = function () {
     const L = S.life;
     S.view = 'game'; S.cache = {}; S.startedAt = S.lastT = performance.now();
-    // 游戏界面用满窗口宽度：左栏是随时能点的重心与花钱（加一块钱的数据），中间是人生纪录，右栏是身份、家人和其余的数据
+    // 游戏界面用满窗口宽度：左栏是钱、地图和同年龄段，中间是重心、花钱与人生纪录，右栏是身份、家人和其余的数据
     $('main').classList.add('wide');
     const top = document.querySelector('.top');
     if (top) top.classList.add('ingame');
@@ -268,17 +268,19 @@ window.D750 = window.D750 || {};
       '<i class="prog" id="prog"></i></div></div>' +
       '<div class="game-grid">' +
       '<div class="rail rail-left">' +
+      '<section class="panel" id="money"></section>' +
+      '<section class="panel game-map" id="gamemap"></section>' +
+      '<section class="panel" id="rank"></section>' +
+      '</div>' +
+      '<div class="life-main">' +
       '<section class="panel" id="focus"></section>' +
       '<section class="panel" id="spend"></section>' +
-      '<section class="panel" id="money"></section>' +
-      '</div>' +
       '<section class="panel" id="logpanel" aria-label="人生纪录"><div class="kicker">人生纪录</div><p class="tiny" style="margin:2px 0 4px">最新的在前</p><ul class="log" id="log"></ul></section>' +
+      '</div>' +
       '<aside class="rail rail-right" aria-label="随时可看的数据">' +
       '<section class="panel" id="idcard"></section>' +
       '<section class="panel" id="family"></section>' +
       '<section class="panel" id="network"></section>' +
-      '<section class="panel" id="stats"></section>' +
-      '<section class="panel" id="rank"></section>' +
       '<section class="panel" id="peers"></section>' +
       '<section class="panel" id="same"></section>' +
       '<section class="panel" id="classmates"></section>' +

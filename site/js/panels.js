@@ -159,9 +159,12 @@ window.D750 = window.D750 || {};
       '<dt>居住地</dt><dd>' + esc(L.city || c.prov.name) + '</dd>' +
       '<dt>出身</dt><dd>第 ' + c.q + ' 分位 · ' + (c.urban ? '城镇' : '农村') + ' · ' + esc(c.hs) + '</dd></dl>';
     const habits = W.habitLine ? W.habitLine(L) : '';
-    $('stats').innerHTML = '<div class="kicker">状态 · 0–100</div><div class="stats" style="margin-top:8px">' + [['健康', 'he'], ['幸福', 'h'], ['知识', 'k'], ['人际', 's']].map(x =>
-      '<div class="stat"><b' + chg(x[1]) + '>' + Math.round(st[x[1]]) + '</b><span>' + x[0] + '</span><div class="meter' + (st[x[1]] < 35 ? ' warm' : '') + '"><i style="width:' + Math.round(st[x[1]]) + '%"></i></div></div>').join('') + '</div>' +
-      (habits ? '<p class="tiny" style="margin:10px 0 0">' + esc(habits) + '</p>' : '');
+    const topStats = $('topStats');
+    if (topStats) {
+      topStats.title = habits || '';
+      topStats.innerHTML = '<span class="kicker">状态 <span>· 0–100</span></span>' + [['健康', 'he'], ['幸福', 'h'], ['知识', 'k'], ['人际', 's']].map(x =>
+        '<span class="top-stat"><span>' + x[0] + '</span><b' + chg(x[1]) + '>' + Math.round(st[x[1]]) + '</b></span>').join('');
+    }
     // 本人到手和配偶到手分开写；旧存档里没有分开记的，用原来的「家里到手」
     const fo = flow || {}, ownM = fo.own != null ? fo.own : fo.net, spM = fo.spouse || 0, perMonth = v => Math.round(v / 12).toLocaleString('zh-CN') + ' 元';
     $('money').innerHTML = '<div class="kicker" style="margin-bottom:8px">钱 · 以 ' + L.cfg.dataYear + ' 年物价计</div><dl class="kv">' +
@@ -216,6 +219,13 @@ window.D750 = window.D750 || {};
     $('classmates').innerHTML = classmatesHtml(L);
     $('same').innerHTML = sameHtml(L);
     $('rank').innerHTML = rankHtml(L);
+
+    const mapKey = L.series.length + ':' + (L.city || '') + ':' + L.phase;
+    if (S.cache.mapKey !== mapKey) {
+      S.cache.mapKey = mapKey;
+      const path = W.lifePath(L), map = path && path.length ? W.lifeMapSVG({ path, trips: W.tripList(L) }, 'gm' + mapKey.replace(/[^a-z0-9]/gi, ''), L.cfg, true) : null;
+      $('gamemap').innerHTML = '<div class="kicker">去过的地方</div>' + (map ? '<div class="life-map">' + map.svg + '</div><p class="tiny">按人生顺序连线；小圈是出差或旅游去过的地方。</p>' : '<p class="tiny">走过更多地方以后，这里会画出你的轨迹。</p>');
+    }
 
     const sn = L.series.length + ':' + (S.same || []).length, tab = S.chartTab || 'income';
     // 曲线分页切换，免得右栏被撑得很长
