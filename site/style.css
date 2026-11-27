@@ -218,6 +218,7 @@ main.wide { max-width: none; }
 .game-map .life-map svg { min-width: 0; margin: 4px 0; }
 .game-map .life-map .prov { stroke-width: 5; }
 .game-map .life-map .move { stroke-width: 9; stroke-dasharray: 16 13; }
+.game-map .life-map .trip-move { stroke-width: 6; stroke-dasharray: 10 12; }
 .game-map .life-map .live { stroke-width: 7; }
 .game-map .life-map .home { stroke-width: 10; }
 .game-map .life-map .trip { stroke-width: 6; }
@@ -400,14 +401,16 @@ table.plain, table.cmp { width: 100%; border-collapse: collapse; font-size: 14px
 .plain td:last-child, .plain th:last-child { text-align: right; font-variant-numeric: tabular-nums; }
 .cmp thead td { font-weight: 700; color: var(--ink); }
 .cmp .me { background: color-mix(in srgb, var(--accent) 8%, transparent); }
-.report { max-width: 1120px; margin: 0 auto; }
+.report { max-width: 1180px; margin: 0 auto; }
 .report > * { max-width: 760px; margin-left: auto; margin-right: auto; }
-.report > .report-end { max-width: none; }
-.report-end { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0 22px; align-items: start; }
-.report-end-main, .report-end-side { min-width: 0; }
-.report-end .panel:first-child { margin-top: 0; }
-@media (min-width: 900px) {
-  .report-end { grid-template-columns: minmax(0, 1.1fr) minmax(340px, .9fr); }
+.report > .report-layout { max-width: none; }
+.report-layout { display: grid; grid-template-columns: minmax(0, 760px) minmax(320px, 360px); gap: 22px; align-items: start; justify-content: center; }
+.report-main, .report-side { min-width: 0; }
+.report-side { display: grid; gap: 14px; align-content: start; }
+.report-side .panel { margin: 0; }
+@media (max-width: 899px) {
+  .report-layout { grid-template-columns: minmax(0, 760px); }
+  .report-side { order: -1; }
 }
 .report h1 { font-size: clamp(28px, 6vw, 40px); margin: 8px 0; }
 .rk { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; }
@@ -479,6 +482,7 @@ footer { max-width: 860px; margin: 0 auto; padding: 24px 16px 48px; border-top: 
 .life-map svg { width: 100%; max-width: 680px; height: auto; display: block; margin: 4px auto 2px; }
 .life-map .prov { fill: var(--paper); stroke: var(--rule); stroke-width: 7; stroke-linejoin: round; }
 .life-map .move { fill: none; stroke: var(--accent); stroke-width: 12; stroke-dasharray: 28 22; stroke-linecap: round; opacity: .9; }
+.life-map .trip-move { fill: none; stroke: var(--ink3); stroke-width: 8; stroke-dasharray: 18 20; stroke-linecap: round; opacity: .75; }
 .life-map .live { fill: var(--stamp); stroke: var(--card); stroke-width: 10; }
 .life-map .live.last { fill: var(--accent); }
 .life-map .home { fill: none; stroke: var(--accent); stroke-width: 14; }
@@ -489,6 +493,7 @@ footer { max-width: 860px; margin: 0 auto; padding: 24px 16px 48px; border-top: 
 .legend i.p { background: var(--stamp); width: 10px; height: 10px; border-radius: 50%; }
 .legend i.h { background: none; width: 10px; height: 10px; border: 3px solid var(--accent); border-radius: 50%; }
 .legend i.t { background: none; width: 8px; height: 8px; border: 3px solid var(--ink3); border-radius: 50%; }
+.legend i.td { width: 22px; height: 0; border-top: 3px dashed var(--ink3); background: none; border-radius: 0; }
 .path-list { margin: 8px 0 0; padding-left: 22px; font-size: 14.5px; color: var(--ink2); }
 .path-list li { margin: 3px 0; }
 .path-list .a { color: var(--ink3); font-variant-numeric: tabular-nums; margin-right: 8px; }

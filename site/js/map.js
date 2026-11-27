@@ -39,8 +39,14 @@ window.D750 = window.D750 || {};
       const dx = b.pos.x - a.pos.x, dy = b.pos.y - a.pos.y, k = Math.min(0.18, 260 / (Math.hypot(dx, dy) || 1));
       lines += '<path class="move" d="M' + a.pos.x + ' ' + a.pos.y + 'Q' + Math.round((a.pos.x + b.pos.x) / 2 - dy * k) + ' ' + Math.round((a.pos.y + b.pos.y) / 2 + dx * k) + ' ' + b.pos.x + ' ' + b.pos.y + '" marker-end="url(#' + id + 'a)"><title>' + esc(a.why + ' → ' + b.why) + '</title></path>';
     }
-    // 去过的地方（住过的地方不再画小圈）
-    let dots = '';
+    // 去过的地方（住过的地方不再画小圈），出差和旅游的小圈也按时间顺序连起来
+    let dots = '', tripLines = '', tripRoute = r.tripRoute || trips;
+    for (let i = 1; i < tripRoute.length; i++) {
+      const a = tripRoute[i - 1], b = tripRoute[i];
+      if (!a.pos || !b.pos || (a.pos.x === b.pos.x && a.pos.y === b.pos.y)) continue;
+      const dx = b.pos.x - a.pos.x, dy = b.pos.y - a.pos.y, k = Math.min(0.14, 220 / (Math.hypot(dx, dy) || 1));
+      tripLines += '<path class="trip-move" d="M' + a.pos.x + ' ' + a.pos.y + 'Q' + Math.round((a.pos.x + b.pos.x) / 2 - dy * k) + ' ' + Math.round((a.pos.y + b.pos.y) / 2 + dx * k) + ' ' + b.pos.x + ' ' + b.pos.y + '"><title>' + esc(a.city + ' → ' + b.city) + '</title></path>';
+    }
     for (const t of trips) {
       if (!t.pos || pts.some(s => s.x === t.pos.x && s.y === t.pos.y)) continue;
       dots += '<circle class="trip" cx="' + t.pos.x + '" cy="' + t.pos.y + '" r="' + (compact ? 42 : 24) + '"><title>' + esc(t.city + '：去过 ' + t.n + ' 次（出差 ' + t.biz + '、旅游 ' + t.tour + '）') + '</title></circle>';
@@ -71,7 +77,7 @@ window.D750 = window.D750 || {};
       viewBox: (-m) + ' ' + (-m) + ' ' + (G.w + m * 2) + ' ' + (G.h + m * 2),
       svg: '<svg viewBox="' + (-m) + ' ' + (-m) + ' ' + (G.w + m * 2) + ' ' + (G.h + m * 2) + '" role="img" aria-label="一生的轨迹：' + esc(path.map(p => p.why).join('，')) + '">' +
         '<defs><marker id="' + id + 'a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker></defs>' +
-        land + lines + dots + circles + labels + awayText + '</svg>'
+        land + lines + tripLines + dots + circles + labels + awayText + '</svg>'
     };
   };
 })(window.D750);

@@ -223,7 +223,7 @@ window.D750 = window.D750 || {};
     const mapKey = L.series.length + ':' + (L.city || '') + ':' + L.phase;
     if (S.cache.mapKey !== mapKey) {
       S.cache.mapKey = mapKey;
-      const path = W.lifePath(L), map = path && path.length ? W.lifeMapSVG({ path, trips: W.tripList(L) }, 'gm' + mapKey.replace(/[^a-z0-9]/gi, ''), L.cfg, true) : null;
+      const path = W.lifePath(L), map = path && path.length ? W.lifeMapSVG({ path, trips: W.tripList(L), tripRoute: W.tripRoute(L) }, 'gm' + mapKey.replace(/[^a-z0-9]/gi, ''), L.cfg, true) : null;
       $('gamemap').innerHTML = '<div class="kicker">去过的地方</div>' + (map ? '<div class="life-map">' + map.svg + '</div><p class="tiny">按人生顺序连线；小圈是出差或旅游去过的地方。</p>' : '<p class="tiny">走过更多地方以后，这里会画出你的轨迹。</p>');
     }
 

@@ -1123,7 +1123,7 @@ window.D750 = window.D750 || {};
         (tv.home ? '；在外地工作的那些年，回老家过年 ' + tv.home + ' 回' : '') + '。'
       : '这一生没有出过远门。';
     return '<div class="panel life-map"><div class="kicker">一生的轨迹</div>' + map.svg +
-      '<div class="legend"><i class="h"></i>老家<i class="p"></i>住过的地方（点的大小是住的年数）<i class="d"></i>搬家的路线<i class="t"></i>去过的地方（出差、旅游）</div>' +
+      '<div class="legend"><i class="h"></i>老家<i class="p"></i>住过的地方（点的大小是住的年数）<i class="d"></i>生活轨迹<i class="td"></i>出差、旅游顺序<i class="t"></i>去过的地方</div>' +
       '<ol class="path-list">' + path.map(p => '<li><span class="a">' + esc(p.span) + '</span>' + esc(p.why) + '</li>').join('') + '</ol>' +
       '<p class="tiny">' + esc(travelLine) + ' 底图是一张示意图，省界由 Natural Earth 的公开数据简化而来；只知道是哪个省的，点在省的中心。</p></div>';
   }
@@ -1324,6 +1324,10 @@ window.D750 = window.D750 || {};
       ['平均幸福', Math.round(r.avgH) + ' / 100'].concat(peers.map(q => Math.round(q.avgH) + ' / 100'))
     ];
     const fork = forkPanel(r);
+    const scorePanel = '<div class="panel"><div class="kicker">18 岁那年的分数</div><div style="display:flex;gap:18px;align-items:baseline;flex-wrap:wrap">' +
+      '<span class="num" style="font-size:56px;line-height:1">' + r.score + '</span><span class="lead">/ ' + r.fullMark + ' · ' + esc(r.track) + '</span>' +
+      '<span class="tiny">全省第 ' + r.rank.toLocaleString('zh-CN') + ' 名 · 前 ' + pct1(r.pct) + '</span><span class="stamp">' + r.yearStart + ' 年 · ' + esc(r.prov) + '</span></div>' +
+      '<p class="tiny">在这张报告里，这个分数只占一行。</p></div>';
     const dataPanel = '<div class="panel"><div class="kicker">数据与假设</div><p class="tiny">分数分布、批次线、毕业生人数、起薪、平均工资、退休年龄与计发办法来自公开统计。' +
       (r.assumptions && r.assumptions.length ? '这一段人生用到的模型估计：' + esc(r.assumptions.map(k => W.ASSUMPTION_LABELS[k] || k).join('、')) + '。' : '') +
       (r.pastYear && cfg.history && cfg.history.years[r.examYear] ? (function () { const H = cfg.history.years[r.examYear]; return ' ' + r.examYear + ' 年的高考按当年的录取率录取：全国 ' + H[0] + ' 万人报名' + (H[1] != null ? '，录取 ' + H[1] + ' 万人（' + pct1(H[1] / H[0]) + '）' + (H[2] != null ? '，本科 ' + H[2] + ' 万人' : '') : '') + (H[1] != null && (H[3] & 4) ? '。这一年的录取数是按前后的几年插值估的。' : '。') + '相当于 985 / 211 的层次是按占本科录取的比例估算的，再在这一档里挑一所那年已经有的学校、写那年的校名（是模型挑的，不是真实的录取结果）。1993 年及以前参加工作的人由国家统一分配；工资、开销和房价按当年相对今天的实际水平折算（1978 年的工资只有今天的 3.4%，2000 年的房价只有今天的 36%），再统一成 2026 年的物价；生第二个孩子按当年的生育政策，下岗潮那几年国企职工被裁的风险更高，1998 年停止单位分房。'; })() : '') +
@@ -1331,7 +1335,6 @@ window.D750 = window.D750 || {};
     const logPanel = r.log && r.log.length ? '<details class="panel"><summary>这一生的人生纪录（' + r.log.length + ' 条）</summary><ul class="log" style="margin-top:10px">' +
       r.log.slice().reverse().map(x => '<li><span class="a">' + esc(x.tag || x.age + '岁') + '</span>' + esc(x.text) + (x.mark ? '<span class="m' + (x.mark === '-' ? ' neg' : '') + '">' + x.mark + '</span>' : '') +
       (x.fact ? '<div class="fact">' + esc(x.fact.text) + (x.fact.source ? '（' + esc(x.fact.source) + '）' : '') + '</div>' : '') + '</li>').join('') + '</ul></details>' : '';
-    const ending = fork ? '<div class="report-end"><div class="report-end-main">' + dataPanel + logPanel + '</div><div class="report-end-side">' + fork + '</div></div>' : dataPanel + logPanel;
     $('main').innerHTML = '<div class="report"><p class="kicker">退休报告 · RECORD OF RETIREMENT</p>' +
       '<p class="tiny">No. ' + esc(r.no) + ' · ' + esc(r.prov) + ' · ' + (r.gender === 'm' ? '男' : '女') + '</p>' +
       '<h1>' + esc(r.name) + ' 的一生</h1>' +
@@ -1341,12 +1344,7 @@ window.D750 = window.D750 || {};
       (r.tags && r.tags.length ? '<p class="tiny">这一生的几个标记：' + esc(r.tags.join(' · ')) + '</p>' : '') +
       (r.talent && r.talent !== '说不上有什么特长' ? '<p class="tiny">特长：' + esc(r.talent) + (r.club ? ' · ' + esc(r.club) : '') + '</p>' : '') +
       (r.rankLine ? '<p class="tiny">读的学校：' + esc(r.rankLine) + '。</p>' : '') +
-      awardPanel(r, fresh) +
-      '<div class="panel"><div class="kicker">18 岁那年的分数</div><div style="display:flex;gap:18px;align-items:baseline;flex-wrap:wrap">' +
-      '<span class="num" style="font-size:56px;line-height:1">' + r.score + '</span><span class="lead">/ ' + r.fullMark + ' · ' + esc(r.track) + '</span>' +
-      '<span class="tiny">全省第 ' + r.rank.toLocaleString('zh-CN') + ' 名 · 前 ' + pct1(r.pct) + '</span><span class="stamp">' + r.yearStart + ' 年 · ' + esc(r.prov) + '</span></div>' +
-      '<p class="tiny">在这张报告里，这个分数只占一行。</p></div>' +
-      '<div class="rk">' +
+      '<div class="report-layout"><div class="report-main"><div class="rk">' +
       '<div><b>' + esc(r.school || '高中') + '</b><span>' + r.levelName + (r.major ? ' · ' + esc(r.major) : '') + '</span></div>' +
       '<div><b>' + esc(r.jobTitle || '—') + '</b><span>最后的工作 · 累计工作 ' + r.workYears + ' 年</span></div>' +
       '<div><b>' + wan(r.peakIncome) + ' 元</b><span>本人年收入峰值（' + r.peakAge + ' 岁）</span></div>' +
@@ -1369,7 +1367,7 @@ window.D750 = window.D750 || {};
       (peers.length ? '<div class="panel"><div class="kicker">同样的分数，不同的人生</div><p class="tiny">四个人和你得分率相同、生源地不同。没有人选择过自己在哪里考试。</p>' +
       '<div style="overflow:auto"><table class="cmp"><thead><tr>' + head.map(col).join('') + '</tr></thead><tbody>' + rows.map(row => '<tr><td>' + esc(row[0]) + '</td>' + row.slice(1).map((v, i) => col({ me: i === 0, v: esc(v) })).join('') + '</tr>').join('') + '</tbody></table></div></div>' : '') +
       samePanel(r) +
-      ending +
+      dataPanel + logPanel + '</div><aside class="report-side" aria-label="这一生的称号、分数与平行时空">' + awardPanel(r, fresh) + scorePanel + fork + '</aside></div>' +
       '<div class="rows" style="margin:18px 0"><button class="btn" id="homeBtn">回到主页</button><button class="btn" id="againBtn">再来一次</button>' + (r.recomputed ? '<button class="btn ghost" id="origBtn">看原来那一份</button>' : stored && r.replay && r.replay.seed ? '<button class="btn ghost" id="recalcBtn">按现在的算法重走一遍</button>' : '') + '<button class="btn ghost" id="shareBtn">分享这一生</button><button class="btn ghost" id="copyBtn">复制这段人生</button></div></div>';
     $('homeBtn').addEventListener('click', renderHome);
     $('againBtn').addEventListener('click', () => startLife());

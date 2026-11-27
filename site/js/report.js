@@ -96,7 +96,7 @@ window.D750 = window.D750 || {};
       firstScore: c.firstScore != null && c.firstScore !== c.score ? c.firstScore : null, firstYear: c.firstYear || null,
       decisions: W.lifeDecisions(L),
       // 一生的轨迹（退休报告里的地图）：每一阶段在哪儿，去过哪些地方
-      path: W.lifePath(L), trips: W.tripList(L), abroad: W.tripList(L, 'abroad'), travel: L.travel ? Object.assign({}, L.travel) : null,
+      path: W.lifePath(L), trips: W.tripList(L), tripRoute: W.tripRoute(L), abroad: W.tripList(L, 'abroad'), travel: L.travel ? Object.assign({}, L.travel) : null,
       usedFallback: c.usedFallback, assumptions: cfg.assumptionKeys, dataYear: cfg.dataYear
     };
   };
@@ -203,6 +203,19 @@ window.D750 = window.D750 || {};
     }
     const out = Object.keys(agg).map(k => kinds === 'abroad' ? { place: k, n: agg[k] } : agg[k]).filter(x => kinds === 'abroad' || x.pos);
     out.sort((a, b) => b.n - a.n || String(a.city || a.place || '').localeCompare(String(b.city || b.place || ''), 'zh'));
+    return out;
+  };
+  // 出差、旅游按发生顺序连成虚线；连续去了同一个地方只留一个点
+  W.tripRoute = function (L) {
+    const out = [];
+    for (const t of L.trips || []) {
+      if (t.kind === 'home' || t.kind === 'abroad' || !t.city) continue;
+      const pos = W.geoOf(L.cfg, t.city, t.prov);
+      if (!pos) continue;
+      const q = out[out.length - 1];
+      if (q && q.pos.x === pos.x && q.pos.y === pos.y) continue;
+      out.push({ city: t.city, prov: t.prov || '', pos, kind: t.kind, year: t.year, age: t.age });
+    }
     return out;
   };
   // ---------- 重大抉择 ----------
