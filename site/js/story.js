@@ -175,6 +175,7 @@ window.D750 = window.D750 || {};
     // 退休记在 7 月（最后一格的 6 月以后）；还投在外面、借在外面的钱见分晓；年底把公积金取出来
     L.tm = -1;
     log(L, ctx, L.retireAge + ' 岁这一年，你退休了。', '+', null, 7);
+    if (W.retireChoice) await W.retireChoice(L, ctx);
     // 还投在外面、借在外面的钱：到了期的见分晓，没到期的收回来
     if (W.mishapsSettle) await W.mishapsSettle(L, ctx);
     // 住房公积金：退休时整笔取出来，并进存款
@@ -698,6 +699,7 @@ W.armySavings = function (L) {
         const card = cardSophomore(L, true);
         card.apply(L, await ctx.ask(card));
       }
+      if (L.flags.expandedLife && L.flags.askedYear !== L.year) await W.expandedSchoolChoices(L, ctx);
       // 兼职、恋爱：二年级学年结束时
       if (L.edu.year === 2 && !L.flags.soph2 && W.chance(L, 0.55)) {
         L.flags.soph2 = true; L.flags.askedYear = L.year;

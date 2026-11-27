@@ -41,7 +41,7 @@ window.D750 = window.D750 || {};
       // 一生的账单：钱从哪来（本人挣的、爱人挣的、别的进项、投资和补偿的盈亏）、缴了多少税和社保公积金、花掉的分哪几样
       ledger: { earn: 0, spouse: 0, otherIn: 0, gain: 0, tax: 0, social: 0, fundSelf: 0, fundIn: 0, fundOut: 0, mortgage: 0, rent: 0, kids: 0, parents: 0, car: 0, insurance: 0, support: 0, study: 0, living: 0, out: 0, repay: 0, fun: 0, carBuy: 0, wedding: 0, vice: 0, medical: 0, loss: 0, biz: 0, other: 0, interest: 0, gift: 0, fundUsed: 0, mortgageInt: 0, houseDown: 0, housePrincipal: 0, short: 0 },
       pen: { years: 0, sumIdx: 0, n: 0, account: 0, res: 0 },
-      log: [], series: [], focus: 'balance', flags: {},
+      log: [], series: [], focus: 'balance', flags: { expandedLife: true },
       edu: { level: 'highschool', tier: 'none', major: null, gradYear: null },
       job: null, family: { partner: null, marriedYear: null, children: 0, childBorn: [] },
       city: null, cityTier: null

@@ -16,7 +16,19 @@ window.D750 = window.D750 || {};
       // 南下深圳：辞了铁饭碗南下的人在职工里是极少数（估计 5%），绝大多数人留在原地
       south: { go: 0.05, stay: 0.95 },
       // 没考上：再考一年的人大约三成（模型估计）
-      fail: { repeat: 0.3, work: 0.7 }
+      fail: { repeat: 0.3, work: 0.7 },
+      minor: { double: 0.3, audit: 0.35, no: 0.35 },
+      exchange: { go: 0.3, online: 0.35, no: 0.35 },
+      parentingSplit: { family: 0.35, grand: 0.4, nurse: 0.25 },
+      schoolChoice: { district: 0.35, private: 0.2, near: 0.45 },
+      internalMove: { move: 0.45, stay: 0.55 },
+      relocate: { move: 0.4, stay: 0.6 },
+      overtime: { talk: 0.4, endure: 0.35, refuse: 0.25 },
+      emergencyFund: { reserve: 0.5, learn: 0.3, enjoy: 0.2 },
+      prepayMortgage: { prepay: 0.4, cash: 0.4, refi: 0.2 },
+      chronicPlan: { treat: 0.45, life: 0.4, ignore: 0.15 },
+      parentsNear: { move: 0.3, visit: 0.45, money: 0.25 },
+      retireWork: { reemploy: 0.25, teach: 0.15, biz: 0.1, kids: 0.25, rest: 0.25 }
     };
     const w = card.w || WGT[card.id];
     if (w) {

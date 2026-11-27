@@ -40,6 +40,7 @@ CMath.random = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed /
   async function live(tag, force, opts) {
     reseed(Number(String(tag).replace(/\D/g, '')) || 7);
     const L = W.createLife(tag, cfg);
+    L.flags.expandedLife = !!(opts && opts.expandedLife);
     const seen = [], bad = { civilOverAge: 0, armyOverAge: 0, grassOver: 0 };
     const ctx = {
       opts: opts || {},
@@ -2717,6 +2718,7 @@ CMath.random = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed /
         if (card.id === 'jobCluster') return card.options.find(o => o.label === '长三角').id;
         if (card.id === 'jobIndustry') return card.options.find(o => /数字经济/.test(o.label)).id;
         if (card.id === 'jobRole') return card.options.find(o => o.label === '软件开发工程师').id;
+        if (card.id === 'careerStart') return 'accept';
         return W.autoChoice(card);
       }));
       const role = cards.find(c => c.id === 'jobRole');
@@ -2749,6 +2751,57 @@ CMath.random = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed /
       await W.offerCareer(H, ctx41(async card => card.options[0].id));
       check('  2012 年以前仍走原来的第一份工作流程，不出现现代城市群卡片', H.job && !H.job.clusterId, H.job && H.job.title);
     } finally { W.chance = origChance; }
+  }
+
+  console.log('\n【42】分阶段人生抉择：大学、职场、家庭、财务、健康与退休');
+  {
+    const newIds = ['minor', 'exchange', 'internalMove', 'relocate', 'overtime', 'parentingSplit', 'schoolChoice', 'emergencyFund', 'prepayMortgage', 'chronicPlan', 'parentsNear', 'retireWork'];
+    const base = tag => {
+      const L = W.createLife(tag, cfg);
+      L.flags.expandedLife = true; L.baseYear = 2026; L.year = 2027; L.age = 30;
+      L.cand = { prov: { name: '河南' }, urban: true, gender: 'm', q: 3 };
+      L.job = { title: '专员', jobs: ['专员', '主管', '经理'], salary: 120000, base: 120000, monthly: 10000, sector: 'corporate', stab: 0.7, level: 0, startYear: 2025, track: 'sales' };
+      L.cityTier = '二线'; L.city = '郑州'; L.workProv = '河南';
+      return L;
+    };
+    const school = base('school42'); school.edu.year = 2; school.age = 20;
+    let schoolCard = null;
+    await W.expandedSchoolChoices(school, { ask: async c => { schoolCard = c; return 'double'; } });
+    check('  大二可以选双学位、辅修或只读本专业', schoolCard && schoolCard.id === 'minor' && schoolCard.options.length === 3 && school.flags.minor === 'double' && school.st.k === 63, schoolCard && schoolCard.title);
+    const exchange = base('exchange42'); exchange.edu.year = 3; exchange.age = 21;
+    let exchangeCard = null;
+    await W.expandedSchoolChoices(exchange, { ask: async c => { exchangeCard = c; return 'online'; } });
+    check('  大三可以选外地交流、线上课程或留校', exchangeCard && exchangeCard.id === 'exchange' && exchange.flags.exchange === 'online', exchangeCard && exchangeCard.title);
+
+    const cases = [
+      ['internalMove', L => { L.age = 28; }, 'move', L => L.job.salary > 120000],
+      ['relocate', L => { L.age = 30; L.flags.internalMoveAsked = true; }, 'move', L => L.cityTier === '新一线' && L.workProv],
+      ['overtime', L => { L.age = 31; L.flags.internalMoveAsked = true; L.flags.relocateAsked = true; }, 'talk', L => L.st.he > 80],
+      ['parentingSplit', L => { L.family.married = true; L.family.childBorn = [L.year - 2]; }, 'grand', L => L.st.s > 60],
+      ['schoolChoice', L => { L.family.childBorn = [L.year - 6]; L.family.kids = [{ born: L.year - 6, name: '小安' }]; }, 'near', L => L.family.kids[0].school === 'near'],
+      ['emergencyFund', L => { L.age = 35; L.money.savings = 200000; L.flags.internalMoveAsked = true; L.flags.relocateAsked = true; L.flags.overtimeAsked = true; }, 'reserve', L => L.flags.emergencyFund > 0],
+      ['prepayMortgage', L => { L.age = 45; L.money.savings = 500000; L.money.house = { balance: 200000, pay: 5000, rate: 0.04 }; }, 'prepay', L => L.money.house.balance < 200000],
+      ['chronicPlan', L => { L.age = 50; L.st.he = 50; }, 'life', L => L.st.he > 50],
+      ['parentsNear', L => { L.age = 55; L.flags.careAsked = true; L.flags.care = 'nurse'; }, 'visit', L => L.st.s > 60]
+    ];
+    for (const [id, setup, pick, ok] of cases) {
+      const L = base(id + '42'); setup(L); let card = null;
+      const asked = await W.expandedWorkChoices(L, async c => { card = c; L.flags.askedYear = L.year; return pick; }, {});
+      check('  ' + id + ' 在对应阶段出现并改变后续状态', asked && card && card.id === id && ok(L) && !!W.DECISIONS[id], card && card.title);
+    }
+    const old = base('old42'); old.flags.expandedLife = false; old.age = 30;
+    let oldAsked = false;
+    const oldRan = await W.expandedWorkChoices(old, async () => { oldAsked = true; return 'stay'; }, {});
+    check('  旧存档没有扩展标记时跳过新卡片，重放不中断', !oldRan && !oldAsked);
+
+    const HEN42 = cfg.provinces.find(p => p.name === '河南');
+    const full = await live('expand42', { army: 'no', early: 'none', graduate: 'job' }, { year: 2026, province: HEN42, trackId: 'physics', score: 610, expandedLife: true });
+    const ids = full.seen.map(s => s.id);
+    check('  完整人生能依次走过大学、毕业、职场与退休扩展卡', ids.includes('minor') && ids.includes('exchange') && ids.includes('careerStart') && ids.includes('retireWork') && ['internalMove', 'relocate', 'overtime'].some(id => ids.includes(id)), ids.filter(id => newIds.includes(id)).join(','));
+    check('  所有扩展卡都有自动策略且只选可用项', newIds.every(id => W.DECISIONS[id]) && newIds.every(id => {
+      const card = { id, options: [{ id: 'a', label: '甲' }, { id: 'b', label: '乙', disabled: true }] };
+      return W.autoChoice(card) === 'a';
+    }));
   }
 
   console.log('\n共 ' + checks + ' 项检查，' + (failures ? failures + ' 项没通过' : '全部通过'));

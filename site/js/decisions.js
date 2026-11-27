@@ -4,6 +4,234 @@ window.D750 = window.D750 || {};
   const meta = L => W.ageNow(L) + '岁 · ' + W.yearNow(L) + '年';
   const log = W.log;
 
+  // 新人生才开启的扩展抉择；旧存档没有这个标记，会跳过，重放时不会多出卡片。
+  W.expandedSchoolChoices = async function (L, ctx) {
+    if (!L.flags.expandedLife || L.flags.askedYear === L.year) return false;
+    const k = W.eraLevel ? W.eraLevel(L).inc : 1;
+    if (L.edu.year === 2 && !L.flags.minorAsked) {
+      L.flags.minorAsked = true; L.flags.askedYear = L.year;
+      const r = await ctx.ask({
+        id: 'minor', kicker: '大学抉择', title: '要不要再修一个学位', meta: meta(L),
+        text: ['系里开了双学位和辅修班。多读一门课，意味着周末和晚上也要搭进去。'],
+        options: [
+          { id: 'double', label: '修双学位', hint: '知识↑ 开销↑ 休息时间少' },
+          { id: 'audit', label: '只旁听', hint: '不加学分，但能多学一点' },
+          { id: 'no', label: '不折腾', hint: '把本专业读好' }
+        ],
+        w: { double: 0.3, audit: 0.35, no: 0.35 }
+      });
+      if (r === 'double') { L.st.k += 5; L.st.he -= 2; const c = Math.min(L.money.savings, 6000 * k); L.money.savings -= c; W.ledgerAdd(L, 'study', c); L.flags.minor = 'double'; log(L, ctx, '你报了双学位，课表一下子排满了。', '', null, 7); }
+      else if (r === 'audit') { L.st.k += 2; L.flags.minor = 'audit'; log(L, ctx, '你去旁听了另一门专业的课，没有考试压力，倒也没落下。', '', null, 7); }
+      return true;
+    }
+    if (L.edu.year === 3 && !L.flags.exchangeAsked) {
+      L.flags.exchangeAsked = true; L.flags.askedYear = L.year;
+      const r = await ctx.ask({
+        id: 'exchange', kicker: '大学抉择', title: '学校有一个交流名额', meta: meta(L),
+        text: ['可以去外地高校交换一学期，也可以参加线上的国际课程。自费的话，学费加生活费大约三万。'],
+        options: [
+          { id: 'go', label: '去外地交流', hint: '视野↑ 人际↑ 花一笔钱' },
+          { id: 'online', label: '参加线上课程', hint: '花钱少，也能接触新东西' },
+          { id: 'no', label: '留在本校', hint: '把时间和钱留着' }
+        ],
+        w: { go: 0.3, online: 0.35, no: 0.35 }
+      });
+      if (r === 'go') {
+        const c = Math.round(30000 * k); L.money.savings -= c; if (L.money.savings < 0) { L.money.debt -= L.money.savings; L.money.savings = 0; }
+        W.ledgerAdd(L, 'study', c); L.st.k += 4; L.st.s += 5; L.st.h += 2; L.flags.exchange = true;
+        log(L, ctx, '你去外地交换了一学期，认识了一群不同专业的朋友。', '+', null, 7);
+      } else if (r === 'online') {
+        const c = Math.min(L.money.savings, 3000 * k); L.money.savings -= c; W.ledgerAdd(L, 'study', c); L.st.k += 2; L.flags.exchange = 'online';
+        log(L, ctx, '你报了线上国际课程，每周抽几个晚上听课。', '', null, 7);
+      }
+      return true;
+    }
+    return false;
+  };
+
+  W.expandedWorkChoices = async function (L, ask, ctx) {
+    if (!L.flags.expandedLife || L.flags.askedYear === L.year) return false;
+    const F = L.flags, job = L.job, age = L.age, k = W.eraLevel ? W.eraLevel(L).inc : 1;
+    if (!job || job.gap || job.biz) return false;
+    let card = null, apply = () => {};
+    const kidAge = a => (L.family.childBorn || []).some(by => L.year - by === a);
+    if (L.family.married && (kidAge(1) || kidAge(2) || kidAge(3)) && !F.parentingSplitAsked) {
+      F.parentingSplitAsked = true;
+      card = {
+        id: 'parentingSplit', kicker: '家庭抉择', title: '孩子出生后，家里怎么分工', meta: meta(L),
+        text: ['工作、托育和家务撞在一起。你们需要商量一个能长期坚持下去的办法。'],
+        options: [
+          { id: 'family', label: '一方把工作放缓', hint: '收入少一些，陪孩子的时间多' },
+          { id: 'grand', label: '请老人帮忙', hint: '省下托育费，也要磨合生活习惯' },
+          { id: 'nurse', label: '请育儿嫂', hint: '花一笔钱，工作尽量不断档' }
+        ],
+        w: { family: 0.35, grand: 0.4, nurse: 0.25 }
+      };
+      apply = r => {
+        if (r === 'family') { job.salary = Math.round(job.salary * 0.85); L.st.s += 5; L.st.h += 3; log(L, ctx, '你把一部分工作让了出去，孩子的日常大多由家里照顾。', '', null, 8); }
+        else if (r === 'grand') { L.st.s += 4; L.st.h += 1; log(L, ctx, '老人来帮忙带孩子，日子热闹起来，也有些习惯要互相迁就。', '', null, 8); }
+        else { const c = Math.min(L.money.savings, 24000 * k); L.money.savings -= c; W.ledgerAdd(L, 'kids', c); L.st.h += 2; log(L, ctx, '你请了育儿嫂，工作保住了，每个月多一笔固定开销。', '', null, 8); }
+      };
+    } else if (kidAge(6) && !F.schoolChoiceAsked) {
+      F.schoolChoiceAsked = true;
+      card = {
+        id: 'schoolChoice', kicker: '家庭抉择', title: '孩子上小学，怎么选', meta: meta(L),
+        text: ['学区房、民办校和家门口的学校，各有各的代价。'],
+        options: [
+          { id: 'district', label: '挤一挤学区', hint: '住房和教育开销↑' },
+          { id: 'private', label: '读民办', hint: '学费高一些' },
+          { id: 'near', label: '就近入学', hint: '省钱，通勤和接送方便' }
+        ],
+        w: { district: 0.35, private: 0.2, near: 0.45 }
+      };
+      apply = r => {
+        const kid = (L.family.kids || []).find(x => L.year - x.born === 6);
+        if (kid) kid.school = r;
+        if (r === 'district') { const c = Math.min(L.money.savings, 20000 * k); L.money.savings -= c; W.ledgerAdd(L, 'kids', c); L.st.h += 3; log(L, ctx, '你们为孩子的小学名额腾出了一笔钱。', '', null, 8); }
+        else if (r === 'private') { const c = Math.min(L.money.savings, 30000 * k); L.money.savings -= c; W.ledgerAdd(L, 'kids', c); L.st.h += 2; log(L, ctx, '孩子进了民办小学，学费交出去的时候心疼了一下。', '', null, 8); }
+        else { L.st.h += 4; log(L, ctx, '孩子就在家门口上学，早上不用赶。', '+', null, 8); }
+      };
+    } else if (!F.internalMoveAsked && age >= 26 && age <= 34 && job.sector !== 'flex' && !job.tenure) {
+      F.internalMoveAsked = true;
+      card = {
+        id: 'internalMove', kicker: '职场抉择', title: '公司内部有一个新岗位', meta: meta(L),
+        text: ['新业务缺人，老板问你要不要转过去。岗位和现在不同，但不用重新适应一家公司。'],
+        options: [{ id: 'move', label: '转过去', hint: '职责变化，薪水略涨' }, { id: 'stay', label: '留在原岗', hint: '继续积累现在的经验' }],
+        w: { move: 0.45, stay: 0.55 }
+      };
+      apply = r => {
+        if (r === 'move') { job.level = Math.min(job.jobs.length - 1, job.level + 1); job.title = job.jobs[job.level] || job.title; job.salary = Math.round(job.salary * 1.08); job.stab = Math.min(0.95, job.stab + 0.03); L.st.k += 2; log(L, ctx, '你转了岗，开始做' + job.title + '。', '+'); }
+        else log(L, ctx, '你留在原岗，把熟悉的事继续做深。');
+      };
+    } else if (!F.relocateAsked && age >= 28 && age <= 38 && job.sector !== 'flex' && L.cityTier !== '一线') {
+      F.relocateAsked = true;
+      const tiers = ['三四线', '二线', '新一线', '一线'], next = tiers[Math.min(tiers.length - 1, tiers.indexOf(L.cityTier) + 1)];
+      card = {
+        id: 'relocate', kicker: '职场抉择', title: '要不要去更大的城市', meta: meta(L),
+        text: ['猎头推荐了' + next + '的机会，薪水更高，生活成本也更高。'],
+        options: [{ id: 'move', label: '搬过去', hint: '薪水↑ 城市变大 稳定性稍降' }, { id: 'stay', label: '留在现在的城市', hint: '生活已经稳定下来' }],
+        w: { move: 0.4, stay: 0.6 }
+      };
+      apply = r => {
+        if (r === 'move') { L.cityTier = next; L.city = W.cityOfTier(L, next, L.cand.prov.name); L.workProv = W.CITY_PROV[L.city] || L.workProv; job.salary = Math.round(job.salary * 1.15); job.stab = Math.max(0.3, job.stab - 0.05); L.st.h -= 2; L.st.s -= 2; log(L, ctx, '你搬到了' + L.city + '，重新租了房子。', '+'); }
+        else log(L, ctx, '你想了想，还是留在现在的城市。');
+      };
+    } else if (!F.overtimeAsked && age >= 27 && age <= 42 && job.sector === 'corporate') {
+      F.overtimeAsked = true;
+      card = {
+        id: 'overtime', kicker: '职场抉择', title: '项目赶起来了，加班越来越多', meta: meta(L),
+        text: ['连续几周晚下班，身体和家里都有意见。项目负责人说，再撑一阵就好。'],
+        options: [
+          { id: 'talk', label: '谈优先级和补休', hint: '薪水变化不大 健康↑' },
+          { id: 'endure', label: '先扛下来', hint: '奖金和晋升机会↑ 健康↓' },
+          { id: 'refuse', label: '到点下班', hint: '健康↑ 晋升可能慢一些' }
+        ],
+        w: { talk: 0.4, endure: 0.35, refuse: 0.25 }
+      };
+      apply = r => {
+        if (r === 'talk') { job.salary = Math.round(job.salary * 1.03); L.st.he += 2; L.st.h += 2; log(L, ctx, '你和负责人重新排了优先级，周末补了一天假。', '+'); }
+        else if (r === 'endure') { job.salary = Math.round(job.salary * 1.1); L.st.he -= 6; L.st.h -= 3; log(L, ctx, '你扛过了最忙的一段，奖金多了，身体也累坏了。', '-'); }
+        else { job.salary = Math.round(job.salary * 0.98); L.st.he += 4; L.st.h += 3; log(L, ctx, '你开始按时下班，项目并没有因此垮掉。', '+'); }
+      };
+    } else if (!F.emergencyFundAsked && age >= 30 && age <= 42 && L.money.savings >= 100000) {
+      F.emergencyFundAsked = true;
+      card = {
+        id: 'emergencyFund', kicker: '财务抉择', title: '第一笔像样的积蓄', meta: meta(L),
+        text: ['存款到了 ' + W.wan(L.money.savings) + '。你开始想，这笔钱应该怎么放。'],
+        options: [
+          { id: 'reserve', label: '留作应急金', hint: '不动用，心里踏实' },
+          { id: 'learn', label: '拿一小部分学习投资', hint: '花钱提升自己' },
+          { id: 'enjoy', label: '好好消费一次', hint: '奖励这些年的辛苦' }
+        ],
+        w: { reserve: 0.5, learn: 0.3, enjoy: 0.2 }
+      };
+      apply = r => {
+        if (r === 'reserve') { F.emergencyFund = Math.round(L.money.savings * 0.3); L.st.h += 2; log(L, ctx, '你留了一笔不动用的应急金，晚上睡得踏实了些。', '+'); }
+        else if (r === 'learn') { const c = Math.min(L.money.savings, 10000 * k); L.money.savings -= c; W.ledgerAdd(L, 'study', c); L.st.k += 3; log(L, ctx, '你花了一笔钱上课、买书，重新当了一回学生。', '+'); }
+        else { const c = Math.min(L.money.savings, 20000 * k); L.money.savings -= c; W.ledgerAdd(L, 'fun', c); L.st.h += 6; log(L, ctx, '你好好消费了一次，把攒钱的烦躁还给了生活。', '+'); }
+      };
+    } else if (L.money.house && L.money.house.balance > 50000 && !F.prepayAsked && age >= 38 && age <= 52 && L.money.savings > L.money.house.balance * 0.4) {
+      F.prepayAsked = true;
+      card = {
+        id: 'prepayMortgage', kicker: '财务抉择', title: '房贷要不要提前还', meta: meta(L),
+        text: ['手里有一笔余钱，银行也提醒可以预约提前还款。提前还省利息，但手里的现金会变少。'],
+        options: [
+          { id: 'prepay', label: '提前还一部分', hint: '月供不变，还款年限缩短' },
+          { id: 'cash', label: '留着现金', hint: '应对失业、教育和医疗' },
+          { id: 'refi', label: '问问能否转贷', hint: '看看能不能降低利率' }
+        ],
+        w: { prepay: 0.4, cash: 0.4, refi: 0.2 }
+      };
+      apply = r => {
+        const h = L.money.house;
+        if (r === 'prepay') { const c = Math.min(L.money.savings * 0.3, h.balance); L.money.savings -= c; h.balance -= c; W.ledgerAdd(L, 'housePrincipal', c); L.st.h += 3; log(L, ctx, '你提前还了一部分房贷，利息少了一些。', '+'); }
+        else if (r === 'refi' && h.pay > 0) { h.pay = Math.round(h.pay * 0.95); L.st.h += 2; log(L, ctx, '你咨询了转贷，月供下来一点。', '+'); }
+        else log(L, ctx, '你决定先留着现金，不急着提前还。');
+      };
+    } else if (!F.chronicPlanAsked && age >= 45 && L.st.he < 60) {
+      F.chronicPlanAsked = true;
+      card = {
+        id: 'chronicPlan', kicker: '健康抉择', title: '身体开始频繁报警', meta: meta(L),
+        text: ['体检指标连续几项不正常。医生说，规律复诊和改变生活习惯比临时吃药更重要。'],
+        options: [
+          { id: 'treat', label: '规范治疗', hint: '花一笔钱 健康↑' },
+          { id: 'life', label: '调整作息和饮食', hint: '见效慢，但负担小' },
+          { id: 'ignore', label: '忙完这阵再说', hint: '健康↓' }
+        ],
+        w: { treat: 0.45, life: 0.4, ignore: 0.15 }
+      };
+      apply = r => {
+        if (r === 'treat') { const c = Math.min(L.money.savings, 12000 * k); L.money.savings -= c; W.ledgerAdd(L, 'medical', c); L.st.he += 8; L.st.h += 2; log(L, ctx, '你开始规范治疗，按时复诊。', '+'); }
+        else if (r === 'life') { L.st.he += 4; L.st.h += 3; log(L, ctx, '你改了作息和饮食，身体慢慢轻松了一点。', '+'); }
+        else { L.st.he -= 5; L.st.h -= 2; log(L, ctx, '你把体检报告收了起来，还是先忙工作。', '-'); }
+      };
+    } else if (F.careAsked && F.care !== 'home' && !F.parentsNearAsked && age >= 50 && age <= 65) {
+      F.parentsNearAsked = true;
+      card = {
+        id: 'parentsNear', kicker: '家庭抉择', title: '父母离得远了', meta: meta(L),
+        text: ['护工或养老院能照顾日常，但你还是觉得，见面次数太少了。'],
+        options: [
+          { id: 'move', label: '接到附近住', hint: '花一笔钱 亲情↑' },
+          { id: 'visit', label: '固定多回去', hint: '来回跑，辛苦一点' },
+          { id: 'money', label: '多寄些钱', hint: '请人把照顾做得细一些' }
+        ],
+        w: { move: 0.3, visit: 0.45, money: 0.25 }
+      };
+      apply = r => {
+        if (r === 'move') { const c = Math.min(L.money.savings, 40000 * k); L.money.savings -= c; W.ledgerAdd(L, 'parents', c); L.st.s += 6; log(L, ctx, '你在附近给父母找了住处，见面方便多了。', '+'); }
+        else if (r === 'visit') { L.st.s += 4; L.st.he -= 1; log(L, ctx, '你给自己定了固定回家的日子。', '', null, 8); }
+        else { const c = Math.min(L.money.savings, 20000 * k); L.money.savings -= c; W.ledgerAdd(L, 'parents', c); L.st.s += 2; log(L, ctx, '你多寄了一笔钱，请护工把细节做得更好。', '', null, 8); }
+      };
+    }
+    if (!card) return false;
+    const r = await ask(card);
+    apply(r);
+    return true;
+  };
+
+  W.retireChoice = async function (L, ctx) {
+    if (!L.flags.expandedLife || L.flags.retirePlan) return;
+    const r = await ctx.ask({
+      id: 'retireWork', kicker: '退休生活', title: '退休以后，怎么过', meta: W.ageNow(L) + '岁 · ' + W.yearNow(L) + '年',
+      text: ['不用再按闹钟起床了。有人返聘，有人返岗，也有人终于可以去做一直想做的事。'],
+      options: [
+        { id: 'reemploy', label: '接受返聘', hint: '继续挣钱，生活节奏不变' },
+        { id: 'teach', label: '教书或带徒', hint: '收入少一些，价值感强' },
+        { id: 'biz', label: '做点小生意', hint: '时间自由，收入不稳定' },
+        { id: 'kids', label: '多陪家人', hint: '把时间留给子女和孙辈' },
+        { id: 'rest', label: '安享退休', hint: '休息、旅行、发展爱好' }
+      ],
+      w: { reemploy: 0.25, teach: 0.15, biz: 0.1, kids: 0.25, rest: 0.25 }
+    });
+    L.flags.retirePlan = r;
+    const k = W.eraLevel ? W.eraLevel(L).inc : 1;
+    if (r === 'reemploy') { const v = Math.round(36000 * k); L.money.savings += v; W.ledgerAdd(L, 'otherIn', v); L.st.he -= 2; L.st.h += 3; log(L, ctx, '你接受了返聘，又回到熟悉的工作节奏。', '+'); }
+    else if (r === 'teach') { const v = Math.round(18000 * k); L.money.savings += v; W.ledgerAdd(L, 'otherIn', v); L.st.h += 5; log(L, ctx, '你开始教书、带徒，把经验传给年轻人。', '+'); }
+    else if (r === 'biz') { const v = Math.round(24000 * k); L.money.savings += v; W.ledgerAdd(L, 'otherIn', v); L.st.he -= 3; L.st.h += 4; log(L, ctx, '你做起了小生意，赚得不多，日子自己安排。', '+'); }
+    else if (r === 'kids') { L.st.s += 6; L.st.h += 6; log(L, ctx, '你把更多时间留给家人，家里又热闹起来。', '+'); }
+    else { L.st.he += 4; L.st.h += 5; log(L, ctx, '你开始旅行、锻炼、发展爱好，日子慢了下来。', '+'); }
+  };
+
   // 工作阶段每一年结束时检查的抉择。一年里最多弹一张可选的卡片，免得一局里卡片太多、超过 20 分钟。
   W.workDecisions = async function (L, ctx) {
     const A = W.ASSUME, cfg = L.cfg, job = L.job;
@@ -253,6 +481,7 @@ window.D750 = window.D750 || {};
       if (r === 'yes') { L.flags.ptMaster = { until: L.year + 3 }; log(L, ctx, '你报了名。周末开始泡在教室里。'); }
     }
 
+    if (!asked && await W.expandedWorkChoices(L, ask, ctx)) return;
     if (!asked && job && !job.gap && await W.extraDecisions(L, ask, ctx)) return;
     const mh = W.marriageHazard(L.cfg.prob, L.age, L.cand.gender);
     const loveP = mh != null ? Math.min(0.5, mh * 2.2) : 0.16 * (0.6 + L.st.s / 100);
