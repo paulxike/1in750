@@ -825,9 +825,10 @@ window.D750 = window.D750 || {};
   W.spendCost = (L, it) => { const c = isStudent(L) && it.costStudent != null ? it.costStudent : it.cost; return isStudent(L) ? c : c * (W.eraLevel ? W.eraLevel(L).inc : 1); };
   W.canSpend = function (L, it) {
     if (it.adult && L.age < 23) return false;
+    if (it.available && !it.available(L)) return false;
     if (L.flags['spend_' + it.id] === L.year) return false;
     const c = W.spendCost(L, it);
-    if (!c) return false;
+    if (c == null) return false;
     // 工作的人就算没存款，也能从当月工资里挤出一点
     return isStudent(L) ? (L.flags.pocket || 0) >= c : L.money.savings + 2000 >= c;
   };
@@ -838,7 +839,8 @@ window.D750 = window.D750 || {};
     L.flags['spend_' + it.id] = L.year;
     if (it.set) L.flags[it.set] = true;
     W.stat(L, it.fx);
-    if (ctx !== null) log(L, ctx, '你' + it.name + '。', '+');
+    if (it.quit) it.quit(L, ctx);
+    else if (ctx !== null) log(L, ctx, '你' + it.name + '。', '+');
     return true;
   };
 

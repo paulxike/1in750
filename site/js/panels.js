@@ -114,12 +114,12 @@ window.D750 = window.D750 || {};
   function spendHtml(L) {
     const student = STUDENT.indexOf(L.phase) >= 0;
     const budget = student ? (L.flags.pocket || 0) : L.money.savings;
-    return '<div class="kicker">花钱 · ' + (student ? '这个学年还剩零花钱 ' + wan(budget) + ' 元' : '存款 ' + wan(budget) + ' 元') + '</div>' +
+    return '<div class="kicker">花钱与行动 · ' + (student ? '这个学年还剩零花钱 ' + wan(budget) + ' 元' : '存款 ' + wan(budget) + ' 元') + '</div>' +
       '<p class="tiny" style="margin:2px 0 0">每样一年只能一次' + (student ? '' : ' · 没存款也能花') + '</p>' +
       '<div class="spend">' + W.SPEND.map(it => {
         const cost = W.spendCost(L, it), ok = W.canSpend(L, it);
         const fx = FX_SHORT.reduce((s, r) => s.replace(r[0], r[1]), it.hint);
-        return '<button type="button" class="spend-btn" data-spend="' + it.id + '"' + (ok ? '' : ' disabled') + ' title="' + esc(it.name + '：' + it.hint) + '"><b>' + esc(it.name) + '</b><span class="fx">' + esc(fx) + '</span><span class="cost">' + (cost ? wan(cost) + ' 元' : '') + '</span></button>';
+        return '<button type="button" class="spend-btn' + (it.voluntary ? ' danger' : '') + '" data-spend="' + it.id + '"' + (ok ? '' : ' disabled') + ' title="' + esc(it.name + '：' + it.hint) + '"><b>' + esc(it.name) + '</b><span class="fx">' + esc(fx) + '</span><span class="cost">' + (cost ? wan(cost) + ' 元' : '') + '</span></button>';
       }).join('') + '</div>';
   }
 

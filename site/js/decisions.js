@@ -800,7 +800,7 @@ window.D750 = window.D750 || {};
     W.workEvents(L, ctx);
     // 平行人生没有界面，替他们随手花点钱，和真人一样
     if (!ctx.ui && W.chance(L, 0.12)) {
-      const opts = W.SPEND.filter(it => W.canSpend(L, it));
+      const opts = W.SPEND.filter(it => !it.voluntary && W.canSpend(L, it));
       if (opts.length) W.spend(L, W.pick(L, opts), null);
     }
     // 定下的岗位到了最低服务年限：特岗教师入编；军官、定向的乡镇医生要选走还是留
@@ -1306,11 +1306,7 @@ window.D750 = window.D750 || {};
       });
       if (r === 'treat') {
         { const hc = Math.min(L.money.savings, 15000 * (W.eraLevel ? W.eraLevel(L).inc : 1)); L.money.savings -= hc; W.ledgerAdd(L, 'medical', hc); } L.st.he += 8; L.st.h += 2;
-        // 抽了烟的约三成把烟停了，喝了酒的约五成把酒停了（模型设定）
-        const qs = !!L.flags.smoke && W.chance(L, 0.3), qd = !!L.flags.drink && W.chance(L, 0.5);
-        if (qs) { L.flags.quitSmoke = L.year; L.flags.smoke = 0; }
-        if (qd) { L.flags.quitDrink = L.year; L.flags.drink = 0; }
-        log(L, ctx, qs && qd ? '你把烟酒都停了，按时去复查。' : qs ? '你把烟戒了，按时去复查。' : qd ? '你把酒戒了，按时去复查。' : '你按时去复查，把医生叮嘱的都记了下来。', '+');
+        log(L, ctx, L.flags.smoke || L.flags.drink ? '你按时去复查。医生劝你少抽烟、少喝酒，戒不戒还得你自己拿主意。' : '你按时去复查，把医生叮嘱的都记了下来。', '+');
       }
       else { L.st.he -= 10; L.st.h -= 3; log(L, ctx, '报告被你塞进了抽屉。', '-'); }
     }

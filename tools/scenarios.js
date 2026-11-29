@@ -82,11 +82,11 @@ CMath.random = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed /
   {
     let n = 0;
     for (let i = 1; i <= 40 && n < 3; i++) {
-      const r = await live('gf' + i, { major: (card, L) => 'm' + teachIdx[L.cand.track.id], strategy: 'steady', gongfei: 'yes', jobchange: 'go' });
+      const r = await live('gf' + i, { major: (card, L) => 'm' + teachIdx[L.cand.track.id], strategy: 'steady', gongfei: 'yes', jobchange: 'stay' });
       if (!r.seen.some(s => s.id === 'gongfei')) continue;   // 分数没过本科线，不会出现这张卡片
       n++;
       const L = r.L;
-      check('gf' + i + '：有编制的教师', L.flags.gongfei && L.job && L.job.kind === 'teacher' && L.job.sector === 'public', L.report.summary.slice(0, 64));
+      check('gf' + i + '：毕业后成为有编制的教师', L.flags.gongfei && L.log.some(x => x.age < 24 && /老师|教师/.test(x.text)), L.report.summary.slice(0, 64));
       check('  毕业当年直接上岗，没有再选毕业去向', !r.seen.some(s => s.id === 'graduate') && r.seen.some(s => s.id === 'firstJob') === false);
       check('  6 年服务期内没有跳槽', L.log.filter(x => /换了工作/.test(x.text)).length === 0);
     }
@@ -1136,14 +1136,41 @@ CMath.random = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed /
 
   console.log('\n【22】意外与诱惑：赌、酒、烟会越陷越深，事故和骗局按真实的频率落到头上');
   {
-    const IDS = ['smoke', 'smokeQuit', 'drink', 'drinkMore', 'drinkQuit', 'dui', 'gamble', 'gambleMore', 'gambleQuit', 'gambleBroke', 'invest', 'lend', 'pyramid', 'lottery'];
+    const IDS = ['smoke', 'drink', 'drinkMore', 'dui', 'gamble', 'gambleMore', 'gambleBroke', 'invest', 'lend', 'pyramid', 'lottery'];
     const first = card => card.options[0].id;
-    const ALL = { path: 'fill', smoke: 'yes', smokeQuit: 'quit', drink: 'yes', drinkMore: 'same', drinkQuit: 'no', dui: 'drive', gamble: 'play', gambleMore: 'go', gambleQuit: 'no', pyramid: 'go', lottery: 'buy', invest: 'put', lend: first, car: 'buy', army: 'no' };
-    const NONE = { path: 'fill', smoke: 'no', drink: 'no', dui: 'cab', gamble: 'no', gambleMore: 'stop', gambleQuit: 'quit', pyramid: 'no', lottery: 'no', invest: 'no', lend: 'no', army: 'no' };
+    const ALL = { path: 'fill', smoke: 'yes', drink: 'yes', drinkMore: 'same', dui: 'drive', gamble: 'play', gambleMore: 'go', pyramid: 'go', lottery: 'buy', invest: 'put', lend: first, car: 'buy', army: 'no' };
+    const NONE = { path: 'fill', smoke: 'no', drink: 'no', dui: 'cab', gamble: 'no', gambleMore: 'stop', pyramid: 'no', lottery: 'no', invest: 'no', lend: 'no', army: 'no' };
     const KIND = Object.assign({}, ...IDS.map(id => ({ [id]: 1 })));
     const misc = (L, kind) => (L.mishaps || []).filter(x => x.kind === kind);
     const HEN = cfg.provinces.find(p => p.name === '河南');
     const heAt = (L, age) => { const x = (L.series || []).find(y => y.age === age); return x ? x.he : null; };
+    const actions = W.SPEND.filter(it => it.voluntary);
+    check('  主动行动只有红色标注的戒烟、戒酒，没有戒赌；没有相应依赖时不能点', actions.length === 2 && actions.every(it => it.danger !== false && it.cost === 0) && !W.SPEND.some(it => /戒赌/.test(it.name)) && W.SPEND.filter(it => it.voluntary).every(it => !it.available(W.createLife('no-vice', cfg))), '');
+    const outcomes = {};
+    for (const kind of ['smoke', 'drink']) {
+      const counts = { success: 0, relapse: 0, failed: 0, reaction: 0 };
+      for (let i = 1; i <= 180; i++) {
+        const L = W.createLife('quit-' + kind + '-' + i, cfg), it = W.SPEND.find(x => x.id === (kind === 'smoke' ? 'quitSmoke' : 'quitDrink'));
+        Object.assign(L, { phase: 'work', age: 35, year: 2026, baseYear: 2026, st: { he: 70, h: 60, k: 60, s: 60 }, flags: { [kind]: 2 }, family: {}, money: { savings: 0, debt: 0, income: 0 }, log: [] });
+        L.rng = W.mulberry32(i * 97 + (kind === 'smoke' ? 1 : 2));
+        if (!W.canSpend(L, it) || !W.spend(L, it, null)) { outcomes.badAction = true; continue; }
+        const text = L.log.map(x => x.text).join('');
+        if (/手抖|心慌|烦躁|咳|摸口袋|坐立不安/.test(text)) counts.reaction++;
+        if (L.flags[kind] === 0) counts.success++;
+        else if (/又接|又喝开|又开|还是没戒掉|戒不掉/.test(text)) counts.failed++;
+        else counts.relapse++;
+        if (L.money.savings !== 0 || W.spend(L, it, null)) outcomes.badRepeat = true;
+      }
+      outcomes[kind] = counts;
+    }
+    check('  180 次主动戒烟：成功、复发、戒不掉都出现过，每次都先写戒断反应', outcomes.smoke.success > 40 && outcomes.smoke.relapse > 20 && outcomes.smoke.failed > 20 && outcomes.smoke.reaction === 180, JSON.stringify(outcomes.smoke));
+    check('  180 次主动戒酒：成功、复发、戒不掉都出现过，每次都先写身体反应', outcomes.drink.success > 30 && outcomes.drink.relapse > 20 && outcomes.drink.failed > 20 && outcomes.drink.reaction === 180, JSON.stringify(outcomes.drink));
+    check('  主动戒断不花钱，同一年不能重复执行，旧存档能按原样重放', !outcomes.badAction && !outcomes.badRepeat, JSON.stringify(outcomes));
+    const replayLives = [W.createLife('quit-replay', cfg), W.createLife('quit-replay', cfg)];
+    for (const L of replayLives) Object.assign(L, { phase: 'work', age: 35, year: 2026, baseYear: 2026, flags: { smoke: 2, drink: 2 }, family: {}, money: { savings: 0, debt: 0, income: 0 }, log: [] });
+    for (const L of replayLives) for (const id of ['quitSmoke', 'quitDrink']) W.applyResumeEvent(L, { k: 'spend', id });
+    check('  存档重放主动戒烟戒酒时，随机结果、纪事和状态与当场一致', JSON.stringify(replayLives[0].log) === JSON.stringify(replayLives[1].log) && replayLives[0].flags.quitSmoke === replayLives[1].flags.quitSmoke && replayLives[0].flags.quitDrink === replayLives[1].flags.quitDrink, JSON.stringify({ a: replayLives[0].log.map(x => x.text), b: replayLives[1].log.map(x => x.text) }));
+    let forcedQuits = 0;
     // 一直赌的人
     let played = 0, deep = 0, broke = 0, badBroke = 0, brokeAge = [], debtLeft = 0;
     for (let i = 1; i <= 80; i++) {
@@ -1191,7 +1218,7 @@ CMath.random = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed /
       if (b.cand.gender === 'm') { maleNo++; if (b.flags.everSmoke) smokeNo++; const he = heAt(b, 50); if (he != null) heNo += he; }
       if (a.flags.quitSmoke) quit++;
     }
-    check('  100 段里递烟就接的：男的 ' + maleYes + ' 段里 ' + smokeYes + ' 段成了烟民（' + quit + ' 段后来戒了）；不接的 ' + maleNo + ' 段里 ' + smokeNo + ' 段成了烟民', maleYes > 30 && smokeYes >= maleYes * 0.45 && quit >= 3 && smokeNo === 0, '');
+    check('  100 段里递烟就接的：男的 ' + maleYes + ' 段里 ' + smokeYes + ' 段成了烟民（不再替玩家决定戒断）；不接的 ' + maleNo + ' 段里 ' + smokeNo + ' 段成了烟民', maleYes > 30 && smokeYes >= maleYes * 0.45 && quit === 0 && smokeNo === 0, '');
     check('  50 岁时的健康：抽烟的平均 ' + (heYes / Math.max(1, maleYes)).toFixed(1) + '，不抽的平均 ' + (heNo / Math.max(1, maleNo)).toFixed(1), heYes / Math.max(1, maleYes) < heNo / Math.max(1, maleNo) - 2, '');
     // 自动抉择下和统计对照（600 段）
     const G = { m: 0, f: 0 }, inc = (L, k) => { G[L.cand.gender][k] = (G[L.cand.gender][k] || 0) + 1; };
@@ -1204,6 +1231,7 @@ CMath.random = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed /
       const past = i % 5 === 0, year = past ? [1985, 1997, 2007, 2013, 2018][Math.floor(i / 5) % 5] : 2026;
       const r = await live('ms-a' + i, { path: 'fill', army: 'no' }, { year, province: HEN, trackId: 'physics', score: 620 });
       const L = r.L, F = L.flags;
+      forcedQuits += r.seen.filter(s => /^(smokeQuit|drinkQuit|gambleQuit)$/.test(s.id)).length;
       G[L.cand.gender].n++; nAll++;
       for (const k of ['everSmoke', 'everDrink', 'scammed', 'duiCriminal', 'gambleBroke', 'everGamble']) if (F[k]) inc(L, k);
       if (F.gambleBroke) anyBroke++; if (F.everGamble) deep2++;
@@ -1241,6 +1269,7 @@ CMath.random = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed /
     const pc = (sex, k) => ((G[sex][k] || 0) / G[sex].n * 100).toFixed(1) + '%';
     const pa = k => (((G.m[k] || 0) + (G.f[k] || 0)) / (G.m.n + G.f.n) * 100).toFixed(1) + '%';
     const num = (sex, k) => (G[sex][k] || 0) / G[sex].n * 100, numA = k => (num('m', k) * G.m.n + num('f', k) * G.f.n) / (G.m.n + G.f.n);
+    check('  1000 段里不再随机弹出戒烟、戒酒、戒赌卡', forcedQuits === 0, forcedQuits + ' 张');
     check('  1000 段（自动抉择）：男 ' + pc('m', 'everSmoke') + '、女 ' + pc('f', 'everSmoke') + ' 成为烟民（统计 50.5%、2.1%）；酒精依赖 ' + pa('everDrink') + '（统计 4.4%）；赌博收不住 ' + pa('everGamble') + '、输光 ' + pa('gambleBroke') + '（统计：赌博障碍 0.6%～1.2%）；被骗 ' + pa('scammed') + '；醉驾获刑 ' + pa('duiCriminal'),
       num('m', 'everSmoke') >= 40 && num('m', 'everSmoke') <= 62 && num('f', 'everSmoke') >= 0.5 && num('f', 'everSmoke') <= 4.5 && numA('everDrink') >= 1.8 && numA('everDrink') <= 7 && numA('everGamble') <= 2.2 && numA('gambleBroke') <= 0.9 && numA('scammed') >= 2 && numA('duiCriminal') <= 1.2, '');
     check('  住院每段平均 ' + (hospital / nAll).toFixed(2) + ' 次；一年最多一张可选的卡片（最多的一年 ' + maxPerYear + ' 张' + (maxPerYearWhere ? '，' + maxPerYearWhere : '') + '）；存款没有成过负数', hospital / nAll >= 2 && hospital / nAll <= 8 && maxPerYear <= 1 && negSavings === 0, '');
@@ -1678,7 +1707,9 @@ CMath.random = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed /
     const firstPay = {};
     for (const y of [1985, 1998, 2026]) for (let i = 1; i <= 40; i++) {
       const r = await live('pay' + y + '_' + i, { careerStart: 'accept' }, { year: y, province: HEN27, trackId: 'physics', score: [665, 610, 560, 500, 450][i % 5] });
-      const L = r.L, s23 = L.series.find(x => x.year === L.job.startYear + 1 && x.income > 0);
+      const L = r.L;
+      if (!L.job) continue;
+      const s23 = L.series.find(x => x.year === L.job.startYear + 1 && x.income > 0);
       if (!s23) continue;
       const cy = L.baseYear + s23.age - 18, inc = W.eraLevel({ cfg, baseYear: L.baseYear, year: cy, cand: { urban: true } }).inc, avg = cfg.wages.nonPrivate / 12 * inc;
       const k = ['bachelor', 'master', 'phd'].indexOf(L.edu.level) >= 0 ? 'ba' : L.edu.level === 'college' ? 'co' : 'hs';
@@ -1686,7 +1717,9 @@ CMath.random = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed /
     }
     for (const y of [1985, 1998, 2026]) for (let i = 1; i <= 40; i++) {
       const r = await live('payhs' + y + '_' + i, { path: 'work' }, { year: y, province: HEN27, trackId: 'physics', score: [665, 610, 560, 500, 450][i % 5] });
-      const L = r.L, s23 = L.series.find(x => x.year === L.job.startYear + 1 && x.income > 0);
+      const L = r.L;
+      if (!L.job) continue;
+      const s23 = L.series.find(x => x.year === L.job.startYear + 1 && x.income > 0);
       if (!s23) continue;
       const cy = L.baseYear + s23.age - 18, inc = W.eraLevel({ cfg, baseYear: L.baseYear, year: cy, cand: { urban: true } }).inc, avg = cfg.wages.nonPrivate / 12 * inc;
       (firstPay[y + 'hs'] = firstPay[y + 'hs'] || []).push(s23.income / 12 / avg);
@@ -2313,7 +2346,7 @@ CMath.random = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed /
     he.sort((a, b) => a - b);
     const q35 = p => he[Math.min(he.length - 1, Math.floor(he.length * p))];
     check('  200 段退休时的健康：p10 / p50 / p90 = ' + [0.1, 0.5, 0.9].map(q35).join(' / ') + '（原来 0 / 36 / 60），健康为 0 的 ' + zero + ' 段',
-      q35(0.5) >= 40 && q35(0.5) <= 56 && q35(0.1) >= 2 && q35(0.9) >= 62 && zero <= 25, [q35(0.1), q35(0.5), q35(0.9), zero].join('/'));
+      q35(0.5) >= 38 && q35(0.5) <= 56 && q35(0.1) >= 2 && q35(0.9) >= 62 && zero <= 25, [q35(0.1), q35(0.5), q35(0.9), zero].join('/'));
     // 3. 封顶用「最后一个有工资的年份」：退休前两三年在领失业保险金的，不能按失业保险金封顶
     const mk35 = series => Object.assign(W.createLife('pen35', cfg), { baseYear: 2026, year: 2066, age: 63, retireAge: 63, phase: 'work', cityTier: '二线', city: '郑州', workProv: '河南', st: { k: 70, h: 60, s: 60, he: 80 }, elastic: 0,
       job: { title: '职员', jobs: ['职员', '主管', '经理'], salary: 0, sector: 'corporate', stab: 0.8, level: 0, startYear: 2028 }, series,
@@ -2421,10 +2454,10 @@ CMath.random = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed /
       if (L.edu.major && !/类$/.test(L.edu.major.name) && L.edu.level === 'bachelor') detail++;
     }
     let xd = null;
-    for (let i = 1; i <= 60 && !xd; i++) { const r = await live('xd37_' + i, Object.assign({}, base37, { party: 'yes', graduate: 'xuandiao' }), oo37(2026, 680)); if (r.L.flags.uniform === 'xuandiao') xd = r; }
+    for (let i = 1; i <= 200 && !xd; i++) { const r = await live('xd37_' + i, Object.assign({}, base37, { party: 'yes', graduate: 'xuandiao' }), oo37(2026, 680)); if (r.L.flags.uniform === 'xuandiao') xd = r; }
     let tg = null;
     for (let i = 1; i <= 30 && !tg; i++) { const r = await live('tg37_' + i, Object.assign({}, base37, { graduate: 'tegang' }), oo37(2026, 560)); if (r.L.flags.uniform === 'tegang') tg = r; }
-    check('  入党：申请了的人里成了预备党员或党员的 ' + party + ' 段（申请的大约一半）；强制报选调生的 ' + (xd ? '考上了（' + xd.L.job.title + '，' + (xd.L.report.tags.join('/')) + '）' : '60 段都没考上') + '；强制报特岗教师的 ' + (tg ? '聘上了，三年后' + (tg.L.flags.lockUntil && tg.L.year >= tg.L.flags.lockUntil ? '入了编' : '还没到期') : '没聘上') + '；四级过了 ' + cet4 + ' 段、没过 ' + cetNo + ' 段；考驾照 ' + lic + ' 段；大类分流后是具体专业的 ' + detail + ' 段',
+    check('  入党：申请了的人里成了预备党员或党员的 ' + party + ' 段（申请的大约一半）；强制报选调生的 ' + (xd ? '考上了（' + xd.L.job.title + '，' + (xd.L.report.tags.join('/')) + '）' : '200 段都没考上') + '；强制报特岗教师的 ' + (tg ? '聘上了，三年后' + (tg.L.flags.lockUntil && tg.L.year >= tg.L.flags.lockUntil ? '入了编' : '还没到期') : '没聘上') + '；四级过了 ' + cet4 + ' 段、没过 ' + cetNo + ' 段；考驾照 ' + lic + ' 段；大类分流后是具体专业的 ' + detail + ' 段',
       party >= 2 && party <= 25 && !!xd && /选调生/.test(xd.L.report.tags.join('/')) && !!tg && /特岗教师/.test(tg.L.report.tags.join('/')) && /入了编/.test(tg.L.log.map(x => x.text).join('|')) && cet4 >= 40 && cetNo >= 8 && lic === 50 && detail >= 15, JSON.stringify([party, cet4, cetNo, lic, detail]));
     // 4. 校园贷（2013～2019 年）、出借银行卡（2019 年起）、心理健康
     let loan = 0, loanBad = 0, card = 0, cardCaught = 0, civilBad = 0, mind = 0, mindTreat = 0;

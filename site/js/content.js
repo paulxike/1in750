@@ -268,7 +268,9 @@ window.D750 = window.D750 || {};
     { id: 'learn', name: '买书、报个班', cost: 500, costStudent: 200, fx: { k: 2 }, hint: '知识 +2' },
     { id: 'gift', name: '给自己买件好东西', cost: 2000, costStudent: 600, fx: { h: 3 }, hint: '幸福 +3' },
     // 考驾照（C1/C2）：学了以后才能买车
-    { id: 'license', name: '考个驾照', cost: 5000, costStudent: 4000, fx: { k: 1, h: 2 }, hint: '知识 +1 · 幸福 +2 · 以后能买车', set: 'license' }
+    { id: 'license', name: '考个驾照', cost: 5000, costStudent: 4000, fx: { k: 1, h: 2 }, hint: '知识 +1 · 幸福 +2 · 以后能买车', set: 'license' },
+    { id: 'quitSmoke', name: '戒烟', cost: 0, hint: '可能戒掉，也可能复发或戒不掉', voluntary: true, available: L => L.flags.smoke === 2, quit: (L, ctx) => W.quitSmoking(L, ctx) },
+    { id: 'quitDrink', name: '戒酒', cost: 0, hint: '会有戒断反应，也可能复发或戒不掉', voluntary: true, available: L => L.flags.drink === 2, quit: (L, ctx) => W.quitDrinking(L, ctx) }
   ];
   // 暂停片刻：在这几个年龄停下来，问一个问题
   W.PAUSE = {

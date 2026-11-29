@@ -17,17 +17,17 @@ window.D750 = window.D750 || {};
       card: { m: [[18, 0.80], [19, 0.35], [22, 0.10], [26, 0]], f: [[18, 0.04], [25, 0]] },
       accept: { m: [[0, 0.90], [2001, 0.85], [2011, 0.78]], f: 0.18 },
       daily: { m: [[0, 0.84], [2001, 0.80]], f: 0.70 },
-      cost: 6000, heLight: 0.12, heDaily: 0.4, quitCard: 0.014, quitOk: 0.70, bronchitis: 0.012, lung: 0.010
+      cost: 6000, heLight: 0.12, heDaily: 0.4, quitOk: 0.70, bronchitis: 0.012, lung: 0.010
     },
     drink: {
       card: 0.10, maxAsks: 4, gap: 4, ages: [18, 50], accept: { m: 0.42, f: 0.10 },
       moreCard: 0.10, moreAccept: 0.13, moreAges: [22, 52],
       lightCost: 1200, lightHe: 0.15, heavyCost: 0.04, heavyHe: 1.6, trouble: 0.18, fight: 0.15, liver: 0.05,
-      duiCard: 0.50, duiLight: 0.18, caught: 0.08, crash: 0.03, drunk: 0.45, quitCard: 0.20, quitOk: 0.60
+      duiCard: 0.50, duiLight: 0.18, caught: 0.08, crash: 0.03, drunk: 0.45, quitOk: 0.60
     },
     gamble: {
       card: 0.07, male: 1.5, female: 0.8, ages: [18, 45], maxAsks: 3, gap: 3, accept: 0.13, win: 0.55,
-      moreCard: 0.45, go: 0.11, deeper: 0.65, lose: [2, 6], borrow: 0.35, quitCard: 0.35, quitOk: 0.75, police: 0.04, brokePerYear: 0.04, brokeMax: 0.35, debt: [8, 20]
+      moreCard: 0.45, go: 0.11, deeper: 0.65, lose: [2, 6], borrow: 0.35, police: 0.04, brokePerYear: 0.04, brokeMax: 0.35, debt: [8, 20]
     },
     invest: {
       stock: 0.035, bull: [[0, 0.035], [2006, 0.10], [2008, 0.035], [2014, 0.09], [2016, 0.035], [2020, 0.07], [2022, 0.035]],
@@ -322,20 +322,35 @@ window.D750 = window.D750 || {};
     return true;
   }
 
-  async function smokeQuitOffer(L, ctx) {
+  W.quitSmoking = function (L, ctx) {
     const F = L.flags;
-    if (F.smoke !== 2 || L.age < 24 || !W.chance(L, M.smoke.quitCard)) return false;
-    const r = await askCard(L, ctx, {
-      id: 'smokeQuit', title: '想把烟戒了',
-      text: ['体检的时候医生看了你一眼：「吸烟吧？肺纹理都增粗了。」'],
-      options: [{ id: 'quit', label: '戒', hint: '健康↑ 头几个星期难受' }, { id: 'no', label: '先不戒', hint: '压力大，离不开' }],
-      w: { quit: 0.55, no: 0.45 }
-    });
-    if (r !== 'quit') { say(L, ctx, '你把体检报告折起来，放进了口袋。'); return true; }
-    if (W.chance(L, M.smoke.quitOk)) { F.smoke = 0; F.quitSmoke = L.year; L.st.he += 3; note(L, ctx, 'smoke', '你把剩下的半包烟扔进了垃圾桶，之后没有再买。', '+'); }
-    else { L.st.h -= 2; say(L, ctx, '戒了两个月，酒桌上有人递烟，你又接了。', '-'); }
-    return true;
-  }
+    say(L, ctx, '你把烟和打火机收起来，决定戒烟。' + W.pick(L, ['头几天，你总想摸口袋，脾气也急了起来。', '过了几天，你开始咳得更厉害，晚上也睡不踏实。', '最难熬的是饭后和开会前，你坐立不安，总想着再来一根。']));
+    L.st.h -= 2;
+    const r = L.rng();
+    if (r < M.smoke.quitOk) {
+      F.smoke = 0; F.quitSmoke = L.year; L.st.he += 3; L.st.h += 3;
+      note(L, ctx, 'smoke', '熬过开头那段难受，你终于没有再买烟。', '+');
+    } else if (r < M.smoke.quitOk + (1 - M.smoke.quitOk) * 0.6) {
+      say(L, ctx, W.pick(L, ['戒了两个月，酒桌上有人递烟，你又接了。', '你忍了半年，一次加班到深夜，还是去楼下买了烟。', '烟戒了一阵子，老同事又来递烟，你说「就这一根」。']), '-');
+    } else {
+      say(L, ctx, '试了几次，你还是戒不掉。家人劝你去戒烟门诊，你一直没去。', '-');
+    }
+  };
+
+  W.quitDrinking = function (L, ctx) {
+    const F = L.flags;
+    say(L, ctx, '你把家里的酒收走，决定戒酒。' + W.pick(L, ['头几天，你手抖、出汗，晚上睡不着，心里一阵阵发慌。', '停下来以后，你心慌、恶心，看到别人喝酒就口渴。', '应酬时你把酒推回去，回家却烦躁得在屋里来回走。']));
+    L.st.h -= 3;
+    const r = L.rng();
+    if (r < M.drink.quitOk) {
+      F.drink = 0; F.quitDrink = L.year; L.st.he += 4; L.st.h += 3; L.st.s += 4;
+      note(L, ctx, 'drink', '你去了戒酒门诊，按医生说的慢慢减量。头几个月最难熬，后来睡眠和气色都好了起来。', '+');
+    } else if (r < M.drink.quitOk + (1 - M.drink.quitOk) * 0.6) {
+      say(L, ctx, W.pick(L, ['戒了半年，同学聚会上有人劝酒，你又喝开了。', '你撑过了一阵子，一次应酬没挡住，又喝到深夜。', '酒停了几个月，家里吵过一架，你当晚又开了瓶酒。']), '-');
+    } else {
+      say(L, ctx, '停酒以后，你浑身难受，晚上一个人偷偷喝。几次下来，你还是没戒掉。', '-');
+    }
+  };
 
   async function drinkOffer(L, ctx) {
     const F = L.flags, male = L.cand.gender === 'm';
@@ -367,22 +382,6 @@ window.D750 = window.D750 || {};
     if (r !== 'same') { F.drinkLessUntil = L.year + 5; L.st.h += 1; say(L, ctx, '你把家里的酒收了起来，应酬的时候才喝。'); return true; }
     F.drink = 2; F.drinkSince = L.year; F.everDrink = L.year;
     note(L, ctx, 'drink', '你就这样喝下去了。', '-');
-    return true;
-  }
-
-  async function drinkQuitOffer(L, ctx) {
-    const F = L.flags;
-    if (F.drink !== 2 || L.year - (F.drinkSince || L.year) < 2 || !W.chance(L, M.drink.quitCard)) return false;
-    const who = L.family.married ? '家里人' : '老朋友';
-    const r = await askCard(L, ctx, {
-      id: 'drinkQuit', title: who + '把酒瓶都收走了',
-      text: [who + '把家里的酒瓶都收走了。「再这样喝下去，日子就不过了。」'],
-      options: [{ id: 'quit', label: '戒', hint: '健康↑ 幸福↑ 头几个月难熬' }, { id: 'no', label: '不戒', hint: '「不喝我睡不着」' }],
-      w: { quit: 0.7, no: 0.3 }
-    });
-    if (r !== 'quit') { L.st.s -= 2; say(L, ctx, '你说了句「知道了」，晚上还是喝了。', '-'); return true; }
-    if (W.chance(L, M.drink.quitOk)) { F.drink = 0; F.quitDrink = L.year; L.st.he += 4; L.st.s += 4; note(L, ctx, 'drink', '你把酒戒了。头三个月，手一直在抖。', '+'); }
-    else { L.st.h -= 2; say(L, ctx, '戒了半年，同学聚会上又喝开了。', '-'); }
     return true;
   }
 
@@ -456,22 +455,6 @@ window.D750 = window.D750 || {};
     if (r !== 'go') { F.gamble = 0; F.gambleDone = L.year; say(L, ctx, '你把那个群退了。'); return true; }
     if (W.chance(L, M.gamble.deeper)) { F.gamble = 2; F.gambleSince = L.year; F.everGamble = L.year; L.st.h -= 6; note(L, ctx, 'gamble', '这一回你输了 ' + money(L, lost) + '。你满脑子都是把它赢回来。', '-', lost); }
     else { F.gamble = 0; F.gambleDone = L.year; L.st.h -= 4; note(L, ctx, 'gamble', '又输了 ' + money(L, lost) + '。你删掉了软件，发誓不再碰。', '-', lost); }
-    return true;
-  }
-
-  async function gambleQuitOffer(L, ctx) {
-    const F = L.flags;
-    if (F.gamble !== 2 || L.year - (F.gambleSince || L.year) < 1 || !W.chance(L, M.gamble.quitCard)) return false;
-    const who = L.family.married ? '爱人' : '母亲';
-    const r = await askCard(L, ctx, {
-      id: 'gambleQuit', title: who + '发现了',
-      text: [who + '翻到了你藏在抽屉里的借条，坐在那儿一句话也不说。'],
-      options: [{ id: 'quit', label: '戒', hint: '人际↑ 幸福↑ 欠下的债还要还' }, { id: 'no', label: '不戒', hint: '「翻本就收手」' }],
-      w: { quit: 0.6, no: 0.4 }
-    });
-    if (r !== 'quit') { L.st.s -= 3; say(L, ctx, '你说「翻本就收手」。' + who + '摔门出去了。', '-'); return true; }
-    if (W.chance(L, M.gamble.quitOk)) { F.gamble = 0; F.quitGamble = L.year; L.st.s += 4; L.st.h += 4; note(L, ctx, 'gamble', '你把手机里的软件都删了，把欠下的债一条一条写在纸上。', '+'); }
-    else { L.st.h -= 3; say(L, ctx, '消停了几个月，有人又把你拉回了桌上。', '-'); }
     return true;
   }
 
@@ -870,8 +853,7 @@ window.D750 = window.D750 || {};
     // 卡片：这一年已经弹过别的可选卡片，就不再弹。已有的毛病走到岔路口的排在前头
     if (L.flags.askedYear === L.year) return;
     // 每一张卡片轮到的机会都一样，先抽一个顺序。后加的几样（校园贷、出借银行卡、心理健康、虚拟货币、信托、银行理财、第二套房、长租公寓）排在后面：
-    // 原有的那些都没轮到才轮到它们，烟、酒、赌、借钱的频率和原来一样
-    const offers = [smokeQuitOffer, gambleQuitOffer, drinkQuitOffer, drinkMoreOffer, gambleMoreOffer, duiOffer, smokeOffer, drinkOffer, gambleOffer, investOffer, lendOffer, pyramidOffer, lotteryOffer];
+    const offers = [drinkMoreOffer, gambleMoreOffer, duiOffer, smokeOffer, drinkOffer, gambleOffer, investOffer, lendOffer, pyramidOffer, lotteryOffer];
     const extras = [campusLoanOffer, bankcardOffer, mentalOffer, cryptoOffer, trustOffer, wmOffer, house2Offer, rentScamOffer];
     const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(L.rng() * (i + 1)); const t = a[i]; a[i] = a[j]; a[j] = t; } return a; };
     for (const f of shuffle(offers).concat(shuffle(extras))) { if (await f(L, ctx)) break; }

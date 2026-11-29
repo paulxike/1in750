@@ -132,6 +132,10 @@ details.own summary { color: var(--ink2); font-size: 14.5px; }
 .spend { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 6px; margin-top: 8px; }
 .spend-btn { text-align: left; border: 1px solid var(--rule); background: var(--card); color: var(--ink); border-radius: 6px; padding: 8px 10px; font: inherit; font-size: 13.5px; cursor: pointer; }
 .spend-btn:hover:not(:disabled) { border-color: var(--accent); }
+.spend-btn.danger { border-color: var(--accent); color: var(--accent); background: color-mix(in srgb, var(--accent) 7%, var(--card)); }
+.spend-btn.danger b { color: var(--accent); }
+.spend-btn.danger .fx, .spend-btn.danger .cost { color: var(--accent); }
+.spend-btn.danger:hover:not(:disabled) { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 14%, var(--card)); }
 .spend-btn:disabled { opacity: .45; cursor: default; }
 .spend-btn b { display: block; font-weight: 600; }
 .spend-btn small { display: block; color: var(--ink2); font-size: 12px; }
