@@ -157,7 +157,12 @@ window.D750 = window.D750 || {};
       const p = mk({ kind: g.kind, city: g.city, prov, from: g.from, to: g.to });
       const ps = Object.keys(g.phases), post = ps.some(x => x === 'master' || x === 'phd');
       if (p.kind === 'study') p.why = studied ? (post ? '回学校读研' : '接着读书') : '去' + p.place + (ps.indexOf('college') >= 0 ? '上专科' : '上大学');
-      else if (p.kind === 'work') p.why = worked ? '搬到' + p.place : '到' + p.place + '工作';
+      else if (p.kind === 'work') {
+        const prev = out[out.length - 1], stayed = prev && prev.place === p.place, wasHere = out.some(x => x.kind === 'work' && x.place === p.place);
+        if (stayed) p.why = worked ? (prev.kind === 'gap' || prev.kind === 'other' ? '留在' + p.place + '，重新工作' : '留在' + p.place + '继续工作') : '留在' + p.place + '工作';
+        else if (wasHere) p.why = '回到' + p.place + '工作';
+        else p.why = worked ? '搬到' + p.place : '到' + p.place + '工作';
+      }
       else {
         // 备考、待业、当兵、基层服务：还在原来那个城市就是「留下」，换了地方就是「回到」
         const NAMES = { prep: '备考', civil: '考编', gap: '待业', army: '当兵', grass: '基层服务' }, what = ps.map(x => NAMES[x] || '').filter(Boolean);

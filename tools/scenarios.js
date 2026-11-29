@@ -1882,6 +1882,16 @@ CMath.random = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed /
     const old = Object.assign({}, (await live('tvold', {}, { year: 2026, province: HEN29, trackId: 'physics', score: 600 })).L.report);
     delete old.path; delete old.trips;
     check('  以前的报告没有轨迹：不画地图', W.lifeMapSVG(old, 'o').svg === '' && W.lifePath({ series: [], cfg }) === null, '');
+    const traceLife = parts => {
+      const series = [];
+      for (const [a, b, phase, city, prov] of parts) for (let age = a; age <= b; age++) series.push({ age, year: 2026 + age - 18, phase, mid: phase, city, cityProv: prov });
+      return { cand: { prov: { name: '河南' }, urban: false }, retireAge: 60, cfg, series };
+    };
+    const samePath = W.lifePath(traceLife([[18, 22, 'college', '郑州', '河南'], [23, 36, 'work', '天津', '天津'], [37, 37, 'gap', '天津', '天津'], [38, 60, 'work', '天津', '天津']]));
+    const sameWork = samePath.filter(p => p.kind === 'work' && p.place === '天津');
+    const movePath = W.lifePath(traceLife([[18, 22, 'college', '郑州', '河南'], [23, 36, 'work', '天津', '天津'], [37, 60, 'work', '北京', '北京']]));
+    const moveWork = movePath.filter(p => p.kind === 'work' && p.place === '北京');
+    check('  同城待业后重新工作不写成搬家，真正换城市仍写搬家', sameWork.length === 2 && sameWork[0].why === '到天津工作' && sameWork[1].why === '留在天津，重新工作' && moveWork.length === 1 && moveWork[0].why === '搬到北京', samePath.map(p => p.span + p.why).join(' → ') + ' ｜ ' + movePath.map(p => p.span + p.why).join(' → '));
     for (const x of samples) console.log('     ' + x);
   }
 
