@@ -358,7 +358,7 @@ window.D750 = window.D750 || {};
     const edu = { hs: 0.82, co: 0.86, ba: 0.9, ma: 0.94, ph: 0.96 }[W.levelKey(L)] || 0.9;
     const skill = clamp((L.st.k - 55) / 250, -0.12, 0.16);
     const base = fit ? 0.7 : 0.22;
-    return clamp(base * demand * edu + skill + (fit ? (W.employRate(L) - 0.86) * 0.35 : 0), 0.06, 0.95);
+    return clamp(base * demand * edu + skill + (industry.advantage ? 0.08 : 0) + (fit ? (W.employRate(L) - 0.86) * 0.35 : 0), 0.06, 0.95);
   };
   function clusterChoices(L, excluded) {
     const all = L.cfg.cityClusters || [];
@@ -384,9 +384,9 @@ window.D750 = window.D750 || {};
     return { id: 'own', name: '继续本专业 · ' + m.name, track: t.id, majors: [m.id], scale: 3, jobs: t.jobs.slice(0, 3).map((title, i) => ({ title, track: t.id, level: LEVEL_RANK[W.levelKey(L)], min: Math.round(range[0] * (1 + i * 0.18)), max: Math.round(range[1] * (1 + i * 0.18)) })) };
   }
   function industryChoices(L, cluster) {
-    const list = (cluster.industries || []).filter(i => marketJobs(L, i).length).slice(0, 3);
+    const list = (cluster.industries || []).filter(i => marketJobs(L, i).length).map((i, n) => Object.assign({}, i, { advantage: n < 3 }));
     const own = ownIndustry(L, cluster);
-    if (own) list.push(own);
+    if (own && !list.some(i => i.track === own.track)) list.push(own);
     return list;
   }
   function pickCity(L, cluster) {
@@ -422,28 +422,38 @@ window.D750 = window.D750 || {};
     if (W.chance(L, W.jobChance(L, cluster, industry, job))) return marketOffer(L, cluster, industry, job, fit);
     return { missed: true, job, fit };
   }
-  W.chooseMarketCareer = async function (L, ctx) {
+  W.chooseMarketCareer = async function (L, ctx, opts) {
+    opts = opts || {};
     const attempted = [], generic = { id: 'general', name: '通用服务 / 灵活就业', track: 'service', majors: [], scale: 5, demand: 1, jobs: [
       { title: '门店运营专员', track: 'service', level: 1, min: 60000, max: 90000 },
       { title: '销售顾问', track: 'sales', level: 1, min: 70000, max: 120000 },
       { title: '行政助理', track: 'sales', level: 2, min: 65000, max: 100000 }
     ] };
+    let lastCluster = null, retryCluster = null;
     for (let attempt = 0; attempt < 2; attempt++) {
-      const clusters = clusterChoices(L, attempted);
-      if (!clusters.length) break;
-      const cr = await ctx.ask({
-        id: 'jobCluster', kicker: '毕业择业', title: '先去哪个城市群', meta: meta(L),
-        text: ['同样是第一份工作，城市群决定的不仅是房租，还有你能接触到哪些产业。', '先选一片区域，再看那里正在招人的行业。薪资为税前年包，生活成本另算。'],
-        options: clusters.map((c, i) => ({ id: 'c' + i, label: c.name, hint: (c.cities || []).map(x => x.name).join(' / ') + ' · ' + (c.note || '产业门类较全') }))
-      });
-      const cluster = clusters[Number(String(cr).slice(1))] || clusters[0];
+      let cluster = retryCluster || (opts.clusterId && !opts.considerMove) ? L.cfg.cityClusters.find(c => c.id === (retryCluster || opts.clusterId)) : null;
+      if (!cluster) {
+        const clusters = clusterChoices(L, attempted);
+        if (!clusters.length) break;
+        if (attempt === 0 && opts.considerMove) clusters.unshift({ id: '__stay', name: '留在现在的城市群', cities: (L.cfg.cityClusters.find(c => c.id === opts.clusterId) || {}).cities || [], note: '不搬家，只看这里的岗位' });
+        const cr = await ctx.ask({
+          id: 'jobCluster', kicker: opts.kicker || '毕业择业', title: opts.considerMove && attempt === 0 ? '这次换工作，要不要换城市群' : '先去哪个城市群', meta: meta(L),
+          text: opts.considerMove && attempt === 0 ? ['你已经换过几次工作，可以重新看看哪里有机会。', '留在当地不必搬家；换城市群则重新挑选产业和岗位。'] : ['同样是第一份工作，城市群决定的不仅是房租，还有你能接触到哪些产业。', '先选一片区域，再看那里正在招人的行业。薪资为税前年包，生活成本另算。'],
+          options: clusters.map((c, i) => ({ id: 'c' + i, label: c.name, hint: (c.cities || []).map(x => x.name).join(' / ') + ' · ' + (c.note || '产业门类较全') }))
+        });
+        const chosen = clusters[Number(String(cr).slice(1))] || clusters[0];
+        cluster = chosen.id === '__stay' ? L.cfg.cityClusters.find(c => c.id === opts.clusterId) : chosen;
+        if (!cluster) break;
+        if (chosen.id === '__stay') retryCluster = cluster.id;
+      }
       attempted.push(cluster.id);
+      lastCluster = cluster;
       const industries = industryChoices(L, cluster);
       if (!industries.length) continue;
       const ir = await ctx.ask({
         id: 'jobIndustry', kicker: '毕业择业', title: cluster.name + ' · 选行业', meta: meta(L),
         text: ['这片城市群里，下面几类产业岗位较多。规模越大，选择通常越多，竞争也越激烈。'],
-        options: industries.map((x, i) => ({ id: 'i' + i, label: x.name, hint: '产业规模：' + '●'.repeat(nz(x.scale, 3)) + '○'.repeat(5 - nz(x.scale, 3)) + ' · ' + (majorMatches(L, x) ? '与你的专业相关' : '可跨行应聘') }))
+        options: industries.map((x, i) => ({ id: 'i' + i, label: x.name, hint: (x.advantage ? '当地优势产业 · ' : '其他产业 · ') + '产业规模：' + '●'.repeat(nz(x.scale, 3)) + '○'.repeat(5 - nz(x.scale, 3)) + ' · ' + (majorMatches(L, x) ? '与你的专业相关' : '可跨行应聘') }))
       });
       const industry = industries[Number(String(ir).slice(1))] || industries[0];
       const result = await chooseMarketJob(L, ctx, cluster, industry);
@@ -452,7 +462,7 @@ window.D750 = window.D750 || {};
         id: 'jobMiss', kicker: '毕业择业', title: '这个岗位暂时没录上', meta: meta(L),
         text: ['你投的' + (result && result.job ? result.job.title : '岗位') + '没有回音。附近的岗位也不是没有，只是需要换一种打法。'],
         options: [
-          { id: 'another', label: '去另一个城市群看看', hint: '扩大地域范围，再试一次' },
+          { id: 'another', label: opts.clusterId && !opts.considerMove ? '留在这里，再试别的岗位' : '去另一个城市群看看', hint: opts.clusterId && !opts.considerMove ? '不搬家，重新挑一个行业和岗位' : '扩大地域范围，再试一次' },
           { id: 'switch', label: '留在这里，换个行业', hint: '先从通用岗位做起来' },
           { id: 'general', label: '先就业，再慢慢找方向', hint: '收入低一些，但能马上开始' }
         ]
@@ -463,7 +473,7 @@ window.D750 = window.D750 || {};
       }
       if (mr === 'general') break;
     }
-    return marketOffer(L, L.cfg.cityClusters[0], generic, generic.jobs[0], false);
+    return marketOffer(L, lastCluster || L.cfg.cityClusters[0], generic, generic.jobs[0], false);
   };
   async function offerLegacyCareer(L, ctx) {
     const offers = W.makeOffers(L), hs = L.edu.level === 'highschool', state = offers.some(o => o.state);
@@ -491,22 +501,43 @@ window.D750 = window.D750 || {};
       : o.track === 'stall' ? '你在' + L.city + '领了执照，当上了个体户，一个月能挣 ' + pay(o) + '上下。'
       : '你开始做' + o.title + '，在' + L.city + '，月薪约 ' + pay(o) + '。', '+', null, 8);
   };
+  W.applyMarketCareer = function (L, o) {
+    const pay = W.thenNow ? W.thenNow(L, o.salary * W.eraLevel(L).inc) : Math.round(o.salary) + ' 元';
+    L.job = { title: o.title, jobs: o.jobs, salary: o.salary * 12, base: o.salary * 12, monthly: o.salary, sector: o.sector || 'corporate', stab: o.stab, level: 0, startYear: L.year, tag: o.tag, major: L.edu.major, track: o.track || '', tenure: !!o.tenure, tempYears: o.tempYears || 0,
+      cluster: o.cluster, clusterId: o.clusterId, industry: o.industry, industryId: o.industryId, jobMatch: o.jobMatch, marketSalary: o.annual };
+    L.cityTier = o.cityTier;
+    L.city = o.city;
+    L.workProv = W.CITY_PROV[L.city] || L.cand.prov.name;
+    L.phase = 'work';
+    if (o.clusterId) L.flags.marketCluster = o.clusterId;
+    return pay;
+  };
   W.offerCareer = async function (L, ctx) {
     if (L.money.debt > 0 && !L.flags.loanRepay) L.flags.loanRepay = Math.round(L.money.debt / 10);
     const market = L.year >= 2012 && L.edu.level !== 'phd' && L.cfg.cityClusters && L.cfg.cityClusters.length;
     if (!market) return offerLegacyCareer(L, ctx);
-    const o = await W.chooseMarketCareer(L, ctx);
+    const previous = L.job || (L.flags.marketCluster ? { clusterId: L.flags.marketCluster } : null), changes = L.flags.jobChanges || 0;
     const choice = await ctx.ask({
-      id: 'careerStart', kicker: '毕业去向', title: '第一份工作，怎么开始', meta: meta(L),
-      text: ['你拿到了' + o.cluster + '的' + o.title + '录用通知，税前年包约 ' + wan(o.annual) + ' 万。', '也可以不马上接受：先实习攒经历、留一年整理方向，或者靠自己的一技之长先做起来。'],
+      id: 'careerStart', kicker: '毕业去向', title: previous ? '重新开始，怎么走' : '第一份工作，怎么开始', meta: meta(L),
+      text: [previous ? '上一段工作结束了。你可以留在熟悉的城市群重新找，也可以趁换工作看看别处。' : '毕业以后，可以去公司应聘，也可以不急着坐进办公室。', '自由职业和小生意从眼下所在的城市做起，不必每接一份活就换一个城市群。'],
       options: [
-        { id: 'accept', label: '接受录用，正式入职', hint: '去' + o.city + ' · 税前约 ' + wan(o.annual) + ' 万/年 · ' + (o.jobMatch ? '专业对口' : '跨行就业') },
+        { id: 'accept', label: previous ? '留在当地，重新找工作' : '正式找工作，去公司入职', hint: previous ? '不搬家，重新挑选产业和岗位' : '先选城市群，再挑产业和岗位' },
         { id: 'intern', label: '先实习一年，再找工作', hint: '收入较低 · 积累经验，明年重新择业' },
         { id: 'gap', label: '间隔一年，先想清楚', hint: '备考、休息或做项目 · 明年再进入就业市场' },
-        { id: 'self', label: '先做自由职业 / 小生意', hint: '时间自由，收入不稳定 · 从接单和个体经营开始' }
+        { id: 'self', label: '先做自由职业 / 小生意', hint: '时间自由，收入不稳定 · 就在现在的城市接单和经营' }
       ],
       w: { accept: 0.72, intern: 0.12, gap: 0.08, self: 0.08 }
     });
+    if (choice === 'self') {
+      L.phase = 'work'; L.flags.careerWaitUntil = L.year + 1;
+      if (!L.cityTier) L.cityTier = '三四线';
+      if (!L.city) { L.city = L.cand.prov.name + '（家）'; L.workProv = L.cand.prov.name; }
+      const annual = 96000, monthly = Math.round(annual / 12 / 100) * 100;
+      L.job = { title: '自由职业者', jobs: ['自由职业者', '小团队负责人'], salary: annual, base: annual, monthly, sector: 'flex', stab: 0.7, level: 0, startYear: L.year, tag: '自由职业 / 个体经营', track: 'freelance', major: L.edu.major, selfStart: true };
+      log(L, ctx, previous ? '你留在' + L.city + '，做起了自由职业。接单、报价、交付，每一件事都得自己张罗。' : '你没有去公司报到，而是在' + L.city + '做起了自由职业。接单、报价、交付，每一件事都得自己张罗。', '', null, 8);
+      return;
+    }
+    const o = await W.chooseMarketCareer(L, ctx, previous ? { clusterId: previous.clusterId, considerMove: changes >= 2, kicker: '重新择业' } : null);
     if (choice !== 'accept') {
       L.phase = 'work'; L.flags.careerWaitUntil = L.year + 1;
       if (choice === 'intern') {
@@ -518,21 +549,10 @@ window.D750 = window.D750 || {};
         L.job = null;
         L.cityTier = '三四线'; L.city = L.cand.prov.name + '（家）'; L.workProv = L.cand.prov.name;
         log(L, ctx, '你把录用通知婉拒了，先在家乡休整一年。这一年用来备考、做项目，也把想去的方向想清楚。', '', null, 8);
-      } else {
-        const annual = 96000, monthly = Math.round(annual / 12 / 100) * 100;
-        L.job = { title: '自由职业者', jobs: ['自由职业者', '小团队负责人'], salary: annual, base: annual, monthly, sector: 'flex', stab: 0.7, level: 0, startYear: L.year, tag: '自由职业 / 个体经营', track: 'freelance', major: L.edu.major, selfStart: true };
-        L.cityTier = '三四线'; L.city = L.cand.prov.name + '（家）'; L.workProv = L.cand.prov.name;
-        log(L, ctx, '你没有去公司报到，而是在家乡做起了自由职业。接单、报价、交付，每一件事都得自己张罗。', '', null, 8);
       }
       return;
     }
-    const pay = W.thenNow ? W.thenNow(L, o.salary * W.eraLevel(L).inc) : Math.round(o.salary) + ' 元';
-    L.job = { title: o.title, jobs: o.jobs, salary: o.salary * 12, base: o.salary * 12, monthly: o.salary, sector: o.sector || 'corporate', stab: o.stab, level: 0, startYear: L.year, tag: o.tag, major: L.edu.major, track: o.track || '', tenure: !!o.tenure, tempYears: o.tempYears || 0,
-      cluster: o.cluster, clusterId: o.clusterId, industry: o.industry, industryId: o.industryId, jobMatch: o.jobMatch, marketSalary: o.annual };
-    L.cityTier = o.cityTier;
-    L.city = o.city;
-    L.workProv = W.CITY_PROV[L.city] || L.cand.prov.name;
-    L.phase = 'work';
+    const pay = W.applyMarketCareer(L, o);
     const fit = o.jobMatch ? '专业对口' : '跨行就业';
     log(L, ctx, '你来到' + o.cluster + '的' + L.city + '，进入' + o.industry + '，开始做' + o.title + '。税前月薪约 ' + pay + '（' + fit + '）。', '+', null, 8);
   };

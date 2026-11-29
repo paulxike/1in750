@@ -2711,7 +2711,7 @@ CMath.random = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed /
       !!quit && !!hand && !Jr.broken && hand.log === quit.log && hand.fp === quit.fp && !!B2.report, JSON.stringify([quit && quit.log, hand && hand.log, quit && quit.fp, hand && hand.fp, Jr.broken || '']));
   }
 
-  console.log('\n【41】毕业择业：城市群 → 产业 → 岗位 → 录用概率与兜底');
+  console.log('\n【41】毕业择业：去向 → 城市群 → 多产业 → 岗位 → 录用概率与兜底');
   {
     const prov41 = cfg.provinces.find(p => p.name === '河南') || cfg.provinces[0];
     const mk41 = year => Object.assign(W.createLife('market41' + year, cfg), {
@@ -2734,7 +2734,12 @@ CMath.random = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed /
         return W.autoChoice(card);
       }));
       const role = cards.find(c => c.id === 'jobRole');
-      check('  2026 年计算机本科：先选长三角，再选数字经济，最后选软件开发工程师', L.job && L.job.clusterId === 'yangtze' && L.job.industryId === 'digital' && L.job.title === '软件开发工程师' && L.job.jobMatch === true && cards.map(c => c.id).join(',') === 'jobCluster,jobIndustry,jobRole,careerStart', [L.job && L.job.cluster, L.job && L.job.industry, L.job && L.job.title].join(' / '));
+      check('  2026 年计算机本科：先定去向，再选长三角、数字经济、软件开发工程师', L.job && L.job.clusterId === 'yangtze' && L.job.industryId === 'digital' && L.job.title === '软件开发工程师' && L.job.jobMatch === true && cards.map(c => c.id).join(',') === 'careerStart,jobCluster,jobIndustry,jobRole', [L.job && L.job.cluster, L.job && L.job.industry, L.job && L.job.title].join(' / '));
+      const industryCard = cards.find(c => c.id === 'jobIndustry');
+      const cluster41 = L.cfg.cityClusters.find(c => c.id === 'yangtze');
+      check('  城市群列出全部可入行产业，优势产业有标记且不排斥其他产业', !!industryCard && industryCard.options.length > 3 && industryCard.options.filter(o => /当地优势产业/.test(o.hint)).length === 3 && industryCard.options.some(o => /其他产业/.test(o.hint)), industryCard && industryCard.options.map(o => o.label + ' / ' + o.hint).join(' | '));
+      const digital41 = cluster41.industries.find(i => i.id === 'digital');
+      check('  同岗位优势产业录用机会高于非优势产业', W.jobChance(L, cluster41, Object.assign({}, digital41, { advantage: true }), digital41.jobs[0]) > W.jobChance(L, cluster41, Object.assign({}, digital41, { advantage: false }), digital41.jobs[0]));
       const direct = cards.find(c => c.id === 'careerStart');
       check('  毕业去向提供正式入职、实习、间隔年和自由职业四条路，权重合计为 1', !!direct && direct.options.length === 4 && direct.options.reduce((s, o) => s + direct.w[o.id], 0).toFixed(6) === '1.000000' && direct.options.every(o => direct.w[o.id] > 0), direct && direct.options.map(o => o.label).join(' / '));
       check('  岗位概率由公开函数计算，相关专业机会高于完全不对口', W.jobChance(L, L.cfg.cityClusters.find(c => c.id === 'yangtze'), L.cfg.cityClusters.find(c => c.id === 'yangtze').industries.find(i => i.id === 'digital'), { title: '软件开发工程师', track: 'tech' }) > W.jobChance(L, L.cfg.cityClusters.find(c => c.id === 'yangtze'), L.cfg.cityClusters.find(c => c.id === 'yangtze').industries.find(i => i.id === 'finance'), { title: '法务专员', track: 'law' }));
@@ -2748,6 +2753,20 @@ CMath.random = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed /
           return card.options[0].id;
         }));
         check('  选择' + pair[1] + '后进入对应状态，并在次年重新取得择业机会', D.flags.careerWaitUntil === 2027 && (pair[0] === 'gap' ? !D.job : !!D.job) && path.indexOf('careerStart') >= 0 && (pair[0] !== 'self' || D.job.salary === 96000), D.job ? D.job.title + ' / 年 ' + D.job.salary : '无工作');
+        if (pair[0] === 'self') check('  自由职业不挑城市群、产业或岗位，直接留在当前城市开始', path.join(',') === 'careerStart' && D.job.sector === 'flex' && D.city === '郑州', path.join(',') + ' / ' + D.city);
+      }
+
+      for (const changes of [0, 1, 2]) {
+        const R = mk41(2026), again = [];
+        R.job = { title: '旧工作', jobs: ['旧工作'], salary: 100000, sector: 'corporate', clusterId: 'yangtze', cluster: '长三角' };
+        R.flags.jobChanges = changes;
+        await W.offerCareer(R, ctx41(async card => {
+          again.push(card);
+          if (card.id === 'careerStart') return 'accept';
+          if (card.id === 'jobCluster') return card.options.find(o => o.id === 'c0').id;
+          return W.autoChoice(card);
+        }));
+        check('  已换 ' + changes + ' 次工作后重新择业：' + (changes >= 2 ? '先问是否换城市群' : '不重复问城市群'), (again.some(c => c.id === 'jobCluster')) === (changes >= 2) && R.job.clusterId === 'yangtze', again.map(c => c.id).join(','));
       }
 
       W.chance = () => false;
@@ -2835,6 +2854,7 @@ CMath.random = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed /
     check('  联合培养与科研转化在大学和研究生阶段进入事件池', schoolEvents.map(e => e.id).sort().join(',') === 'jointTraining,researchTransfer', schoolEvents.map(e => e.id).join(','));
     for (const e of schoolEvents) {
       const card = e.card();
+      reseed(4300 + card.options.length);
       check('  ' + e.id + ' 提供多个长期分支且自动策略可选', card.options.length >= 3 && card.options.some(o => o.id === W.autoChoice(card)), card.options.map(o => o.label).join(' / '));
     }
 

@@ -1014,15 +1014,21 @@ window.D750 = window.D750 || {};
     if (!asked && !locked && !L.flags.jobChange && L.age <= 35 && job.sector === 'corporate' && !job.gap && W.chance(L, (nz(W.quitRate(L.cfg.prob, L.age), 0.22) * 0.5 + (L.focus === 'learn' ? 0.06 : 0)) * (job.sector === 'soe' ? 0.5 : 1))) {
       L.flags.jobChange = true;
       const up = 0.15 + L.rng() * 0.25;
+      const canMove = L.year >= 2012 && (L.flags.jobChanges || 0) >= 1 && !!job.clusterId;
       const r = await ask({
         id: 'jobchange', kicker: '重大抉择', title: '一个跳槽的机会', meta: meta(L),
-        text: ['别的公司开出了高 ' + Math.round(up * 100) + '% 的薪水。', '现在的公司你待了 ' + Math.max(1, L.year - job.startYear + 1) + ' 年。'],
-        options: [{ id: 'go', label: '跳', hint: '收入↑ 稳定性↓' }, { id: 'stay', label: '留下', hint: '继续累积资历' }]
+        text: ['别的公司开出了高 ' + Math.round(up * 100) + '% 的薪水。', '现在的公司你待了 ' + Math.max(1, L.year - job.startYear + 1) + ' 年。', canMove ? '你已经换过一次工作，这次也可以看看要不要换城市群。' : ''].filter(Boolean),
+        options: [{ id: 'go', label: '跳', hint: '收入↑ 稳定性↓' }, { id: 'stay', label: '留下', hint: '继续累积资历' }].concat(canMove ? [{ id: 'move', label: '看看别的城市群', hint: '不急着搬家，先比较各处的工作机会' }] : [])
       });
       if (r === 'go') {
         job.salary = Math.round(job.salary * (1 + up)); job.stab = Math.max(0.3, job.stab - 0.15);
         job.level = 0; job.title = job.jobs[0]; job.startYear = L.year; L.flags.jobChanges = (L.flags.jobChanges || 0) + 1;
         log(L, ctx, '你换了工作，薪水涨了。', '+'); L.st.h += 4;
+      } else if (r === 'move') {
+        const o = await W.chooseMarketCareer(L, ctx, { clusterId: job.clusterId, considerMove: true, kicker: '跳槽择业' });
+        W.applyMarketCareer(L, o);
+        L.flags.jobChanges = (L.flags.jobChanges || 0) + 1;
+        log(L, ctx, '你换了工作，来到' + o.cluster + '的' + o.city + '，进入' + o.industry + '，开始做' + o.title + '。', '+'); L.st.h += 4;
       } else log(L, ctx, '你想了想，还是留下了。');
     }
 
