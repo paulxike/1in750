@@ -1,0 +1,1525 @@
+{
+  "schema": "retirement/retirement",
+  "verifiedOn": "2026-11-24",
+  "reform": {
+    "effectiveFrom": "2025-01-01",
+    "document": "全国人民代表大会常务委员会关于实施渐进式延迟法定退休年龄的决定（2024年9月13日第十四届全国人民代表大会常务委员会第十一次会议通过；批准《国务院关于渐进式延迟法定退休年龄的办法》及四个附件）",
+    "url": "https://www.gov.cn/yaowen/liebiao/202409/content_6974294.htm",
+    "publisher": "全国人民代表大会常务委员会（中国政府网转新华社受权发布）",
+    "passedOn": "2024-09-13",
+    "publishedOn": "2024-09-13",
+    "note": "决定第五条：本决定自2025年1月1日起施行；1978年全国人大常委会批准的《国务院关于安置老弱病残干部的暂行办法》《国务院关于工人退休、退职的暂行办法》中有关退休年龄的规定不再施行。附件1-4（三张对照表及提高最低缴费年限情况表）在官网为图片格式，本次未能直接读取，表中数值按决定正文规则推算并与公开转载核对。"
+  },
+  "statutoryRetirementAge": {
+    "male": {
+      "before": 60,
+      "after": 63,
+      "pace": "自2025年1月1日起，法定退休年龄每4个月延迟1个月（出生时间每往后4个月，退休年龄多延1个月，每年延3个月），用15年逐步延迟至63周岁；1976年9月及以后出生的男职工均为63周岁",
+      "transitionNote": "1964年12月及以前出生：仍60岁。1965年1-4月出生：60岁1个月；1965年9-12月：60岁3个月；1966年11-12月：60岁6个月；1968年11-12月：61岁；1970年1-4月：61岁4个月；1975年1-4月：62岁7个月；1976年9-12月：63岁（封顶）。"
+    },
+    "female55": {
+      "before": 55,
+      "after": 58,
+      "pace": "自2025年1月1日起，每4个月延迟1个月（每年延3个月），用15年逐步延迟至58周岁；1981年9月及以后出生的均为58周岁",
+      "transitionNote": "适用于原法定退休年龄55周岁的女职工（女干部/管理技术岗位）及按55岁档执行的女性灵活就业人员。1969年12月及以前出生：仍55岁。1970年1-4月出生：55岁1个月；1970年9-12月：55岁3个月；1973年11-12月：56岁；1975年1-4月：56岁4个月；1980年1-4月：57岁7个月；1981年9-12月：58岁（封顶）。"
+    },
+    "female50": {
+      "before": 50,
+      "after": 55,
+      "pace": "自2025年1月1日起，每2个月延迟1个月（每年延6个月），用15年逐步延迟至55周岁；1984年11月及以后出生的均为55周岁",
+      "transitionNote": "适用于原法定退休年龄50周岁的女职工（女工人）。1974年12月及以前出生：仍50岁。1975年1-2月出生：50岁1个月；1975年11-12月：50岁6个月；1976年11-12月：51岁；1980年1-2月：52岁7个月；1984年11-12月：55岁（封顶）。"
+    },
+    "table": [
+      {
+        "birthFrom": "1964-12及以前",
+        "birthTo": "1964-12及以前",
+        "maleYears": 60,
+        "maleMonths": 0,
+        "female55Years": 55,
+        "female55Months": 0,
+        "female50Years": 50,
+        "female50Months": 0,
+        "note": "改革前原法定退休年龄（男60/女55/女50），不受影响"
+      },
+      {
+        "birthFrom": "1965-01",
+        "birthTo": "1965-04",
+        "maleYears": 60,
+        "maleMonths": 1,
+        "female55Years": 55,
+        "female55Months": 0,
+        "female50Years": 50,
+        "female50Months": 0,
+        "note": "男职工首批延迟：1965年1月出生60岁1个月"
+      },
+      {
+        "birthFrom": "1965-05",
+        "birthTo": "1965-08",
+        "maleYears": 60,
+        "maleMonths": 2,
+        "female55Years": 55,
+        "female55Months": 0,
+        "female50Years": 50,
+        "female50Months": 0,
+        "note": ""
+      },
+      {
+        "birthFrom": "1965-09",
+        "birthTo": "1965-12",
+        "maleYears": 60,
+        "maleMonths": 3,
+        "female55Years": 55,
+        "female55Months": 0,
+        "female50Years": 50,
+        "female50Months": 0,
+        "note": ""
+      },
+      {
+        "birthFrom": "1966-01",
+        "birthTo": "1966-04",
+        "maleYears": 60,
+        "maleMonths": 4,
+        "female55Years": 55,
+        "female55Months": 0,
+        "female50Years": 50,
+        "female50Months": 0,
+        "note": ""
+      },
+      {
+        "birthFrom": "1966-05",
+        "birthTo": "1966-08",
+        "maleYears": 60,
+        "maleMonths": 5,
+        "female55Years": 55,
+        "female55Months": 0,
+        "female50Years": 50,
+        "female50Months": 0,
+        "note": ""
+      },
+      {
+        "birthFrom": "1966-09",
+        "birthTo": "1966-12",
+        "maleYears": 60,
+        "maleMonths": 6,
+        "female55Years": 55,
+        "female55Months": 0,
+        "female50Years": 50,
+        "female50Months": 0,
+        "note": "1966年11-12月出生男职工达61岁"
+      },
+      {
+        "birthFrom": "1967-01",
+        "birthTo": "1967-04",
+        "maleYears": 60,
+        "maleMonths": 7,
+        "female55Years": 55,
+        "female55Months": 0,
+        "female50Years": 50,
+        "female50Months": 0,
+        "note": ""
+      },
+      {
+        "birthFrom": "1967-05",
+        "birthTo": "1967-08",
+        "maleYears": 60,
+        "maleMonths": 8,
+        "female55Years": 55,
+        "female55Months": 0,
+        "female50Years": 50,
+        "female50Months": 0,
+        "note": ""
+      },
+      {
+        "birthFrom": "1967-09",
+        "birthTo": "1967-12",
+        "maleYears": 60,
+        "maleMonths": 9,
+        "female55Years": 55,
+        "female55Months": 0,
+        "female50Years": 50,
+        "female50Months": 0,
+        "note": ""
+      },
+      {
+        "birthFrom": "1968-01",
+        "birthTo": "1968-04",
+        "maleYears": 60,
+        "maleMonths": 10,
+        "female55Years": 55,
+        "female55Months": 0,
+        "female50Years": 50,
+        "female50Months": 0,
+        "note": ""
+      },
+      {
+        "birthFrom": "1968-05",
+        "birthTo": "1968-08",
+        "maleYears": 60,
+        "maleMonths": 11,
+        "female55Years": 55,
+        "female55Months": 0,
+        "female50Years": 50,
+        "female50Months": 0,
+        "note": ""
+      },
+      {
+        "birthFrom": "1968-09",
+        "birthTo": "1968-12",
+        "maleYears": 61,
+        "maleMonths": 0,
+        "female55Years": 55,
+        "female55Months": 0,
+        "female50Years": 50,
+        "female50Months": 0,
+        "note": "1968年11-12月出生男职工达61岁（+12个月）"
+      },
+      {
+        "birthFrom": "1969-01",
+        "birthTo": "1969-04",
+        "maleYears": 61,
+        "maleMonths": 1,
+        "female55Years": 55,
+        "female55Months": 0,
+        "female50Years": 50,
+        "female50Months": 0,
+        "note": ""
+      },
+      {
+        "birthFrom": "1969-05",
+        "birthTo": "1969-08",
+        "maleYears": 61,
+        "maleMonths": 2,
+        "female55Years": 55,
+        "female55Months": 0,
+        "female50Years": 50,
+        "female50Months": 0,
+        "note": ""
+      },
+      {
+        "birthFrom": "1969-09",
+        "birthTo": "1969-12",
+        "maleYears": 61,
+        "maleMonths": 3,
+        "female55Years": 55,
+        "female55Months": 0,
+        "female50Years": 50,
+        "female50Months": 0,
+        "note": ""
+      },
+      {
+        "birthFrom": "1970-01",
+        "birthTo": "1970-04",
+        "maleYears": 61,
+        "maleMonths": 4,
+        "female55Years": 55,
+        "female55Months": 1,
+        "female50Years": 50,
+        "female50Months": 0,
+        "note": "男职工61岁4个月起；原55岁女职工首批延迟：1970年1月出生55岁1个月"
+      },
+      {
+        "birthFrom": "1970-05",
+        "birthTo": "1970-08",
+        "maleYears": 61,
+        "maleMonths": 5,
+        "female55Years": 55,
+        "female55Months": 2,
+        "female50Years": 50,
+        "female50Months": 0,
+        "note": ""
+      },
+      {
+        "birthFrom": "1970-09",
+        "birthTo": "1970-12",
+        "maleYears": 61,
+        "maleMonths": 6,
+        "female55Years": 55,
+        "female55Months": 3,
+        "female50Years": 50,
+        "female50Months": 0,
+        "note": ""
+      },
+      {
+        "birthFrom": "1971-01",
+        "birthTo": "1971-04",
+        "maleYears": 61,
+        "maleMonths": 7,
+        "female55Years": 55,
+        "female55Months": 4,
+        "female50Years": 50,
+        "female50Months": 0,
+        "note": ""
+      },
+      {
+        "birthFrom": "1971-05",
+        "birthTo": "1971-08",
+        "maleYears": 61,
+        "maleMonths": 8,
+        "female55Years": 55,
+        "female55Months": 5,
+        "female50Years": 50,
+        "female50Months": 0,
+        "note": ""
+      },
+      {
+        "birthFrom": "1971-09",
+        "birthTo": "1971-12",
+        "maleYears": 61,
+        "maleMonths": 9,
+        "female55Years": 55,
+        "female55Months": 6,
+        "female50Years": 50,
+        "female50Months": 0,
+        "note": ""
+      },
+      {
+        "birthFrom": "1972-01",
+        "birthTo": "1972-04",
+        "maleYears": 61,
+        "maleMonths": 10,
+        "female55Years": 55,
+        "female55Months": 7,
+        "female50Years": 50,
+        "female50Months": 0,
+        "note": ""
+      },
+      {
+        "birthFrom": "1972-05",
+        "birthTo": "1972-08",
+        "maleYears": 61,
+        "maleMonths": 11,
+        "female55Years": 55,
+        "female55Months": 8,
+        "female50Years": 50,
+        "female50Months": 0,
+        "note": ""
+      },
+      {
+        "birthFrom": "1972-09",
+        "birthTo": "1972-12",
+        "maleYears": 62,
+        "maleMonths": 0,
+        "female55Years": 55,
+        "female55Months": 9,
+        "female50Years": 50,
+        "female50Months": 0,
+        "note": ""
+      },
+      {
+        "birthFrom": "1973-01",
+        "birthTo": "1973-04",
+        "maleYears": 62,
+        "maleMonths": 1,
+        "female55Years": 55,
+        "female55Months": 10,
+        "female50Years": 50,
+        "female50Months": 0,
+        "note": ""
+      },
+      {
+        "birthFrom": "1973-05",
+        "birthTo": "1973-08",
+        "maleYears": 62,
+        "maleMonths": 2,
+        "female55Years": 55,
+        "female55Months": 11,
+        "female50Years": 50,
+        "female50Months": 0,
+        "note": ""
+      },
+      {
+        "birthFrom": "1973-09",
+        "birthTo": "1973-12",
+        "maleYears": 62,
+        "maleMonths": 3,
+        "female55Years": 56,
+        "female55Months": 0,
+        "female50Years": 50,
+        "female50Months": 0,
+        "note": ""
+      },
+      {
+        "birthFrom": "1974-01",
+        "birthTo": "1974-04",
+        "maleYears": 62,
+        "maleMonths": 4,
+        "female55Years": 56,
+        "female55Months": 1,
+        "female50Years": 50,
+        "female50Months": 0,
+        "note": ""
+      },
+      {
+        "birthFrom": "1974-05",
+        "birthTo": "1974-08",
+        "maleYears": 62,
+        "maleMonths": 5,
+        "female55Years": 56,
+        "female55Months": 2,
+        "female50Years": 50,
+        "female50Months": 0,
+        "note": ""
+      },
+      {
+        "birthFrom": "1974-09",
+        "birthTo": "1974-12",
+        "maleYears": 62,
+        "maleMonths": 6,
+        "female55Years": 56,
+        "female55Months": 3,
+        "female50Years": 50,
+        "female50Months": 0,
+        "note": ""
+      },
+      {
+        "birthFrom": "1975-01",
+        "birthTo": "1975-04",
+        "maleYears": 62,
+        "maleMonths": 7,
+        "female55Years": 56,
+        "female55Months": 4,
+        "female50Years": 50,
+        "female50Months": 1,
+        "note": "男职工62岁7个月起；原50岁女职工首批延迟：1975年1月出生50岁1个月；原50岁女职工本档后2个月（1975年3月起）再多1个月：50岁2个月"
+      },
+      {
+        "birthFrom": "1975-05",
+        "birthTo": "1975-08",
+        "maleYears": 62,
+        "maleMonths": 8,
+        "female55Years": 56,
+        "female55Months": 5,
+        "female50Years": 50,
+        "female50Months": 3,
+        "note": "原50岁女职工本档后2个月（1975年7月起）再多1个月：50岁4个月"
+      },
+      {
+        "birthFrom": "1975-09",
+        "birthTo": "1975-12",
+        "maleYears": 62,
+        "maleMonths": 9,
+        "female55Years": 56,
+        "female55Months": 6,
+        "female50Years": 50,
+        "female50Months": 5,
+        "note": "原50岁女职工本档后2个月（1975年11月起）再多1个月：50岁6个月"
+      },
+      {
+        "birthFrom": "1976-01",
+        "birthTo": "1976-04",
+        "maleYears": 62,
+        "maleMonths": 10,
+        "female55Years": 56,
+        "female55Months": 7,
+        "female50Years": 50,
+        "female50Months": 7,
+        "note": "原50岁女职工本档后2个月（1976年3月起）再多1个月：50岁8个月"
+      },
+      {
+        "birthFrom": "1976-05",
+        "birthTo": "1976-08",
+        "maleYears": 62,
+        "maleMonths": 11,
+        "female55Years": 56,
+        "female55Months": 8,
+        "female50Years": 50,
+        "female50Months": 9,
+        "note": "原50岁女职工本档后2个月（1976年7月起）再多1个月：50岁10个月"
+      },
+      {
+        "birthFrom": "1976-09",
+        "birthTo": "1976-12",
+        "maleYears": 63,
+        "maleMonths": 0,
+        "female55Years": 56,
+        "female55Months": 9,
+        "female50Years": 50,
+        "female50Months": 11,
+        "note": "男职工1976年9月起达到63岁封顶；原50岁女职工本档后2个月（1976年11月起）再多1个月：51岁0个月"
+      },
+      {
+        "birthFrom": "1977-01",
+        "birthTo": "1977-04",
+        "maleYears": 63,
+        "maleMonths": 0,
+        "female55Years": 56,
+        "female55Months": 10,
+        "female50Years": 51,
+        "female50Months": 1,
+        "note": "原50岁女职工本档后2个月（1977年3月起）再多1个月：51岁2个月"
+      },
+      {
+        "birthFrom": "1977-05",
+        "birthTo": "1977-08",
+        "maleYears": 63,
+        "maleMonths": 0,
+        "female55Years": 56,
+        "female55Months": 11,
+        "female50Years": 51,
+        "female50Months": 3,
+        "note": "原50岁女职工本档后2个月（1977年7月起）再多1个月：51岁4个月"
+      },
+      {
+        "birthFrom": "1977-09",
+        "birthTo": "1977-12",
+        "maleYears": 63,
+        "maleMonths": 0,
+        "female55Years": 57,
+        "female55Months": 0,
+        "female50Years": 51,
+        "female50Months": 5,
+        "note": "原50岁女职工本档后2个月（1977年11月起）再多1个月：51岁6个月"
+      },
+      {
+        "birthFrom": "1978-01",
+        "birthTo": "1978-04",
+        "maleYears": 63,
+        "maleMonths": 0,
+        "female55Years": 57,
+        "female55Months": 1,
+        "female50Years": 51,
+        "female50Months": 7,
+        "note": "原50岁女职工本档后2个月（1978年3月起）再多1个月：51岁8个月"
+      },
+      {
+        "birthFrom": "1978-05",
+        "birthTo": "1978-08",
+        "maleYears": 63,
+        "maleMonths": 0,
+        "female55Years": 57,
+        "female55Months": 2,
+        "female50Years": 51,
+        "female50Months": 9,
+        "note": "原50岁女职工本档后2个月（1978年7月起）再多1个月：51岁10个月"
+      },
+      {
+        "birthFrom": "1978-09",
+        "birthTo": "1978-12",
+        "maleYears": 63,
+        "maleMonths": 0,
+        "female55Years": 57,
+        "female55Months": 3,
+        "female50Years": 51,
+        "female50Months": 11,
+        "note": "原50岁女职工本档后2个月（1978年11月起）再多1个月：52岁0个月"
+      },
+      {
+        "birthFrom": "1979-01",
+        "birthTo": "1979-04",
+        "maleYears": 63,
+        "maleMonths": 0,
+        "female55Years": 57,
+        "female55Months": 4,
+        "female50Years": 52,
+        "female50Months": 1,
+        "note": "原50岁女职工本档后2个月（1979年3月起）再多1个月：52岁2个月"
+      },
+      {
+        "birthFrom": "1979-05",
+        "birthTo": "1979-08",
+        "maleYears": 63,
+        "maleMonths": 0,
+        "female55Years": 57,
+        "female55Months": 5,
+        "female50Years": 52,
+        "female50Months": 3,
+        "note": "原50岁女职工本档后2个月（1979年7月起）再多1个月：52岁4个月"
+      },
+      {
+        "birthFrom": "1979-09",
+        "birthTo": "1979-12",
+        "maleYears": 63,
+        "maleMonths": 0,
+        "female55Years": 57,
+        "female55Months": 6,
+        "female50Years": 52,
+        "female50Months": 5,
+        "note": "原50岁女职工本档后2个月（1979年11月起）再多1个月：52岁6个月"
+      },
+      {
+        "birthFrom": "1980-01",
+        "birthTo": "1980-04",
+        "maleYears": 63,
+        "maleMonths": 0,
+        "female55Years": 57,
+        "female55Months": 7,
+        "female50Years": 52,
+        "female50Months": 7,
+        "note": "原50岁女职工1980年1月出生52岁7个月；原50岁女职工本档后2个月（1980年3月起）再多1个月：52岁8个月"
+      },
+      {
+        "birthFrom": "1980-05",
+        "birthTo": "1980-08",
+        "maleYears": 63,
+        "maleMonths": 0,
+        "female55Years": 57,
+        "female55Months": 8,
+        "female50Years": 52,
+        "female50Months": 9,
+        "note": "原50岁女职工本档后2个月（1980年7月起）再多1个月：52岁10个月"
+      },
+      {
+        "birthFrom": "1980-09",
+        "birthTo": "1980-12",
+        "maleYears": 63,
+        "maleMonths": 0,
+        "female55Years": 57,
+        "female55Months": 9,
+        "female50Years": 52,
+        "female50Months": 11,
+        "note": "原50岁女职工本档后2个月（1980年11月起）再多1个月：53岁0个月"
+      },
+      {
+        "birthFrom": "1981-01",
+        "birthTo": "1981-04",
+        "maleYears": 63,
+        "maleMonths": 0,
+        "female55Years": 57,
+        "female55Months": 10,
+        "female50Years": 53,
+        "female50Months": 1,
+        "note": "原50岁女职工本档后2个月（1981年3月起）再多1个月：53岁2个月"
+      },
+      {
+        "birthFrom": "1981-05",
+        "birthTo": "1981-08",
+        "maleYears": 63,
+        "maleMonths": 0,
+        "female55Years": 57,
+        "female55Months": 11,
+        "female50Years": 53,
+        "female50Months": 3,
+        "note": "原50岁女职工本档后2个月（1981年7月起）再多1个月：53岁4个月"
+      },
+      {
+        "birthFrom": "1981-09",
+        "birthTo": "1981-12",
+        "maleYears": 63,
+        "maleMonths": 0,
+        "female55Years": 58,
+        "female55Months": 0,
+        "female50Years": 53,
+        "female50Months": 5,
+        "note": "原55岁女职工1981年9月起达到58岁封顶；原50岁女职工本档后2个月（1981年11月起）再多1个月：53岁6个月"
+      },
+      {
+        "birthFrom": "1982-01",
+        "birthTo": "1982-04",
+        "maleYears": 63,
+        "maleMonths": 0,
+        "female55Years": 58,
+        "female55Months": 0,
+        "female50Years": 53,
+        "female50Months": 7,
+        "note": "原50岁女职工本档后2个月（1982年3月起）再多1个月：53岁8个月"
+      },
+      {
+        "birthFrom": "1982-05",
+        "birthTo": "1982-08",
+        "maleYears": 63,
+        "maleMonths": 0,
+        "female55Years": 58,
+        "female55Months": 0,
+        "female50Years": 53,
+        "female50Months": 9,
+        "note": "原50岁女职工本档后2个月（1982年7月起）再多1个月：53岁10个月"
+      },
+      {
+        "birthFrom": "1982-09",
+        "birthTo": "1982-12",
+        "maleYears": 63,
+        "maleMonths": 0,
+        "female55Years": 58,
+        "female55Months": 0,
+        "female50Years": 53,
+        "female50Months": 11,
+        "note": "原50岁女职工本档后2个月（1982年11月起）再多1个月：54岁0个月"
+      },
+      {
+        "birthFrom": "1983-01",
+        "birthTo": "1983-04",
+        "maleYears": 63,
+        "maleMonths": 0,
+        "female55Years": 58,
+        "female55Months": 0,
+        "female50Years": 54,
+        "female50Months": 1,
+        "note": "原50岁女职工本档后2个月（1983年3月起）再多1个月：54岁2个月"
+      },
+      {
+        "birthFrom": "1983-05",
+        "birthTo": "1983-08",
+        "maleYears": 63,
+        "maleMonths": 0,
+        "female55Years": 58,
+        "female55Months": 0,
+        "female50Years": 54,
+        "female50Months": 3,
+        "note": "原50岁女职工本档后2个月（1983年7月起）再多1个月：54岁4个月"
+      },
+      {
+        "birthFrom": "1983-09",
+        "birthTo": "1983-12",
+        "maleYears": 63,
+        "maleMonths": 0,
+        "female55Years": 58,
+        "female55Months": 0,
+        "female50Years": 54,
+        "female50Months": 5,
+        "note": "原50岁女职工本档后2个月（1983年11月起）再多1个月：54岁6个月"
+      },
+      {
+        "birthFrom": "1984-01",
+        "birthTo": "1984-04",
+        "maleYears": 63,
+        "maleMonths": 0,
+        "female55Years": 58,
+        "female55Months": 0,
+        "female50Years": 54,
+        "female50Months": 7,
+        "note": "原50岁女职工本档后2个月（1984年3月起）再多1个月：54岁8个月"
+      },
+      {
+        "birthFrom": "1984-05",
+        "birthTo": "1984-08",
+        "maleYears": 63,
+        "maleMonths": 0,
+        "female55Years": 58,
+        "female55Months": 0,
+        "female50Years": 54,
+        "female50Months": 9,
+        "note": "原50岁女职工本档后2个月（1984年7月起）再多1个月：54岁10个月"
+      },
+      {
+        "birthFrom": "1984-09",
+        "birthTo": "1984-12",
+        "maleYears": 63,
+        "maleMonths": 0,
+        "female55Years": 58,
+        "female55Months": 0,
+        "female50Years": 54,
+        "female50Months": 11,
+        "note": "原50岁女职工1984年11月起达到55岁封顶；原50岁女职工本档后2个月（1984年11月起）再多1个月：55岁0个月"
+      },
+      {
+        "birthFrom": "1985-01及以后",
+        "birthTo": "1985-01及以后",
+        "maleYears": 63,
+        "maleMonths": 0,
+        "female55Years": 58,
+        "female55Months": 0,
+        "female50Years": 55,
+        "female50Months": 0,
+        "note": "三类人员均已达到改革后目标退休年龄"
+      }
+    ],
+    "tableNote": "按决定正文规则（男职工、原55岁女职工每4个月延迟1个月，起点1965年1月/1970年1月；原50岁女职工每2个月延迟1个月，起点1975年1月）以4个月为一档推算，年龄 = Years岁 + Months个月，取档首月份（birthFrom）的值；原50岁女职工在同一档的后2个月再多1个月，见各行note。关键节点（1965年1月男60岁1个月、1976年9月男63岁、1970年1月女55岁1个月、1981年9月女58岁、1975年1月女50岁1个月、1976年1-2月女工人50岁7个月、1984年11月女55岁、1970年男61岁4-6个月、1975年男62岁7-9个月）已与多个公开转载的官方对照表核对一致。",
+    "estimated": true,
+    "estimationMethod": "由官方'每4个月/每2个月延迟1个月'规则机械推算；官方附件1-3为图片未能逐行读取。"
+  },
+  "elastic": {
+    "earlierYears": 3,
+    "laterYears": 3,
+    "earlierNeedsNotice": "本人自愿选择，至少在所选退休时间前3个月以书面形式告知所在单位（无需单位批准）；须达到所选择退休时间对应年份的最低缴费年限；退休年龄不得低于原法定退休年龄（女50/55、男60）",
+    "laterNeedsEmployerConsent": true,
+    "laterNote": "须所在单位与职工协商一致，双方提前1个月以书面形式明确延迟退休时间，确定后不再延长；延迟期间劳动关系延续并继续缴纳社保；须达到本人法定退休年龄对应年份的最低缴费年限；公务员、国有企事业单位领导人员及其他管理人员到龄应当及时办理退休，不适用弹性延迟",
+    "document": "《国务院关于渐进式延迟法定退休年龄的办法》第三条；《实施弹性退休制度暂行办法》（人社部发〔2024〕94号，人力资源社会保障部、中共中央组织部、财政部2024-12-31印发）",
+    "url": "https://www.mohrss.gov.cn/SYrlzyhshbzb/shehuibaozhang/zcwj/202501/t20250101_533701.html",
+    "effectiveFrom": "2025-01-01",
+    "note": "2024年12月31日前已达到原法定退休年龄的人员不适用弹性退休办法；对已领取基本养老金的人员不再受理弹性退休申请；用人单位不得违背职工意愿强制或变相强制选择退休年龄。人社部官网页面有反爬脚本，正文经搜索摘要及地方转载（https://www.lzrcgc.com.cn/fushun/article/rencaizhengce/detail-1757.html）核对。"
+  },
+  "residentInsurance": {
+    "claimAgeMale": 60,
+    "claimAgeFemale": 60,
+    "minContributionYears": 15,
+    "personalAccountDivisor": 139,
+    "document": "《国务院关于建立统一的城乡居民基本养老保险制度的意见》（国发〔2014〕8号）第七条",
+    "url": "https://www.gov.cn/gongbao/content/2014/content_2629931.htm",
+    "note": "年满60周岁、累计缴费满15年且未领取国家规定的基本养老保障待遇的，可按月领取城乡居民养老保险待遇；男女均为60周岁，不区分性别，不适用渐进式延迟退休。新农保/城居保制度实施时已年满60周岁者不用缴费，可直接按月领取基础养老金。个人账户养老金月计发标准为个人账户全部储存额除以139。"
+  },
+  "flexibleWomen": {
+    "nationalRuleAge": 55,
+    "nationalRuleAfterReform": "按原55岁档每4个月延迟1个月，逐步延迟至58周岁",
+    "note": "国家层面口径：《关于完善城镇职工基本养老保险政策有关问题的通知》（劳社部发〔2001〕20号）规定城镇个体工商户等自谋职业者及采取各种灵活方式就业的人员，男年满60周岁、女年满55周岁、累计缴费满15年可领取基本养老金，即女性灵活就业人员/新就业形态劳动者统一按原55周岁档（无女工人/女干部区分），人社部2019年对全国人大建议的答复（人社建字〔2019〕13号）重申。2025年起随改革每4个月延迟1个月逐步延至58岁；弹性提前不得低于55岁。地方口径不同：北京（京劳社养发〔2007〕29号）曾允许女性灵活就业人员50岁退休，据财新报道自2026年11月1日起规范、逐步退出，符合过渡条件者按50岁档每2个月延1个月，否则以55岁为基础延迟；天津对2024年底前已参保的存量人员按50岁档延迟后年龄领取；江苏、山东等地对有国有企业工人岗位缴费经历且满足年限条件者可按50岁档。建议程序默认按55岁档（改革后延至58），并提示地方差异。"
+  },
+  "minContributionYears": {
+    "before2030": 15,
+    "schedule": {
+      "2030": 15.5,
+      "2031": 16,
+      "2032": 16.5,
+      "2033": 17,
+      "2034": 17.5,
+      "2035": 18,
+      "2036": 18.5,
+      "2037": 19,
+      "2038": 19.5,
+      "2039": 20
+    },
+    "fromYear": 2030,
+    "finalYears": 20,
+    "finalYear": 2039,
+    "stepPerYear": 0.5,
+    "estimated": true,
+    "note": "《国务院关于渐进式延迟法定退休年龄的办法》第二条：从2030年1月1日起，将职工按月领取基本养老金最低缴费年限由15年逐步提高至20年，每年提高六个月；2025-2029年仍为15年。达到法定退休年龄但不满最低缴费年限的，可按规定通过延长缴费或一次性缴费达到最低年限。schedule为按'每年提高六个月'推算（与附件4《提高最低缴费年限情况表》口径一致，附件为图片未逐行核对），单位为年。弹性提前退休按所选择退休时间对应年份取值，弹性延迟退休按法定退休年龄对应年份取值。"
+  },
+  "formula": {
+    "basic": "基础养老金 =（退休时当地上年度基本养老金计发基数（原表述为当地上年度在岗职工月平均工资）+ 本人指数化月平均缴费工资）÷ 2 × 累计缴费年限（含视同缴费年限）× 1%，即缴费每满1年发给1%；本人指数化月平均缴费工资 = 计发基数 × 本人平均缴费工资指数（历年本人缴费基数与当年社平工资之比的平均值，一般为0.6～3）",
+    "personal": "个人账户养老金 = 退休时个人账户储存额 ÷ 计发月数（计发月数按退休年龄查国发〔2005〕38号附表，根据城镇人口平均预期寿命、本人退休年龄、利息等因素确定）；个人账户储存额含按国家统一记账利率计算的利息；个人账户储存额领完后由基本养老保险基金继续按原标准终身发放",
+    "transitional": "过渡性养老金：国发〔1997〕26号实施前参加工作、国发〔2005〕38号实施后退休且缴费年限累计满15年的'中人'，在发给基础养老金和个人账户养老金的基础上再发给过渡性养老金；具体办法由各省、自治区、直辖市人民政府制订并报备（常见形式：计发基数 × 本人视同缴费指数或1 × 视同缴费年限 × 过渡系数1.0%～1.4%，各地不同，以参保地办法为准）",
+    "total": "月基本养老金 = 基础养老金 + 个人账户养老金（'中人'另加过渡性养老金）+ 地方补贴（各地不同）",
+    "personalAccountRate": 0.08,
+    "personalRate": 0.08,
+    "unitRate": 0.16,
+    "flexibleEmploymentRate": 0.2,
+    "note": "缴费规则：个人按本人缴费工资的8%缴费，全部计入个人账户（国发〔2005〕38号：从2006年1月1日起个人账户规模统一由本人缴费工资的11%调整为8%，全部由个人缴费形成，单位缴费不再划入个人账户）；单位缴费全部进入统筹基金，比例自2019年5月1日起高于16%的降至16%（国办发〔2019〕13号《降低社会保险费率综合方案》），现行一般为16%；城镇个体工商户和灵活就业人员缴费比例为20%，其中8%记入个人账户（国发〔2005〕38号第三条）。计发基数由各省每年公布，多省已过渡为全口径城镇单位就业人员平均工资口径。"
+  },
+  "annuityMonths": {
+    "40": 233,
+    "41": 230,
+    "42": 226,
+    "43": 223,
+    "44": 220,
+    "45": 216,
+    "46": 212,
+    "47": 208,
+    "48": 204,
+    "49": 199,
+    "50": 195,
+    "51": 190,
+    "52": 185,
+    "53": 180,
+    "54": 175,
+    "55": 170,
+    "56": 164,
+    "57": 158,
+    "58": 152,
+    "59": 145,
+    "60": 139,
+    "61": 132,
+    "62": 125,
+    "63": 117,
+    "64": 109,
+    "65": 101,
+    "66": 93,
+    "67": 84,
+    "68": 75,
+    "69": 65,
+    "70": 56,
+    "source": "《国务院关于完善企业职工基本养老保险制度的决定》（国发〔2005〕38号，2005-12-03）附件《个人账户养老金计发月数表》（企业职工表；机关事业单位养老保险沿用同表，仅47岁为207）。官方原文：国家税务总局政策法规库 https://fgk.chinatax.gov.cn/zcfgk/c102440/c5193739/content.html ；中国政府网 https://www.gov.cn/zhengce/content/2008-03/28/content_7376.htm （两处附件均为图片，全表数值经百度百科'计发月数'词条 https://baike.baidu.com/item/计发月数/4368026 、无锡本地宝、计算器3000等多方文字转载核对一致）。2024年改革后截至2026-11-24国家未公布新版计发月数表，仍沿用本表。",
+    "fractionalAgeRule": "退休年龄有不满整岁的月份时，多地经办口径按下一整岁查表（如56岁2个月取57岁的158；参考鲁劳社〔2006〕51号口径，见 https://hrss.shandong.gov.cn/articles/ch06459/202112/22b6a59c-3652-47f6-bf47-cc8bc2435060.shtml ），也有按相邻整岁线性插值的说法（61岁6个月≈128.5），以参保地社保经办口径为准。"
+  },
+  "personalAccountCreditRatesByYear": {
+    "2016": 0.0831,
+    "2017": 0.0712,
+    "2018": 0.0829,
+    "2019": 0.0761,
+    "2020": 0.0604,
+    "2021": 0.0669,
+    "2022": 0.0612,
+    "2023": 0.0397,
+    "2024": 0.0262,
+    "2025": 0.015,
+    "2026": null
+  },
+  "personalAccountCreditRatesNote": "小数形式（0.0831 = 8.31%）。2016年起机关事业单位与企业职工统一、全国统一由人社部和财政部每年公布（人社部发〔2017〕31号《统一和规范职工养老保险个人账户记账利率办法》，每年6月公布，不得低于银行定期存款利率）。2016、2017年数值另经黑龙江省人社厅黑人社发〔2018〕24号转载核对；2018-2024年来自网易/凤凰网/百度百科等多家媒体汇总，数值一致。2025年1.5%：腾讯新闻2026-01-08报道某城市人社官网公布、各地社保经办已按1.5%结算，未找到人社部原文通知，标为推估。2026年有自媒体称2.75%但未核实，填null（未找到）。",
+  "personalAccountCreditRatesEstimatedYears": [
+    "2025"
+  ],
+  "pensionAdjustment": {
+    "byYear": {
+      "2021": 0.045,
+      "2022": 0.04,
+      "2023": 0.038,
+      "2024": 0.03,
+      "2025": 0.02,
+      "2026": null
+    },
+    "note": "小数形式，为全国总体调整比例（按上年退休人员月人均基本养老金的百分比确定），各省份以全国比例为高限，企业和机关事业单位统一办法（定额调整+挂钩调整+适当倾斜），不是个人统一涨幅。2021年4.5%、2022年4%、2023年3.8%、2024年3%（2024年6月通知，按2023年月人均的3%）、2025年2%（人社部发〔2025〕38号，2025-07-07印发，中国政府网2025-07-10发布，惠及约1.5亿人）；2021-2024年数值来自多家媒体历年汇总核对。2026年：政府工作报告提出'适当提高退休人员基本养老金'，但截至2026-11-23人社部、财政部尚未发布2026年全国统一调整通知（gov.cn、mohrss.gov.cn检索无结果），填null（未找到）。注意：城乡居民基础养老金全国最低标准2026年由143元/月提高到163元/月是另一套独立政策，勿混淆。"
+  },
+  "levels": {
+    "year": 2023,
+    "enterpriseMonthly": 3162,
+    "publicSectorMonthly": null,
+    "residentMonthly": 214,
+    "residentBasicNationalMin": 163,
+    "residentBasicNationalMinYear": 2026,
+    "note": "企业退休人员月人均3162元、城乡居民月人均214元为2012-2023年官方数据：全国人大常委会执法检查组关于检查《社会保险法》实施情况的报告（2024年11月提请十四届全国人大常委会审议，新京报报道，2024-11-08），这是最新可查的官方分群体人均数。机关事业单位退休人员月人均养老金：官方未公布全国分群体数据（未找到），自媒体依据财政部决算表推算2024年约6287元/月，仅供参考不作数据。城乡居民基础养老金全国最低标准：2026年政府工作报告提出再提高20元，2026-01-01起由143元/月提高到163元/月（2024年123元、2025年143元），各地可在国家标准上加发。",
+    "estimated": {
+      "enterpriseMonthly2025": 3322,
+      "residentMonthly2025": 275.5,
+      "method": "企业退休人员2025年≈3162×(1+3%)×(1+2%)=3322元（按2024、2025年全国总体调整比例机械连乘，未考虑人员结构变化，仅作量级参考）。城乡居民2025年≈2025年城乡居民养老保险基金支出6223亿元 ÷ 年末实际领取待遇人数18820万 ÷ 12 = 275.5元/月（数据来自人社部2025年度统计公报，经民政部《2025年国家老龄事业发展公报》转引；该支出含丧葬补助等，不等同于人均养老金）。"
+    }
+  },
+  "byProvince": [
+    {
+      "province": "北京",
+      "pensionBaseMonthly": 12049,
+      "pensionBaseYear": 2025,
+      "residentBasicMonthly": 998,
+      "note": "京人社发〔2025〕13号",
+      "residentBasicYear": 2026,
+      "residentBasicEstimated": true
+    },
+    {
+      "province": "天津",
+      "pensionBaseMonthly": 9417,
+      "pensionBaseYear": 2025,
+      "residentBasicMonthly": 980,
+      "note": "",
+      "residentBasicYear": 2026,
+      "residentBasicEstimated": true
+    },
+    {
+      "province": "河北",
+      "pensionBaseMonthly": 7410,
+      "pensionBaseYear": 2025,
+      "residentBasicMonthly": 158,
+      "note": "",
+      "residentBasicYear": 2026,
+      "residentBasicEstimated": true
+    },
+    {
+      "province": "山西",
+      "pensionBaseMonthly": 7253,
+      "pensionBaseYear": 2025,
+      "residentBasicMonthly": 176,
+      "note": "",
+      "residentBasicYear": 2026,
+      "residentBasicEstimated": true
+    },
+    {
+      "province": "内蒙古",
+      "pensionBaseMonthly": 8179,
+      "pensionBaseYear": 2025,
+      "residentBasicMonthly": 197,
+      "note": "另有自媒体称2026年已公布8430，未核原文",
+      "residentBasicYear": 2026,
+      "residentBasicEstimated": true
+    },
+    {
+      "province": "辽宁",
+      "pensionBaseMonthly": 7346,
+      "pensionBaseYear": 2025,
+      "residentBasicMonthly": 194,
+      "note": "辽人社〔2025〕17号；不含沈阳（8390）、大连（8956）",
+      "residentBasicYear": 2026,
+      "residentBasicEstimated": true
+    },
+    {
+      "province": "吉林",
+      "pensionBaseMonthly": 7322,
+      "pensionBaseYear": 2025,
+      "residentBasicMonthly": 145,
+      "note": "不含长春（7978）",
+      "residentBasicYear": 2026,
+      "residentBasicEstimated": true
+    },
+    {
+      "province": "黑龙江",
+      "pensionBaseMonthly": 7570,
+      "pensionBaseYear": 2025,
+      "residentBasicMonthly": 193,
+      "note": "另有自媒体称2026年为7705，未核原文",
+      "residentBasicYear": 2026,
+      "residentBasicEstimated": true
+    },
+    {
+      "province": "上海",
+      "pensionBaseMonthly": 12434,
+      "pensionBaseYear": 2025,
+      "residentBasicMonthly": 1555,
+      "note": "",
+      "residentBasicYear": 2026,
+      "residentBasicEstimated": true
+    },
+    {
+      "province": "江苏",
+      "pensionBaseMonthly": 8917,
+      "pensionBaseYear": 2025,
+      "residentBasicMonthly": 248,
+      "note": "省内各市另有加码（苏州705等）",
+      "residentBasicYear": 2026,
+      "residentBasicEstimated": true
+    },
+    {
+      "province": "浙江",
+      "pensionBaseMonthly": 8433,
+      "pensionBaseYear": 2025,
+      "residentBasicMonthly": 220,
+      "note": "浙人社发〔2025〕52号",
+      "residentBasicYear": 2026,
+      "residentBasicEstimated": true
+    },
+    {
+      "province": "安徽",
+      "pensionBaseMonthly": 7999,
+      "pensionBaseYear": 2025,
+      "residentBasicMonthly": 195,
+      "note": "安徽省人社厅、财政厅2025-09-17通知",
+      "residentBasicYear": 2026,
+      "residentBasicEstimated": true
+    },
+    {
+      "province": "福建",
+      "pensionBaseMonthly": 7932,
+      "pensionBaseYear": 2025,
+      "residentBasicMonthly": 190,
+      "note": "",
+      "residentBasicYear": 2026,
+      "residentBasicEstimated": true
+    },
+    {
+      "province": "江西",
+      "pensionBaseMonthly": 7054,
+      "pensionBaseYear": 2025,
+      "residentBasicMonthly": 153,
+      "note": "",
+      "residentBasicYear": 2026,
+      "residentBasicEstimated": true
+    },
+    {
+      "province": "山东",
+      "pensionBaseMonthly": 7831,
+      "pensionBaseYear": 2025,
+      "residentBasicMonthly": 208,
+      "note": "鲁人社字〔2025〕100号，除菏泽；另有自媒体称2026年为7909（鲁人社字〔2026〕113号），未核原文",
+      "residentBasicYear": 2026,
+      "residentBasicEstimated": true
+    },
+    {
+      "province": "河南",
+      "pensionBaseMonthly": 6738,
+      "pensionBaseYear": 2025,
+      "residentBasicMonthly": 185,
+      "note": "全省统一基数（用于基础养老金）；郑州、洛阳等地市另有过渡性养老金基数口径",
+      "residentBasicYear": 2026,
+      "residentBasicEstimated": true
+    },
+    {
+      "province": "湖北",
+      "pensionBaseMonthly": 9112,
+      "pensionBaseYear": 2025,
+      "residentBasicMonthly": 180,
+      "note": "武汉市口径；省内其他地市7210～7424不等",
+      "residentBasicYear": 2026,
+      "residentBasicEstimated": true
+    },
+    {
+      "province": "湖南",
+      "pensionBaseMonthly": 7694,
+      "pensionBaseYear": 2025,
+      "residentBasicMonthly": 176,
+      "note": "",
+      "residentBasicYear": 2026,
+      "residentBasicEstimated": true
+    },
+    {
+      "province": "广东",
+      "pensionBaseMonthly": 9493,
+      "pensionBaseYear": 2025,
+      "residentBasicMonthly": 240,
+      "note": "粤人社发〔2025〕32号，不含深圳（深圳2025年11293）",
+      "residentBasicYear": 2026,
+      "residentBasicEstimated": true
+    },
+    {
+      "province": "广西",
+      "pensionBaseMonthly": 6983,
+      "pensionBaseYear": 2025,
+      "residentBasicMonthly": 166,
+      "note": "",
+      "residentBasicYear": 2026,
+      "residentBasicEstimated": true
+    },
+    {
+      "province": "海南",
+      "pensionBaseMonthly": 8188,
+      "pensionBaseYear": 2025,
+      "residentBasicMonthly": 271,
+      "note": "",
+      "residentBasicYear": 2026,
+      "residentBasicEstimated": true
+    },
+    {
+      "province": "重庆",
+      "pensionBaseMonthly": 8240,
+      "pensionBaseYear": 2025,
+      "residentBasicMonthly": 185,
+      "note": "",
+      "residentBasicYear": 2026,
+      "residentBasicEstimated": true
+    },
+    {
+      "province": "四川",
+      "pensionBaseMonthly": 8462,
+      "pensionBaseYear": 2025,
+      "residentBasicMonthly": 223,
+      "note": "计发基数8462为社保经办系统执行值，正式文件未核到；居民基础养老金223自2026-07-01起（川人社规〔2026〕5号，含国家20元+省级10元）",
+      "residentBasicYear": 2026,
+      "residentBasicEstimated": true
+    },
+    {
+      "province": "贵州",
+      "pensionBaseMonthly": 7324.5,
+      "pensionBaseYear": 2025,
+      "residentBasicMonthly": 153,
+      "note": "",
+      "residentBasicYear": 2026,
+      "residentBasicEstimated": true
+    },
+    {
+      "province": "云南",
+      "pensionBaseMonthly": 8265,
+      "pensionBaseYear": 2025,
+      "residentBasicMonthly": 143,
+      "note": "",
+      "residentBasicYear": 2026,
+      "residentBasicEstimated": true
+    },
+    {
+      "province": "西藏",
+      "pensionBaseMonthly": 11777,
+      "pensionBaseYear": 2025,
+      "residentBasicMonthly": 295,
+      "note": "",
+      "residentBasicYear": 2026,
+      "residentBasicEstimated": true
+    },
+    {
+      "province": "陕西",
+      "pensionBaseMonthly": 7881,
+      "pensionBaseYear": 2025,
+      "residentBasicMonthly": 198,
+      "note": "",
+      "residentBasicYear": 2026,
+      "residentBasicEstimated": true
+    },
+    {
+      "province": "甘肃",
+      "pensionBaseMonthly": 7746,
+      "pensionBaseYear": 2025,
+      "residentBasicMonthly": 173,
+      "note": "",
+      "residentBasicYear": 2026,
+      "residentBasicEstimated": true
+    },
+    {
+      "province": "青海",
+      "pensionBaseMonthly": 9056,
+      "pensionBaseYear": 2025,
+      "residentBasicMonthly": 205,
+      "note": "",
+      "residentBasicYear": 2026,
+      "residentBasicEstimated": true
+    },
+    {
+      "province": "宁夏",
+      "pensionBaseMonthly": 8366,
+      "pensionBaseYear": 2025,
+      "residentBasicMonthly": 205,
+      "note": "宁人社发〔2025〕130号",
+      "residentBasicYear": 2026,
+      "residentBasicEstimated": true
+    },
+    {
+      "province": "新疆",
+      "pensionBaseMonthly": 8448,
+      "pensionBaseYear": 2025,
+      "residentBasicMonthly": 185,
+      "note": "",
+      "residentBasicYear": 2026,
+      "residentBasicEstimated": true
+    }
+  ],
+  "byProvinceNote": "pensionBaseMonthly：2025年度各省基本养老金计发基数（元/月），一省多值的取全省/主要口径并在note注明；数值来自自媒体对各省人社厅文件的汇总（计算器3000、养老三支柱、算钱网、今日头条等），北京、广东、浙江、辽宁、宁夏、安徽、江苏、山东等已带文号，其余未逐一核对省厅原文；四川为经办执行值。2026年度基数截至2026-11仅少数省份公布（内蒙古8430、黑龙江7705、山东7909均为自媒体口径，未核原文）。residentBasicMonthly：2026年城乡居民基础养老金省级最低标准（元/月），来自百家号'王家社保'等自媒体汇编，不同来源数值有冲突（如江苏246/248、广东220/230/240、黑龙江163/193、陕西164.5/198），已取较具体来源并标residentBasicEstimated=true；四川223元有文号（川人社规〔2026〕5号）。省内有分档的（湖北、河南、广东深圳、辽宁沈阳大连、吉林长春、山东菏泽）见note。",
+  "lifeExpectancy": {
+    "year": 2025,
+    "national": 79.25,
+    "male": null,
+    "female": null,
+    "note": "国家统计局2026-10-30发布《2025年社会民生统计报告》：2025年平均预期寿命达到79.25岁，比上年提高0.25岁（即2024年为79.0岁；国家卫健委2025-03称2024年为79岁）。该报告未公布分性别数据，男女填null（未找到）。2026年政府工作报告/'十五五'规划纲要目标：人均预期寿命提高到80岁。"
+  },
+  "occupationalAnnuity": {
+    "unitRate": 0.08,
+    "personalRate": 0.04,
+    "effectiveFrom": "2014-10-01",
+    "document": "《机关事业单位职业年金办法》（国办发〔2015〕18号，2015-03-27 印发）；机关事业单位养老保险改革自 2014 年 10 月 1 日起实施（国发〔2015〕2号）",
+    "url": "http://www.hngy.gov.cn/zwgk/fggw/content_3971510.html",
+    "note": "第四条：单位缴纳职业年金费用的比例为本单位工资总额的 8%，个人缴费比例为本人缴费工资的 4%；单位和个人缴费基数与机关事业单位工作人员基本养老保险缴费基数一致。月待遇 = 本人职业年金个人账户储存额 ÷ 计发月数（与基本养老保险个人账户同一张表），发完为止。解读口径：并轨后基本养老金的替代率不超过 60%，改革前机关事业单位为 70%～90%，职业年金预计把替代率提高 20 个百分点以上。"
+  },
+  "elasticAdjustment": {
+    "extraFactor": 0,
+    "note": "弹性提前或延迟退休，基本养老金没有另外的加减：选择弹性提前退休的职工，养老金按规定计发，不会因提前退休而额外扣减，只是比更晚退休的水平低（人社部养老保险司 2024 年 9 月的解读）；差别在缴费年限和计发月数上。",
+    "url": "https://baike.baidu.com/item/%E5%BC%B9%E6%80%A7%E6%8F%90%E5%89%8D%E9%80%80%E4%BC%91/69125890"
+  },
+  "transitionalCoefficient": {
+    "value": 0.012,
+    "range": "1.0%～1.4%",
+    "note": "过渡性养老金 = 计发基数 × 视同缴费指数 × 视同缴费年限 × 过渡系数，系数由各省定，多为 1.0%～1.4%。视同缴费年限：企业职工算到个人账户建立以前（各地 1992～1998 年不一，模型按 1997 年），机关事业单位算到 2014 年 9 月。模型取 1.2%，视同缴费指数按本人的平均缴费指数、最低 1（机关事业单位最高 1.5）。"
+  },
+  "contributionBase": {
+    "year": 2025,
+    "enterpriseFullyCompliant": 0.341,
+    "enterpriseAtFloor": 0.227,
+    "enterpriseFixedWageOnly": 0.246,
+    "byYear": {
+      "2013": 0.31,
+      "2016": 0.25,
+      "2017": 0.24,
+      "2018": 0.27,
+      "2020": 0.31,
+      "2022": 0.284,
+      "2023": 0.289,
+      "2024": 0.284,
+      "2025": 0.341
+    },
+    "byYearNote": "byYear 是历年「社保缴费基数完全合规的企业占比」。",
+    "note": "企业给员工申报的缴费基数常常不是全部工资：《中国企业社保白皮书 2025》调查 6689 家企业，基数完全合规的 34.1%，统一按最低下限缴的 22.7%，只按固定工资部分、不算奖金的 24.6%；2024 年 11 月全国人大常委会执法检查组的报告也指出按最低缴费基数缴费的情况普遍存在，财新报道北方某地市约 400 万参保职工里按最低基数缴的占 40%～50%，清华吴斌珍教授团队对某发达省份行政数据的研究发现 2020 年约四成。模型按这份调查设定：民营企业里三成半按实际工资、四成按最低基数、两成半只算固定工资；国企三成不含奖金；灵活就业人员八成选最低档（这一项没有查到统计，是估计）。",
+    "estimated": {
+      "soeFixedWageOnly": 0.3,
+      "flexAtFloor": 0.8,
+      "enterpriseAtFloor": 0.4,
+      "enterpriseFixedWageOnly": 0.25,
+      "note": "企业按最低基数 0.4、只算固定工资 0.25 是在白皮书的 0.227 / 0.246 上调了按最低基数的比例（执法检查报告和财新、清华的行政数据都指向四成上下）；国企和灵活就业的两项没有来源。"
+    }
+  },
+  "sources": [
+    {
+      "field": "reform, statutoryRetirementAge, minContributionYears, elastic",
+      "publisher": "全国人民代表大会常务委员会 / 中国政府网（新华社）",
+      "title": "全国人民代表大会常务委员会关于实施渐进式延迟法定退休年龄的决定（含《国务院关于渐进式延迟法定退休年龄的办法》）",
+      "url": "https://www.gov.cn/yaowen/liebiao/202409/content_6974294.htm",
+      "date": "2024-09-13"
+    },
+    {
+      "field": "reform.passedOn",
+      "publisher": "全国人大网（全国人大常委会法工委）",
+      "title": "全国人大常委会法工委：稳妥有序实施延迟法定退休年龄",
+      "url": "http://www.npc.gov.cn/c2/kgfb/202409/t20240913_439611.html",
+      "date": "2024-09-13"
+    },
+    {
+      "field": "elastic",
+      "publisher": "人力资源社会保障部、中共中央组织部、财政部",
+      "title": "关于印发《实施弹性退休制度暂行办法》的通知（人社部发〔2024〕94号）",
+      "url": "https://www.mohrss.gov.cn/SYrlzyhshbzb/shehuibaozhang/zcwj/202501/t20250101_533701.html",
+      "date": "2024-12-31（2025-01-01发布施行）"
+    },
+    {
+      "field": "elastic（全文转载）",
+      "publisher": "抚顺市人才政策网（转载人社部文件）",
+      "title": "人力资源社会保障部 中共中央组织部 财政部关于印发《实施弹性退休制度暂行办法》的通知",
+      "url": "https://www.lzrcgc.com.cn/fushun/article/rencaizhengce/detail-1757.html",
+      "date": "2025-01"
+    },
+    {
+      "field": "statutoryRetirementAge.table（锚点核对）",
+      "publisher": "AI金融计算器",
+      "title": "退休金计算器2026 - 延迟退休年龄对照",
+      "url": "https://aifincalc.com/pension-calculator/",
+      "date": "2026-10-16"
+    },
+    {
+      "field": "statutoryRetirementAge.table（锚点核对）",
+      "publisher": "xuecan.net",
+      "title": "延迟退休年龄对照表（含原55岁/原50岁女职工对照表）",
+      "url": "https://tuixiu.xuecan.net/duizhao.html",
+      "date": "2026-10-26"
+    },
+    {
+      "field": "statutoryRetirementAge.female50（1976年出生女工人对照）",
+      "publisher": "今日头条",
+      "title": "1976年出生的女工人：退休时间表一档一档列清楚",
+      "url": "https://m.toutiao.com/article/7709489028747379254/",
+      "date": "2026-11-18"
+    },
+    {
+      "field": "statutoryRetirementAge.table（锚点核对）",
+      "publisher": "Richify.ai",
+      "title": "退休年龄计算器 2026 — 按出生年月查对照表",
+      "url": "https://www.richify.ai/cn/tools/retirement-age-calculator",
+      "date": "2026-10-31"
+    },
+    {
+      "field": "residentInsurance",
+      "publisher": "国务院 / 中国政府网（国务院公报）",
+      "title": "国务院关于建立统一的城乡居民基本养老保险制度的意见（国发〔2014〕8号）",
+      "url": "https://www.gov.cn/gongbao/content/2014/content_2629931.htm",
+      "date": "2014-03-10（公报页面）"
+    },
+    {
+      "field": "flexibleWomen",
+      "publisher": "三茅人力资源网",
+      "title": "2026年11月1日起，女性退休年龄变了！（引劳社部发〔2001〕20号、人社建字〔2019〕13号、京劳社养发〔2007〕29号）",
+      "url": "https://www.hrloo.com/rz/14791432.html",
+      "date": "2026-11-18"
+    },
+    {
+      "field": "flexibleWomen",
+      "publisher": "绍兴网",
+      "title": "详解！2026年11月起，女性退休年龄变了",
+      "url": "http://m.shaoxing.com.cn/p/3479080.html",
+      "date": "2026-11-22"
+    },
+    {
+      "field": "flexibleWomen（北京2026-11-01起规范）",
+      "publisher": "财新（微博转载）",
+      "title": "北京规范女性灵活就业者退休年龄 告别'50岁退休'",
+      "url": "https://m.weibo.cn/detail/5365892969139304",
+      "date": "2026-11-16"
+    },
+    {
+      "field": "formula, annuityMonths.source",
+      "publisher": "国务院 / 中国政府网（国务院文件库）",
+      "title": "国务院关于完善企业职工基本养老保险制度的决定（国发〔2005〕38号）",
+      "url": "https://www.gov.cn/zhengce/content/2008-03/28/content_7376.htm",
+      "date": "2005-12-03（成文）；2008-03-28（发布）"
+    },
+    {
+      "field": "formula, annuityMonths.source",
+      "publisher": "国家税务总局政策法规库",
+      "title": "国务院关于完善企业职工基本养老保险制度的决定（国发〔2005〕38号，全文有效）",
+      "url": "https://fgk.chinatax.gov.cn/zcfgk/c102440/c5193739/content.html",
+      "date": "2005-12-03"
+    },
+    {
+      "field": "annuityMonths（全表数值）",
+      "publisher": "百度百科",
+      "title": "计发月数（城镇企业职工基本养老保险个人账户养老金计发月数表）",
+      "url": "https://baike.baidu.com/item/计发月数/4368026",
+      "date": "2026-08-28（页面更新）"
+    },
+    {
+      "field": "annuityMonths（全表数值及不足整岁口径）",
+      "publisher": "无锡本地宝",
+      "title": "无锡市养老金计算方法（计发月数表）",
+      "url": "https://m.wx.bendibao.com/weixin/csfw/?action=banshi&bid=6927&controller=home.Index",
+      "date": "2025-10-30"
+    },
+    {
+      "field": "annuityMonths（70岁56、新表未公布）",
+      "publisher": "计算器3000",
+      "title": "退休养老金计算器（计发月数按国发〔2005〕38号查表）",
+      "url": "https://jsq3000.com/finance/pension",
+      "date": "2026-11-11"
+    },
+    {
+      "field": "formula.unitRate",
+      "publisher": "国务院办公厅 / 国家税务总局政策法规库",
+      "title": "国务院办公厅关于印发降低社会保险费率综合方案的通知（国办发〔2019〕13号）",
+      "url": "https://fgk.chinatax.gov.cn/zcfgk/c102440/c5194865/content.html",
+      "date": "2019-04-01"
+    },
+    {
+      "field": "personalAccountCreditRatesByYear（2016-2025）",
+      "publisher": "网易号",
+      "title": "职工养老保险个人账户是如何计息增值的？（个人账户十年利率走势）",
+      "url": "https://www.163.com/dy/article/LBN7L21S055616X5.html",
+      "date": "2026-11-14"
+    },
+    {
+      "field": "personalAccountCreditRatesByYear（2016-2024）",
+      "publisher": "凤凰网",
+      "title": "养老金账户又涨利息了！各省利率最高3.84%，你能拿多少？",
+      "url": "https://feng.ifeng.com/c/8x2MPTjMfVe",
+      "date": "2026-10-07"
+    },
+    {
+      "field": "personalAccountCreditRatesByYear（2016、2017官方转载）",
+      "publisher": "51社保网（转载黑人社发〔2018〕24号）",
+      "title": "黑龙江省人力资源和社会保障厅关于公布2016年和2017年职工养老保险个人账户记账利率等参数的通知",
+      "url": "https://zc.51shebao.com/detail/834478",
+      "date": "2018"
+    },
+    {
+      "field": "personalAccountCreditRatesByYear（2025=1.5%）",
+      "publisher": "腾讯新闻",
+      "title": "1.5%！2025年社保个人账户利率揭晓了",
+      "url": "https://new.qq.com/rain/a/20260108A05O8100",
+      "date": "2026-01-08"
+    },
+    {
+      "field": "personalAccountCreditRatesByYear（2025=1.5%，地方社保结算）",
+      "publisher": "今日头条",
+      "title": "个人账户利率降至1.5%，养老金'缩水'是误读？",
+      "url": "https://m.toutiao.com/article/7682594898243928617/",
+      "date": "2026-09-07"
+    },
+    {
+      "field": "pensionAdjustment.2025",
+      "publisher": "人力资源社会保障部、财政部（银川市银江区政府转载）",
+      "title": "关于2025年调整退休人员基本养老金的通知（人社部发〔2025〕38号）",
+      "url": "https://www.yinjiang.gov.cn/jgsz/xzjdbsc/cxz/zfxxgk/fdzdgknr_5698460/shldbzgl_5876485/202508/t20250806_88407546.html",
+      "date": "2025-07"
+    },
+    {
+      "field": "pensionAdjustment.2025",
+      "publisher": "人力资源社会保障部、财政部（福建尤溪县政府转载）",
+      "title": "关于2025年调整退休人员基本养老金的通知（人社部发〔2025〕38号）",
+      "url": "https://www.fjyx.gov.cn/zwgk/ylfw/tyzc/202507/t20250723_2140568.htm",
+      "date": "2025-07-23"
+    },
+    {
+      "field": "pensionAdjustment.2025（中国政府网发布）",
+      "publisher": "中国政府网",
+      "title": "人力资源社会保障部 财政部关于2025年调整退休人员基本养老金的通知 / 惠及约1.5亿退休人员！2025年基本养老金再涨2%",
+      "url": "https://sousuo.www.gov.cn/sousuo/search.shtml?code=17da70961a7&dataTypeId=107&searchWord=基本养老金",
+      "date": "2025-07-10"
+    },
+    {
+      "field": "pensionAdjustment.2021-2025",
+      "publisher": "搜狐号",
+      "title": "十万亿结余躺着，养老金涨幅却五年腰斩（2021年4.5%、2022年4%、2023年3.8%、2024年3%、2025年2%；2026-11-23通知缺席）",
+      "url": "https://m.sohu.com/a/1105270370_122106453/",
+      "date": "2026-11-23"
+    },
+    {
+      "field": "pensionAdjustment.2023-2025, 2026年居民最低标准163",
+      "publisher": "网易号",
+      "title": "退休大局已定？若不出意外的话，2026年中国退休金将面临3大变化",
+      "url": "https://m.163.com/dy/article/LCDV5QFH0556C560.html",
+      "date": "2026-11-23"
+    },
+    {
+      "field": "pensionAdjustment.2026（截至11-23未发布）",
+      "publisher": "今日头条",
+      "title": "11月23日，人社部与财政部公布关于2026年调整养老金的通知了吗？",
+      "url": "https://m.toutiao.com/article/7711506030177468968/",
+      "date": "2026-11-24"
+    },
+    {
+      "field": "levels（企业退休3162、城乡居民214）",
+      "publisher": "全国人大常委会执法检查组报告 / 新京报（网易转载）",
+      "title": "报告显示，我国企业退休人员月人均养老金提高到3162元（2012-2023年；城乡居民月人均由82元提高到214元）",
+      "url": "https://m.163.com/dy/article/JGECO8OT0514EA02.html",
+      "date": "2024-11-08"
+    },
+    {
+      "field": "levels.residentBasicNationalMin（143→163）",
+      "publisher": "腾讯新闻",
+      "title": "2026年民生大升级！养老金、医保、社保新规落地（2026年政府工作报告：城乡居民基础养老金月最低标准再提高20元）",
+      "url": "https://view.inews.qq.com/a/20260819A07T3U00/",
+      "date": "2026-11-19"
+    },
+    {
+      "field": "levels.estimated（2025年人社部公报数据转引）",
+      "publisher": "民政部《2025年国家老龄事业发展公报》（AgeClub转载）",
+      "title": "民政部：2025年国家老龄事业发展公报（全文）——城镇职工离退休15215万人；城乡居民实际领取待遇18820万人；2025年全国总体调整比例2%",
+      "url": "https://ageclub.net/article-detail/10914",
+      "date": "2026-10-15"
+    },
+    {
+      "field": "levels.estimated（2025年城乡居民基金支出6223亿元）",
+      "publisher": "今日头条",
+      "title": "城乡居民基本养老保险，已经连续3年下降（引2025年度人社部统计公报）",
+      "url": "https://m.toutiao.com/a1881074516432899/",
+      "date": "2026-11-06"
+    },
+    {
+      "field": "byProvince.pensionBaseMonthly（2025年汇总）",
+      "publisher": "算钱网",
+      "title": "全国社保(养老/医疗)最新缴费基数/计发基数查询",
+      "url": "https://www.suanqian.com/costing/ShePingSalaries",
+      "date": "2026-11-16"
+    },
+    {
+      "field": "byProvince.pensionBaseMonthly（2025年文号核对）",
+      "publisher": "养老三支柱",
+      "title": "2025年养老金计发基数排行榜：7组官方数据揭秘（北京、深圳、广东、大连、沈阳、宁夏、安徽文号）",
+      "url": "https://3zhizhu.cn/pension-calculation-base-ranking-2025/",
+      "date": "2026-08-09"
+    },
+    {
+      "field": "byProvince.pensionBaseMonthly（2025年31省汇总）",
+      "publisher": "今日头条用户'开心快乐每一天'",
+      "title": "盘点各省市养老金计发基数排名（2025年官方统计）",
+      "url": "http://m.toutiao.com/user/?uid=110942140076",
+      "date": "2026-09-01"
+    },
+    {
+      "field": "byProvince.pensionBaseMonthly（2024-2026年8月汇总）",
+      "publisher": "今日头条",
+      "title": "全国各地区养老金计发基数发放标准（2024‑2026年8月）",
+      "url": "https://www.toutiao.com/a7678593575877165618/",
+      "date": "2026-08-27"
+    },
+    {
+      "field": "byProvince.河南 pensionBaseMonthly",
+      "publisher": "搜狐视频/今日头条",
+      "title": "河南参保人注意！2026社保基数涨幅，和往年不一样了（2025年河南计发基数6738元）",
+      "url": "https://m.toutiao.com/article/7693932782694842908/",
+      "date": "2026-10-08"
+    },
+    {
+      "field": "byProvince.residentBasicMonthly（2026年31省汇总）",
+      "publisher": "百家号'王家社保'",
+      "title": "2026年31省城乡居民基础养老金排名：上海1555元/月领跑全国，云南143元垫底",
+      "url": "https://baijiahao.baidu.com/s?id=1874097839022263679",
+      "date": "2026-08-27"
+    },
+    {
+      "field": "byProvince.residentBasicMonthly（2026年省级标准明细）",
+      "publisher": "百家号'王家社保'",
+      "title": "2026年31省城乡居民养老金排名：上海1555元/月领跑全国",
+      "url": "https://baijiahao.baidu.com/s?id=1874005747943298526",
+      "date": "2026-08-23"
+    },
+    {
+      "field": "byProvince.四川 residentBasicMonthly（川人社规〔2026〕5号）",
+      "publisher": "养老三支柱",
+      "title": "城乡居民基础养老金：2026年全国最低163元，上海1555元、北京998元、四川223元、辽宁194元",
+      "url": "https://3zhizhu.cn/category/资讯与研究/page/5/",
+      "date": "2026-09-30"
+    },
+    {
+      "field": "lifeExpectancy",
+      "publisher": "国家统计局（大众网转载）",
+      "title": "国家统计局：全国平均预期寿命达到79.25岁（2025年社会民生统计报告）",
+      "url": "https://www.dzwww.com/xinwen/shehuixinwen/202610/t20261031_18259261.htm",
+      "date": "2026-10-31"
+    },
+    {
+      "field": "lifeExpectancy",
+      "publisher": "国家统计局（新浪/半岛晨报转载）",
+      "title": "国家统计局：2025年末我国人口超14亿人 全国人均预期寿命达到79.25岁",
+      "url": "https://k.sina.cn/article_7517400647_1c0126e4705909djxu.html",
+      "date": "2026-11-02"
+    },
+    {
+      "field": "occupationalAnnuity",
+      "publisher": "国务院办公厅（衡阳县政府网站转载）",
+      "title": "国务院办公厅关于印发《机关事业单位职业年金办法》的通知（国办发〔2015〕18号）",
+      "url": "http://www.hngy.gov.cn/zwgk/fggw/content_3971510.html",
+      "date": "2015-03-27"
+    },
+    {
+      "field": "elasticAdjustment",
+      "publisher": "人力资源和社会保障部养老保险司（百度百科「弹性提前退休」引）",
+      "title": "弹性提前退休的职工养老金按规定计发，不会因提前退休而额外扣减",
+      "url": "https://baike.baidu.com/item/%E5%BC%B9%E6%80%A7%E6%8F%90%E5%89%8D%E9%80%80%E4%BC%91/69125890",
+      "date": "2024-09"
+    },
+    {
+      "field": "contributionBase",
+      "publisher": "众合云科 51社保《中国企业社保白皮书 2025》（中国劳动学会社会保障专业委员会网站转载）",
+      "title": "《中国企业社保白皮书2025》：社保基数完全合规企业占比 34.1%、统一按最低下限 22.7%、按固定工资部分不算奖金 24.6%",
+      "url": "https://www.caoss.org.cn/news/html?id=15925",
+      "date": "2025-09-01"
+    },
+    {
+      "field": "contributionBase（2024 年全国人大常委会执法检查报告、财新、清华吴斌珍团队）",
+      "publisher": "华益律师事务所",
+      "title": "社保的成本，不该只由企业和劳动者承担",
+      "url": "https://www.huayilawfirm.com/article/3046.html",
+      "date": "2026-08-21"
+    },
+    {
+      "field": "contributionBase.byYear",
+      "publisher": "百度百科「中国企业社保白皮书」（引历年白皮书）",
+      "title": "中国企业社保白皮书 历年基数合规率",
+      "url": "https://baike.baidu.com/item/%E4%B8%AD%E5%9B%BD%E4%BC%81%E4%B8%9A%E7%A4%BE%E4%BF%9D%E7%99%BD%E7%9A%AE%E4%B9%A6/18516159",
+      "date": "2026-09-01"
+    }
+  ]
+}

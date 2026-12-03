@@ -1,0 +1,419 @@
+{
+ "schema": "labor/career_probabilities",
+ "verifiedOn": "2026-11-25",
+ "turnover": {
+  "year": 2025,
+  "annualQuitRate": 0.148,
+  "estimated": false,
+  "gradJobChangeWithin3Years": 0.58,
+  "gradJobChangeWithin3YearsEstimated": true,
+  "byAge": [
+   {
+    "ageRange": "25岁以下",
+    "annualQuitRate": null
+   },
+   {
+    "ageRange": "26-30岁",
+    "annualQuitRate": null
+   },
+   {
+    "ageRange": "31-35岁",
+    "annualQuitRate": null
+   },
+   {
+    "ageRange": "36岁以上",
+    "annualQuitRate": null
+   }
+  ],
+  "publisher": "前程无忧51job《2026离职与调薪调研报告》（2026-01-13发布，商业报告，样本为其调研的雇主企业，不含个体户/灵活就业）；毕业三年跳槽比例来自麦可思研究院（商业报告）",
+  "note": "annualQuitRate 为 2025 年全国员工整体离职率 14.8%（主动+被动）；同一报告口径下 2024 年 15.3%、2023 年 16.6%，连续三年下降；中智咨询口径 2025 年主动离职率 11.8%。gradJobChangeWithin3Years 取自麦可思对 2012 届本科毕业生毕业三年后的跟踪：仅 42% 三年内只有 1 个雇主，故按 1-0.42=0.58 推算（高职高专为 1-0.23=0.77）；麦可思对 2007/2008 届的跟踪给出本科 61%、高职 79% 毕业三年内发生过离职；2015 届「约四成本科生三年内没有跳槽或转行」。数据年份较早，近年无同口径更新。分年龄段年度离职率：未找到可信来源（仅见自媒体给出的区间，无出处，未采用）。可参考：前程无忧 2022 届应届生整体离职率 18.7%（中新网约 2023-12 报道）。"
+ },
+ "unemploymentByAge": {
+  "year": 2026,
+  "month": 10,
+  "overallRate": 0.051,
+  "rates": [
+   {
+    "ageRange": "16-24",
+    "rate": 0.172,
+    "note": "不含在校生"
+   },
+   {
+    "ageRange": "25-29",
+    "rate": 0.073,
+    "note": "不含在校生"
+   },
+   {
+    "ageRange": "30-59",
+    "rate": 0.039,
+    "note": "不含在校生"
+   }
+  ],
+  "note": "国家统计局 2026-11-18 发布的 2026 年 10 月城镇分年龄组调查失业率，均为「不包含在校生」口径；同月全国城镇调查失业率 5.1%（统计局 2026-11-16 月度运行发布）。青年失业率季节性明显（2026 年 7-8 月曾达 17.9%/18.9%），单月值不宜直接当作全年均值。"
+ },
+ "laborParticipation": {
+  "year": 2025,
+  "female": 0.59148,
+  "male": 0.69851,
+  "femaleByAge": [
+   {
+    "ageRange": "25-29",
+    "rate": 0.62,
+    "estimated": false,
+    "note": "原文表述为「25-30岁女性劳动参与率仅为62%」"
+   },
+   {
+    "ageRange": "30-34",
+    "rate": 0.646,
+    "estimated": true,
+    "note": "按原文「30岁63%、39岁70%」线性插值后取 30-34 岁均值"
+   },
+   {
+    "ageRange": "35-39",
+    "rate": 0.674,
+    "estimated": true,
+    "note": "按原文「30岁63%、39岁70%」线性插值后取 35-39 岁均值"
+   },
+   {
+    "ageRange": "40-44",
+    "rate": 0.7,
+    "estimated": false,
+    "note": "原文表述为「40-44岁女性劳动参与率保持在70%左右」"
+   },
+   {
+    "ageRange": "45-49",
+    "rate": null,
+    "estimated": false,
+    "note": "未找到（该研究只覆盖 25-44 岁）"
+   }
+  ],
+  "source": "世界银行 WDI（ILO 建模估计，15 岁及以上，API 数据最后更新 2026-11-11）；分年龄数据来自赵耀辉、毕汝岱《从家庭视角看中国女性劳动参与率的下降趋势》（2025-02），基于第七次全国人口普查（2020 年）",
+  "note": "女性/男性总体系列为世界银行 SL.TLF.CACT.FE.ZS / SL.TLF.CACT.MA.ZS 的 2025 年值（2024 年分别为 59.448、70.267）。分年龄值为 2020 年七普数据，且原文定义为「就业人口占总人口比例」（就业率口径，非严格意义的经济活动人口口径）。世界银行 WDI 不提供 5 岁组的中国分年龄劳动参与率。"
+ },
+ "genderPayGap": {
+  "year": 2026,
+  "femaleToMaleRatio": 0.87,
+  "estimated": true,
+  "femaleMonthly": 9299,
+  "maleMonthly": 10687,
+  "publisher": "智联招聘《2026中国女性职场现状调查报告》（2026-03-05 发布，商业报告，平台用户问卷 3857 份，税前月薪）",
+  "note": "国家统计局不公布分性别的城镇单位平均工资，故采用招聘平台调研。比值按原文女性 9299 元 / 男性 10687 元 = 0.870 推算（原文称差距约 13%）；2025 年报告为 8978/10320=0.870，2024 年报告为 8958/10289=0.871，三年基本持平。该口径偏一二线白领，绝对值偏高但比值可参考。另：BOSS直聘研究院《2021中国职场性别薪酬差异报告》给出 2020 年城镇就业女性薪酬为男性的 75.9%。"
+ },
+ "ageWageProfile": {
+  "year": null,
+  "rows": [
+   {
+    "ageRange": "18-24",
+    "index": null
+   },
+   {
+    "ageRange": "25-29",
+    "index": 1
+   },
+   {
+    "ageRange": "30-34",
+    "index": null
+   },
+   {
+    "ageRange": "35-39",
+    "index": null
+   },
+   {
+    "ageRange": "40-44",
+    "index": null
+   },
+   {
+    "ageRange": "45-49",
+    "index": null
+   },
+   {
+    "ageRange": "50-54",
+    "index": null
+   },
+   {
+    "ageRange": "55-59",
+    "index": null
+   },
+   {
+    "ageRange": "60岁以上",
+    "index": null
+   }
+  ],
+  "publisher": "",
+  "note": "未找到。国家统计局不发布分年龄工资；三次搜索未找到可核实的、按 5 岁组分段的全国就业人员平均月薪来源。仅见自媒体转述「某招聘平台 2025Q1 薪酬报告」称 25 岁以下 5213 元、25-35 岁 7823 元、35-45 岁 9568 元、45 岁以上 6958 元，原始报告无法核实，故未采用。定性结论（多来源一致）：工资随年龄呈倒 U 形，峰值在 35-45 岁，之后回落。"
+ },
+ "housing": {
+  "firstPurchaseAge": 33.2,
+  "firstPurchaseAgeYear": 2020,
+  "urbanHomeOwnershipRate": 0.96,
+  "urbanHomeOwnershipRateYear": 2019,
+  "publisher": "贝壳研究院（商业报告）；中国人民银行调查统计司城镇居民家庭资产负债调查课题组",
+  "note": "firstPurchaseAge 为贝壳研究院《2020城市刚需购房报告》中 30 城刚需购房者平均年龄 33.2 岁（光明网 2020-10-29 报道），「刚需」口径最接近首次置业；另两个口径供参考：贝壳《2018年全国购房者调查报告》全体购房者平均年龄 29.5 岁（2018 年），贝壳《2021居住客群消费趋势年报》一线城市购房者平均 36.9 岁（2021 年）。近年首次置业年龄仍在推迟。urbanHomeOwnershipRate 为央行 2019 年 10 月对 30 省 3 万余户城镇居民家庭的调查：住房拥有率 96.0%（有一套 58.4%、两套 31.0%、三套及以上 10.5%，户均 1.5 套），报告 2020-04 刊于《中国金融》；该口径是「家庭是否拥有任一住房」，与美国「居住房屋自有率」不可直接比较，且为 2019 年数据，未找到更新的同口径官方统计。"
+ },
+ "car": {
+  "year": 2024,
+  "per100HouseholdsUrban": 57.3,
+  "per100HouseholdsRural": 41.7,
+  "per100HouseholdsNational": 51.2,
+  "per1000People": 251,
+  "per1000PeopleYear": 2024,
+  "firstPurchaseAge": 42,
+  "firstPurchaseAgeYear": 2025,
+  "firstPurchaseAgeEstimated": false,
+  "note": "每百户家用汽车为国家统计局国家数据 2024 年末值（城镇 57.3、农村 41.7、全国 51.2）；2025 年末全国为 52.9 辆（统计局局长康义 2026-01 国新办发布会），城乡拆分未在检索中看到。千人保有量按公安部 2024 年末汽车保有量 3.53 亿辆 / 年末人口 14.08 亿 = 251 辆；2025 年末为 3.66 亿辆 / 14.05 亿 ≈ 260 辆。首次购车平均年龄来源相互矛盾：《中国汽车报》2026-04 报道 2025 年首次购车人平均年龄 42 岁（按购车合同签署人统计，36氪/经济观察网转引）；而 B 站×央视市场研究《2025 年汽车行业白皮书》称车主首购平均年龄 30.5 岁。此处采用 42（行业报纸、口径说明更清楚），使用时请注意两个口径差异很大。"
+ },
+ "flexEmployment": {
+  "totalMillions": 200,
+  "totalMillionsYear": 2025,
+  "graduateShareBachelor": 0.058,
+  "graduateShareCollege": 0.096,
+  "graduateShareYear": 2024,
+  "graduateShareCohort": "2024届",
+  "publisher": "人力资源和社会保障部（国务院向全国人大常委会报告，2025-12-22，人社部副部长吴秀章）；毕业生比例来自麦可思研究院就业蓝皮书（商业报告）",
+  "note": "totalMillions 原话为「我国灵活就业人员规模已超过2亿人」，故 200 为下限而非精确值（人社部为「据测算」，国家统计局无官方精确统计）。毕业生灵活就业比例为麦可思 2024 届毕业半年后「受雇半职工作+自由职业+自主创业」占比：本科 5.8%（社科文献出版社《2025年中国本科生就业报告》）、高职 9.6%（媒体转引）。麦可思 2025 届数据为本科 6.9%、高职 10.9%（媒体转引，较 2021 届的 4.2%/7.7% 上升）。"
+ },
+ "pensionLevels": {
+  "year": 2024,
+  "insuredEmployees": 53452,
+  "insuredEmployeesUnit": "万人",
+  "insuredEmployeesYear": 2024,
+  "insuredEmployees2025": 54672,
+  "enterpriseMonthly": 4007.7,
+  "publicSectorMonthly": 7735.5,
+  "source": "人社部《2024年度人力资源和社会保障事业发展统计公报》（2025-06）；养老金水平引自财新网 2026-10 据《中国劳动统计年鉴》计算（基金支出/离退休人员数）",
+  "note": "insuredEmployees 为 2024 年末全国参加城镇职工基本养老保险人数 53452 万人（含参保职工 38713 万、离退休 14739 万；企业职工养老保险 47258 万）；2025 年末为 54672 万人（人社部 2025 年度公报）。养老金水平为 2024 年「企业职工基本养老保险基金支出/企业离退休人数」=4007.7 元、「机关事业单位基金支出/离退休人数」=7735.5 元，该口径含丧葬抚恤等支出，偏高于人社部口径的人均待遇（媒体转引 2024 年企业退休月人均约 3162-3600 元）。2025 年全国调整比例为 2024 年月人均的 2%（人社部发〔2025〕38 号）。"
+ },
+ "sources": [
+  {
+   "field": "turnover.annualQuitRate",
+   "publisher": "前程无忧51job（腾讯新闻转引）",
+   "title": "2026 年，离职潮彻底消失了（引《2026离职与调薪调研报告》：2025年整体离职率14.8%，2024年15.3%）",
+   "url": "https://news.qq.com/rain/a/20261120A07HQK00",
+   "date": "2026-11-20"
+  },
+  {
+   "field": "turnover.annualQuitRate",
+   "publisher": "前程无忧51job（百度百科词条）",
+   "title": "前程无忧51job：2026-01-13 发布《2026离职与调薪调研报告》，2025年离职率14.8%，2023/2024年16.6%/15.3%",
+   "url": "https://baike.baidu.com/item/%E5%89%8D%E7%A8%8B%E6%97%A0%E5%BF%A751job/8114808",
+   "date": "2026-01-13"
+  },
+  {
+   "field": "turnover.annualQuitRate",
+   "publisher": "艾瑞咨询（引前程无忧《人力资源白皮书》）",
+   "title": "2024年中国网络招聘行业研究报告：2022-2024年企业员工整体离职率16.6%/15.3%",
+   "url": "https://pdf.dfcfw.com/pdf/H3_AP202503261647793566_1.pdf",
+   "date": "2025-03-10"
+  },
+  {
+   "field": "turnover.gradJobChangeWithin3Years",
+   "publisher": "麦可思研究院《2016中国大学生就业报告》（高校网站转引）",
+   "title": "中国大学生就业报告：2012届仅42%本科生三年内仅为1个雇主工作，高职仅23%未换雇主",
+   "url": "https://www.hciit.edu.cn/tyb/info/1017/1242.htm",
+   "date": "2019-01-11"
+  },
+  {
+   "field": "turnover.gradJobChangeWithin3Years",
+   "publisher": "麦可思（前程无忧转载）",
+   "title": "职场新人频跳槽：麦可思跟踪2007/2008届，本科61%、高职79%毕业三年内发生过离职",
+   "url": "https://m.51job.com/news/detail.php?newsid=02_421808",
+   "date": "2026-08-09"
+  },
+  {
+   "field": "unemploymentByAge",
+   "publisher": "国家统计局",
+   "title": "10月份国民经济运行总体平稳、向新向优（2026年10月全国城镇调查失业率5.1%）",
+   "url": "https://www.stats.gov.cn/sj/zxfb/202611/t20261116_1965844.html",
+   "date": "2026-11-16"
+  },
+  {
+   "field": "unemploymentByAge",
+   "publisher": "国家统计局（同花顺转引）",
+   "title": "国家统计局公布10月分年龄组失业率数据：16-24岁17.2%、25-29岁7.3%、30-59岁3.9%（不含在校生）",
+   "url": "https://m.10jqka.com.cn/20261119/c681972434.shtml",
+   "date": "2026-11-19"
+  },
+  {
+   "field": "laborParticipation.female",
+   "publisher": "世界银行 WDI",
+   "title": "Labor force participation rate, female (% of female population ages 15+) (modeled ILO estimate) - China, 2025: 59.148",
+   "url": "https://api.worldbank.org/v2/country/CHN/indicator/SL.TLF.CACT.FE.ZS?format=json&date=2025",
+   "date": "2026-11-11"
+  },
+  {
+   "field": "laborParticipation.male",
+   "publisher": "世界银行 WDI",
+   "title": "Labor force participation rate, male (% of male population ages 15+) (modeled ILO estimate) - China, 2025: 69.851",
+   "url": "https://api.worldbank.org/v2/country/CHN/indicator/SL.TLF.CACT.MA.ZS?format=json&date=2025",
+   "date": "2026-11-11"
+  },
+  {
+   "field": "laborParticipation.femaleByAge",
+   "publisher": "赵耀辉、毕汝岱（学术文章，基于第七次全国人口普查）",
+   "title": "从家庭视角看中国女性劳动参与率的下降趋势：2020年25-30岁62%、30岁63%、39岁70%、40-44岁70%左右",
+   "url": "http://hsskw.com/zkjs/zjjs/202502/t20250212_1192611.html",
+   "date": "2025-02-12"
+  },
+  {
+   "field": "genderPayGap",
+   "publisher": "智联招聘（百度百科词条）",
+   "title": "2026中国女性职场现状调查报告：女性平均月薪9299元，男性约10687元，差距约13%",
+   "url": "https://baike.baidu.com/item/2026%E4%B8%AD%E5%9B%BD%E5%A5%B3%E6%80%A7%E8%81%8C%E5%9C%BA%E7%8E%B0%E7%8A%B6%E8%B0%83%E6%9F%A5%E6%8A%A5%E5%91%8A/68295535",
+   "date": "2026-03-05"
+  },
+  {
+   "field": "genderPayGap",
+   "publisher": "智联招聘（腾讯新闻转引）",
+   "title": "两会CSR观察2026：2026年女性平均月薪9299元，与男性差距维持13%左右",
+   "url": "https://view.inews.qq.com/k/20260311A013T100",
+   "date": "2026-03-11"
+  },
+  {
+   "field": "housing.firstPurchaseAge",
+   "publisher": "贝壳研究院（头条话题页汇总光明网报道）",
+   "title": "贝壳研究院《2020城市刚需购房报告》：30城刚需购房者平均年龄33.2岁",
+   "url": "https://m.toutiao.com/topic/7517812051436423202/",
+   "date": "2020-10-29"
+  },
+  {
+   "field": "housing.firstPurchaseAge",
+   "publisher": "贝壳研究院（经济观察报）",
+   "title": "《2018年全国购房者调查报告》：2018年购房者平均年龄29.5岁",
+   "url": "http://www.eeo.com.cn/2019/0129/346778.shtml",
+   "date": "2019-01-29"
+  },
+  {
+   "field": "housing.firstPurchaseAge",
+   "publisher": "贝壳研究院（中国品牌网转引）",
+   "title": "《2021居住客群消费趋势年报》：一线城市购房平均年龄36.9岁",
+   "url": "https://www.chinatopbrands.net/s/1450-5135-42679.html",
+   "date": "2022-01-01"
+  },
+  {
+   "field": "housing.urbanHomeOwnershipRate",
+   "publisher": "中国人民银行调查统计司城镇居民家庭资产负债调查课题组（新浪转载）",
+   "title": "2019年中国城镇居民家庭资产负债情况调查：住房拥有率96.0%，户均总资产317.9万元",
+   "url": "https://news.sina.cn/j_uc.d.html?docid=irczymi8132843",
+   "date": "2020-04-24"
+  },
+  {
+   "field": "car.per100HouseholdsUrban",
+   "publisher": "国家统计局 国家数据",
+   "title": "城镇居民平均每百户年末家用汽车拥有量 2024年 57.3辆；农村 41.7辆；全国 51.2辆",
+   "url": "https://data.stats.gov.cn/search.htm?s=%E8%B4%AD%E8%BD%A6%E5%AE%B6%E5%BA%AD",
+   "date": "2025-09"
+  },
+  {
+   "field": "car.per1000People",
+   "publisher": "公安部（东方财富转载招股书回复，含计算表）",
+   "title": "2022-2024年我国千人汽车保有量226/238/251辆（汽车保有量来自公安部，2024年3.53亿辆，人口14.08亿）",
+   "url": "https://xinsanban.eastmoney.com/Article/NoticeContent?id=AN202601271818467777",
+   "date": "2026-01-27"
+  },
+  {
+   "field": "car.per1000People",
+   "publisher": "公安部（199IT转引）",
+   "title": "2025年全国机动车保有量4.69亿辆，汽车3.66亿辆；千人汽车保有量约260辆；每百户家用汽车52.9辆",
+   "url": "https://www.199it.com/archives/1808911.html",
+   "date": "2026-01-26"
+  },
+  {
+   "field": "car.firstPurchaseAge",
+   "publisher": "《中国汽车报》（36氪转引）",
+   "title": "买车人越来越老：2025年首次购车人平均年龄42岁；2014-2023年平均购车年龄从32岁升至40岁",
+   "url": "https://www.36kr.com/p/4063221433275265",
+   "date": "2026-11-10"
+  },
+  {
+   "field": "car.firstPurchaseAge",
+   "publisher": "哔哩哔哩×央视市场研究《2025年汽车行业白皮书》（新浪汽车转引）",
+   "title": "中国车主首次购车平均年龄30.5岁（与《中国汽车报》口径冲突，供参考）",
+   "url": "https://auto.sina.cn/2026-07-26/detail-inikcymz0279742.d.html",
+   "date": "2026-07-26"
+  },
+  {
+   "field": "flexEmployment.totalMillions",
+   "publisher": "人力资源和社会保障部（国务院关于灵活就业和新就业形态劳动者权益保障工作情况的报告，自媒体转引）",
+   "title": "2025-12-22 人社部副部长吴秀章：我国灵活就业人员规模已超过2亿人",
+   "url": "https://baijiahao.baidu.com/s?id=1876359009090282981",
+   "date": "2026-09-15"
+  },
+  {
+   "field": "flexEmployment.graduateShareBachelor",
+   "publisher": "麦可思研究院《2025年中国本科生就业报告》（社会科学文献出版社 先晓书院）",
+   "title": "2024年本科毕业生就业发展趋势与成效：灵活就业比例达5.8%",
+   "url": "https://cpms.ssap.com.cn/skwx_cmr/initDatabaseDetail?contentId=8096362&contentType=literature&siteId=23",
+   "date": "2025-06"
+  },
+  {
+   "field": "flexEmployment.graduateShareCollege",
+   "publisher": "麦可思（网易转载自媒体）",
+   "title": "麦可思连续跟踪：本科灵活就业比例2024届5.8%，高职9.6%；2025届本科6.9%、高职10.9%",
+   "url": "https://m.163.com/dy/article/L87SO431055615NW.html",
+   "date": "2026-10-02"
+  },
+  {
+   "field": "pensionLevels.insuredEmployees",
+   "publisher": "人力资源和社会保障部《2024年度人力资源和社会保障事业发展统计公报》（转载）",
+   "title": "2024年末全国参加城镇职工基本养老保险人数53452万人，其中参保职工38713万、离退休14739万",
+   "url": "https://www.canedu.org.cn/site/content/7899.html",
+   "date": "2025-06-30"
+  },
+  {
+   "field": "pensionLevels.insuredEmployees2025",
+   "publisher": "人力资源和社会保障部《2025年度人力资源和社会保障事业发展统计公报》（转载）",
+   "title": "2025年末全国参加城镇职工基本养老保险人数54672万人",
+   "url": "http://chazhun.net/news/322.html",
+   "date": "2026-07-20"
+  },
+  {
+   "field": "pensionLevels.enterpriseMonthly",
+   "publisher": "财新网 据《中国劳动统计年鉴》计算（搜狐转载）",
+   "title": "按基金支出/离退休人员数：2024年机关事业单位退休者月均7735.5元，企业职工月均4007.7元（2012年为2904.7元/2027元）",
+   "url": "https://m.sohu.com/a/1104273132_122569888/",
+   "date": "2026-11-20"
+  },
+  {
+   "field": "pensionLevels.adjustment",
+   "publisher": "人力资源和社会保障部、财政部",
+   "title": "关于2025年调整退休人员基本养老金的通知（人社部发〔2025〕38号）：全国调整比例按2024年退休人员月人均基本养老金的2%确定",
+   "url": "https://www.ahxx.gov.cn/public/content/162883561",
+   "date": "2025-07"
+  }
+ ],
+ "startup": {
+  "source": "原国家工商总局《全国内资企业生存时间分析报告》（2013，媒体转引）",
+  "year": 2000,
+  "annualCloseRate": [
+   0.016,
+   0.063,
+   0.09,
+   0.095,
+   0.08,
+   0.08,
+   0.08
+  ],
+  "laterCloseRate": 0.04,
+  "fiveYearMortality": 0.311,
+  "nineYearMortality": 0.504,
+  "bigSuccessShare": 0.02,
+  "bigSuccessNote": "《财富》：10 年里能成为优秀民营企业的不到 2%（estimated）",
+  "note": "当期死亡率按企业成立后的第几年计：第 1 年 1.6%、第 2 年 6.3%、第 3 年 9.0%、第 4 年 9.5%，第 3～7 年都在 8% 以上，之后下降。这是 2000 年成立企业的追踪口径，偏旧但为官方来源；中国中小企业协会 2024 年的口径（1 年存活约 60%、3 年不足 20%）只针对新注册的小微企业，差异很大。",
+  "sources": [
+   {
+    "field": "startup",
+    "publisher": "原国家工商总局（当当网图书页转引）",
+    "title": "企业生命周期：全国内资企业生存时间分析报告",
+    "url": "http://product.m.dangdang.com/detail28482098-0-1.html",
+    "date": "2026-08-29"
+   },
+   {
+    "field": "startup",
+    "publisher": "今日头条（转引国家工商总局报告与企查查报告）",
+    "title": "成功与失败：都存在意外",
+    "url": "https://m.toutiao.com/article/7689741905021633085/",
+    "date": "2026-09-26"
+   }
+  ]
+ }
+}

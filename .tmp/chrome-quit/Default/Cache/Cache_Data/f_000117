@@ -1,0 +1,189 @@
+{
+  "meta": {
+    "title": "中国主要城市群产业与应届岗位薪资参考",
+    "asOf": "2026-11",
+    "currency": "CNY",
+    "salaryBasis": "税前年包，2026年购买力口径，不含股权；面向入行0—5年，应届生通常低于区间下限",
+    "method": "以公开招聘薪酬、人社部门工资价位和城市人才报告为锚，结合产业规模与岗位层级做游戏化综合估算；不是承诺薪资，也不代表实时招聘需求",
+    "sources": [
+      { "id": "S1", "name": "智联招聘《2024年一季度中国企业招聘薪酬报告》", "url": "https://w.dzwww.com/p/pd6NGygBfG7.html" },
+      { "id": "S2", "name": "前程无忧《2025人力资源白皮书》报道", "url": "http://c.m.163.com/news/a/KMQ36J5I05199DKK.html" },
+      { "id": "S3", "name": "广东省人社厅《2025年全省人力资源市场工资价位》", "url": "https://hrss.gd.gov.cn/zwgk/gsgg/content/post_4871322.html" },
+      { "id": "S4", "name": "广东省人社厅：2025年一季度珠三角制造业技能岗位薪酬", "url": "https://hrss.gd.gov.cn/zdlyxx/zpxx/qszq/content/post_4735541.html" },
+      { "id": "S5", "name": "猎聘《2025年Q3招聘趋势报告》报道", "url": "https://www.sfccn.com/2025/7-12/zMMDE0MDVfMjA0NjgzMA.html" },
+      { "id": "S6", "name": "《2025中国城市新质人才竞争力指数报告》", "url": "https://www.ncss.cn/ncss/jydt/jy/202609/20260910/2293949623.html" }
+    ],
+    "caveat": "不同来源统计口径不可直接横比；2026年没有同口径实测值，本表为综合估算。产业规模与录用概率同时是游戏参数。"
+  },
+  "clusters": [
+    {
+      "id": "jingjinji", "name": "京津冀", "provinces": ["北京", "天津", "河北"], "demand": 1.1,
+      "note": "总部经济、科技创新与公共服务岗位密集",
+      "cities": [{"name":"北京","tier":"一线","weight":5},{"name":"天津","tier":"新一线","weight":2},{"name":"石家庄","tier":"二线","weight":1}],
+      "industries": [
+        {"id":"ai-chip","name":"人工智能 / 集成电路","track":"tech","scale":5,"majors":["cs","ee","sci"],"jobs":[
+          {"title":"算法工程师","track":"rd","level":4,"min":180000,"max":350000},{"title":"芯片工程师","track":"rd","level":3,"min":180000,"max":320000},{"title":"软件开发工程师","track":"tech","level":3,"min":160000,"max":280000}
+        ]},
+        {"id":"finance","name":"银行 / 金融 / 专业服务","track":"finance","scale":5,"majors":["econ","biz","law"],"jobs":[
+          {"title":"金融分析员","track":"finance","level":3,"min":140000,"max":260000},{"title":"法务专员","track":"law","level":3,"min":120000,"max":220000},{"title":"审计助理","track":"finance","level":3,"min":100000,"max":180000}
+        ]},
+        {"id":"bio-med","name":"生物医药 / 医疗器械","track":"rd","scale":4,"majors":["bio","med","sci"],"jobs":[
+          {"title":"研发工程师","track":"rd","level":4,"min":150000,"max":280000},{"title":"医学技术支持","track":"rd","level":3,"min":110000,"max":190000},{"title":"医药代表","track":"sales","level":3,"min":90000,"max":180000}
+        ]},
+        {"id":"culture","name":"文化传媒 / 数字内容","track":"media","scale":4,"majors":["media","lang","art"],"jobs":[
+          {"title":"内容策划","track":"media","level":3,"min":90000,"max":170000},{"title":"视觉设计师","track":"selfmedia","level":3,"min":100000,"max":190000},{"title":"涉外项目助理","track":"sales","level":3,"min":100000,"max":180000}
+        ]}
+      ]
+    },
+    {
+      "id": "yangtze", "name": "长三角", "provinces": ["上海", "江苏", "浙江", "安徽"], "demand": 1.2,
+      "note": "集成电路、新能源、数字经济和高端制造齐备",
+      "cities": [{"name":"上海","tier":"一线","weight":5},{"name":"杭州","tier":"新一线","weight":4},{"name":"苏州","tier":"新一线","weight":3},{"name":"南京","tier":"新一线","weight":3},{"name":"合肥","tier":"新一线","weight":2}],
+      "industries": [
+        {"id":"chip-auto","name":"集成电路 / 新能源汽车","track":"rd","scale":5,"majors":["ee","auto","cs","sci"],"jobs":[
+          {"title":"芯片工程师","track":"rd","level":3,"min":180000,"max":340000},{"title":"汽车电子工程师","track":"mfg","level":3,"min":150000,"max":270000},{"title":"电池研发工程师","track":"rd","level":4,"min":180000,"max":330000}
+        ]},
+        {"id":"digital","name":"数字经济 / 互联网","track":"tech","scale":5,"majors":["cs","biz","econ"],"jobs":[
+          {"title":"软件开发工程师","track":"tech","level":3,"min":170000,"max":320000},{"title":"产品经理","track":"sales","level":3,"min":160000,"max":300000},{"title":"数据分析师","track":"tech","level":3,"min":130000,"max":240000}
+        ]},
+        {"id":"bio","name":"生物医药 / 生命科学","track":"rd","scale":4,"majors":["bio","med","sci"],"jobs":[
+          {"title":"研发工程师","track":"rd","level":4,"min":150000,"max":280000},{"title":"临床数据专员","track":"rd","level":3,"min":110000,"max":200000},{"title":"医疗器械销售","track":"sales","level":3,"min":100000,"max":200000}
+        ]},
+        {"id":"finance","name":"金融 / 总部经济","track":"finance","scale":5,"majors":["econ","biz","law"],"jobs":[
+          {"title":"金融分析员","track":"finance","level":3,"min":160000,"max":300000},{"title":"风险管理专员","track":"finance","level":3,"min":140000,"max":260000},{"title":"法务专员","track":"law","level":3,"min":130000,"max":240000}
+        ]}
+      ]
+    },
+    {
+      "id": "pearl", "name": "珠三角", "provinces": ["广东"], "demand": 1.2,
+      "note": "电子信息、智能制造与跨境电商产业链完整",
+      "cities": [{"name":"深圳","tier":"一线","weight":5},{"name":"广州","tier":"一线","weight":4},{"name":"东莞","tier":"新一线","weight":3},{"name":"佛山","tier":"新一线","weight":2},{"name":"珠海","tier":"新一线","weight":1}],
+      "industries": [
+        {"id":"electronics","name":"电子信息 / 智能制造","track":"mfg","scale":5,"majors":["ee","auto","cs"],"jobs":[
+          {"title":"嵌入式工程师","track":"mfg","level":3,"min":150000,"max":280000},{"title":"硬件工程师","track":"mfg","level":3,"min":130000,"max":240000},{"title":"质检工程师","track":"mfg","level":2,"min":78000,"max":160000}
+        ]},
+        {"id":"internet","name":"互联网 / 软件服务","track":"tech","scale":5,"majors":["cs","biz","econ"],"jobs":[
+          {"title":"软件开发工程师","track":"tech","level":3,"min":160000,"max":300000},{"title":"软件测试工程师","track":"tech","level":3,"min":100000,"max":190000},{"title":"产品运营","track":"sales","level":3,"min":100000,"max":200000}
+        ]},
+        {"id":"crossborder","name":"跨境电商 / 国际物流","track":"sales","scale":5,"majors":["biz","lang","econ"],"jobs":[
+          {"title":"跨境电商运营","track":"sales","level":3,"min":90000,"max":180000},{"title":"外贸业务员","track":"sales","level":3,"min":90000,"max":190000},{"title":"供应链专员","track":"sales","level":3,"min":90000,"max":170000}
+        ]},
+        {"id":"finance","name":"金融 / 法律服务","track":"finance","scale":4,"majors":["econ","biz","law"],"jobs":[
+          {"title":"金融分析员","track":"finance","level":3,"min":140000,"max":260000},{"title":"律师助理","track":"law","level":3,"min":100000,"max":200000},{"title":"企业财务","track":"finance","level":3,"min":100000,"max":180000}
+        ]}
+      ]
+    },
+    {
+      "id": "chengyu", "name": "成渝", "provinces": ["四川", "重庆"], "demand": 1.0,
+      "note": "电子信息、汽车制造与消费中心城市",
+      "cities": [{"name":"成都","tier":"新一线","weight":4},{"name":"重庆","tier":"新一线","weight":4}],
+      "industries": [
+        {"id":"electronics-auto","name":"电子信息 / 汽车制造","track":"mfg","scale":4,"majors":["ee","auto","cs"],"jobs":[
+          {"title":"测试工程师","track":"tech","level":3,"min":100000,"max":180000},{"title":"汽车电子工程师","track":"mfg","level":3,"min":110000,"max":200000},{"title":"生产管理培训生","track":"mfg","level":2,"min":70000,"max":120000}
+        ]},
+        {"id":"digital-content","name":"数字经济 / 文创内容","track":"tech","scale":4,"majors":["cs","media","art"],"jobs":[
+          {"title":"软件开发工程师","track":"tech","level":3,"min":120000,"max":230000},{"title":"新媒体策划","track":"media","level":3,"min":70000,"max":140000},{"title":"游戏美术设计师","track":"selfmedia","level":3,"min":90000,"max":180000}
+        ]},
+        {"id":"finance","name":"金融 / 商贸服务","track":"finance","scale":3,"majors":["econ","biz","law"],"jobs":[
+          {"title":"金融分析员","track":"finance","level":3,"min":100000,"max":190000},{"title":"法务专员","track":"law","level":3,"min":80000,"max":160000},{"title":"市场营销专员","track":"sales","level":3,"min":70000,"max":140000}
+        ]}
+      ]
+    },
+    {
+      "id": "midriver", "name": "长江中游", "provinces": ["湖北", "湖南", "江西"], "demand": 0.95,
+      "note": "光电子、工程机械与科教资源集中",
+      "cities": [{"name":"武汉","tier":"新一线","weight":4},{"name":"长沙","tier":"新一线","weight":3},{"name":"南昌","tier":"二线","weight":2}],
+      "industries": [
+        {"id":"opto-mech","name":"光电子 / 工程机械","track":"mfg","scale":4,"majors":["ee","auto","civil"],"jobs":[
+          {"title":"光通信工程师","track":"mfg","level":3,"min":100000,"max":180000},{"title":"机械研发工程师","track":"mfg","level":3,"min":100000,"max":180000},{"title":"项目施工员","track":"build","level":2,"min":70000,"max":130000}
+        ]},
+        {"id":"materials","name":"钢铁 / 新材料","track":"rd","scale":4,"majors":["sci","auto","civil"],"jobs":[
+          {"title":"材料研发工程师","track":"rd","level":4,"min":100000,"max":190000},{"title":"工艺工程师","track":"mfg","level":3,"min":90000,"max":160000},{"title":"质量管理员","track":"mfg","level":2,"min":65000,"max":110000}
+        ]},
+        {"id":"culture","name":"文化旅游 / 传媒","track":"media","scale":3,"majors":["media","lang","art"],"jobs":[
+          {"title":"内容策划","track":"media","level":3,"min":70000,"max":130000},{"title":"文旅项目专员","track":"sales","level":3,"min":70000,"max":130000},{"title":"视觉设计师","track":"selfmedia","level":3,"min":70000,"max":140000}
+        ]}
+      ]
+    },
+    {
+      "id": "guanzhong", "name": "关中", "provinces": ["陕西"], "demand": 0.9,
+      "note": "航空航天、高端装备与科教重镇",
+      "cities": [{"name":"西安","tier":"新一线","weight":5},{"name":"咸阳","tier":"二线","weight":1},{"name":"宝鸡","tier":"三四线","weight":1}],
+      "industries": [
+        {"id":"aerospace","name":"航空航天 / 高端装备","track":"mfg","scale":4,"majors":["auto","ee","civil","sci"],"jobs":[
+          {"title":"航天结构工程师","track":"mfg","level":3,"min":90000,"max":170000},{"title":"数控工艺员","track":"mfg","level":2,"min":70000,"max":130000},{"title":"机械设计工程师","track":"mfg","level":3,"min":90000,"max":170000}
+        ]},
+        {"id":"semiconductor","name":"半导体 / 信息技术","track":"tech","scale":3,"majors":["ee","cs","sci"],"jobs":[
+          {"title":"芯片工程师","track":"rd","level":3,"min":110000,"max":210000},{"title":"软件开发工程师","track":"tech","level":3,"min":100000,"max":190000},{"title":"信息系统运维","track":"tech","level":2,"min":70000,"max":130000}
+        ]},
+        {"id":"biomed","name":"生物医药 / 医疗服务","track":"rd","scale":3,"majors":["bio","med"],"jobs":[
+          {"title":"医学技术支持","track":"rd","level":3,"min":80000,"max":150000},{"title":"医药研发助理","track":"rd","level":4,"min":90000,"max":170000},{"title":"医药代表","track":"sales","level":3,"min":70000,"max":150000}
+        ]}
+      ]
+    },
+    {
+      "id": "centralplains", "name": "中原", "provinces": ["河南"], "demand": 0.95,
+      "note": "装备制造、食品加工与现代物流基地",
+      "cities": [{"name":"郑州","tier":"新一线","weight":4},{"name":"洛阳","tier":"二线","weight":2},{"name":"新乡","tier":"三四线","weight":1}],
+      "industries": [
+        {"id":"equipment-food","name":"装备制造 / 食品加工","track":"mfg","scale":4,"majors":["auto","ee","agri","biz"],"jobs":[
+          {"title":"设备工程师","track":"mfg","level":3,"min":80000,"max":140000},{"title":"食品质量管理员","track":"mfg","level":2,"min":60000,"max":100000},{"title":"生产管理培训生","track":"mfg","level":2,"min":60000,"max":110000}
+        ]},
+        {"id":"logistics","name":"现代物流 / 商贸","track":"sales","scale":4,"majors":["biz","econ","lang"],"jobs":[
+          {"title":"供应链专员","track":"sales","level":3,"min":70000,"max":130000},{"title":"电商运营","track":"sales","level":3,"min":65000,"max":120000},{"title":"外贸业务员","track":"sales","level":3,"min":70000,"max":140000}
+        ]},
+        {"id":"tourism","name":"文化旅游 / 传媒","track":"media","scale":3,"majors":["media","lang","art"],"jobs":[
+          {"title":"文旅项目专员","track":"sales","level":3,"min":60000,"max":110000},{"title":"内容策划","track":"media","level":3,"min":60000,"max":120000},{"title":"视觉设计师","track":"selfmedia","level":3,"min":60000,"max":120000}
+        ]}
+      ]
+    },
+    {
+      "id": "shandong", "name": "山东半岛", "provinces": ["山东"], "demand": 1.0,
+      "note": "海洋工程、电气自动化与化工新材料",
+      "cities": [{"name":"青岛","tier":"新一线","weight":4},{"name":"济南","tier":"新一线","weight":3},{"name":"烟台","tier":"二线","weight":2},{"name":"威海","tier":"三四线","weight":1}],
+      "industries": [
+        {"id":"marine-electric","name":"海工装备 / 电气自动化","track":"mfg","scale":4,"majors":["ee","auto","civil"],"jobs":[
+          {"title":"海工装备设计师","track":"mfg","level":3,"min":100000,"max":180000},{"title":"电气工程师","track":"mfg","level":3,"min":90000,"max":160000},{"title":"自动化技术员","track":"mfg","level":2,"min":70000,"max":120000}
+        ]},
+        {"id":"chemical","name":"石油化工 / 新材料","track":"rd","scale":4,"majors":["sci","bio","auto"],"jobs":[
+          {"title":"化工工艺员","track":"mfg","level":3,"min":80000,"max":150000},{"title":"材料研发工程师","track":"rd","level":4,"min":100000,"max":190000},{"title":"实验技术员","track":"rd","level":2,"min":65000,"max":110000}
+        ]},
+        {"id":"agri-food","name":"现代农业 / 食品加工","track":"mfg","scale":4,"majors":["agri","biz","sci"],"jobs":[
+          {"title":"农业技术专员","track":"farm","level":3,"min":70000,"max":130000},{"title":"食品研发助理","track":"rd","level":3,"min":75000,"max":140000},{"title":"品牌运营","track":"sales","level":3,"min":70000,"max":140000}
+        ]}
+      ]
+    },
+    {
+      "id": "westcoast", "name": "海峡西岸", "provinces": ["福建", "浙江"], "demand": 1.0,
+      "note": "数字经济、机电制造与民营外贸活跃",
+      "cities": [{"name":"福州","tier":"新一线","weight":3},{"name":"厦门","tier":"新一线","weight":4},{"name":"泉州","tier":"二线","weight":3},{"name":"温州","tier":"二线","weight":2}],
+      "industries": [
+        {"id":"digital-mech","name":"数字经济 / 机电制造","track":"tech","scale":4,"majors":["cs","ee","auto"],"jobs":[
+          {"title":"软件测试工程师","track":"tech","level":3,"min":90000,"max":160000},{"title":"机电工程师","track":"mfg","level":3,"min":80000,"max":140000},{"title":"软件开发工程师","track":"tech","level":3,"min":110000,"max":210000}
+        ]},
+        {"id":"sports","name":"服装鞋服 / 体育户外","track":"sales","scale":4,"majors":["art","biz","lang","media"],"jobs":[
+          {"title":"品牌策划","track":"sales","level":3,"min":70000,"max":140000},{"title":"服装设计师","track":"selfmedia","level":3,"min":75000,"max":150000},{"title":"跨境电商运营","track":"sales","level":3,"min":75000,"max":150000}
+        ]},
+        {"id":"tourism","name":"文旅 / 现代服务","track":"media","scale":3,"majors":["media","lang","art"],"jobs":[
+          {"title":"文旅项目专员","track":"sales","level":3,"min":65000,"max":120000},{"title":"内容策划","track":"media","level":3,"min":65000,"max":130000},{"title":"酒店管理培训生","track":"service","level":2,"min":55000,"max":100000}
+        ]}
+      ]
+    },
+    {
+      "id": "northeast", "name": "东北", "provinces": ["辽宁", "吉林", "黑龙江"], "demand": 0.8,
+      "note": "装备制造、石化与现代农业基础厚",
+      "cities": [{"name":"沈阳","tier":"新一线","weight":3},{"name":"大连","tier":"新一线","weight":3},{"name":"长春","tier":"二线","weight":2},{"name":"哈尔滨","tier":"二线","weight":2}],
+      "industries": [
+        {"id":"equipment-chem","name":"装备制造 / 石油化工","track":"mfg","scale":4,"majors":["auto","ee","sci","civil"],"jobs":[
+          {"title":"机械工程师","track":"mfg","level":3,"min":60000,"max":110000},{"title":"化工工艺员","track":"mfg","level":3,"min":70000,"max":120000},{"title":"数控工艺员","track":"mfg","level":2,"min":55000,"max":100000}
+        ]},
+        {"id":"agri-food","name":"现代农业 / 食品加工","track":"farm","scale":4,"majors":["agri","biz","sci"],"jobs":[
+          {"title":"农业技术专员","track":"farm","level":3,"min":55000,"max":100000},{"title":"食品质量管理员","track":"mfg","level":2,"min":50000,"max":90000},{"title":"粮食贸易专员","track":"sales","level":3,"min":60000,"max":110000}
+        ]},
+        {"id":"winter-tourism","name":"冰雪文旅 / 商贸服务","track":"media","scale":3,"majors":["media","lang","art","biz"],"jobs":[
+          {"title":"文旅项目专员","track":"sales","level":3,"min":50000,"max":100000},{"title":"内容策划","track":"media","level":3,"min":50000,"max":100000},{"title":"酒店管理培训生","track":"service","level":2,"min":45000,"max":85000}
+        ]}
+      ]
+    }
+  ]
+}

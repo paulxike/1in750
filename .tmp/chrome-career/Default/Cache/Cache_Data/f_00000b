@@ -1,0 +1,668 @@
+window.D750 = window.D750 || {};
+(function (W) {
+  const nz = W.nz, clamp = W.clamp;
+  const meta = L => W.ageNow(L) + '岁 · ' + W.yearNow(L) + '年';
+  const log = W.log;
+
+  // 工作阶段每一年结束时检查的抉择。一年里最多弹一张可选的卡片，免得一局里卡片太多、超过 20 分钟。
+  W.workDecisions = async function (L, ctx) {
+    const A = W.ASSUME, cfg = L.cfg, job = L.job;
+    if (!job) {
+      if (L.flags.careerWaitUntil > L.year) return;
+      return W.startCareer(L, ctx);
+    }
+    if (L.flags.careerWaitUntil > L.year) return;
+    let asked = false;
+    const ask = async card => { asked = true; L.flags.askedYear = L.year; return ctx.ask(card); };
+    const locked = L.year < (L.flags.lockUntil || 0);   // 公费师范生的 6 年服务期
+    W.workEvents(L, ctx);
+    // 平行人生没有界面，替他们随手花点钱，和真人一样
+    if (!ctx.ui && W.chance(L, 0.12)) {
+      const opts = W.SPEND.filter(it => W.canSpend(L, it));
+      if (opts.length) W.spend(L, W.pick(L, opts), null);
+    }
+    // 定下的岗位到了最低服务年限：特岗教师入编；军官、定向的乡镇医生要选走还是留
+    if (job.kind === 'tegang' && L.year >= (L.flags.lockUntil || 0)) {
+      job.kind = 'teacher'; job.title = '新任教师'; job.jobs = W.TEACHER_JOBS; job.level = 0; job.tag = '教师编制';
+      job.salary = Math.round(W.provSmiMonthly(L) * 12 * 0.95 / 100) * 100;
+      log(L, ctx, '三年服务期满，你入了编，成了乡镇中学的在编教师。', '+');
+    }
+    if ((job.kind === 'officer' || job.kind === 'ruraldoc') && !asked && !L.flags.lockEndAsked && L.year >= (L.flags.lockUntil || 0)) {
+      L.flags.lockEndAsked = true;
+      if (job.kind === 'officer') {
+        // 转业：多数由国家安置到党政机关、事业单位，少数自主择业（每月有退役金，另找事做）
+        const r = await ask({
+          id: 'demob', kicker: '重大抉择', title: '服役期满，转业还是留队', meta: meta(L),
+          text: ['你当了 ' + (L.year - job.startYear + 1) + ' 年兵，到了走或留的时候。'],
+          options: [{ id: 'place', label: '转业，由国家安置', hint: '到党政机关或事业单位去，仍是有编制的' }, { id: 'free', label: '自主择业', hint: '每月有退役金，自己再找点事做' }],
+          w: { place: 0.7, free: 0.3 }
+        });
+        const last = job.salary;
+        if (r === 'place') { W.givePublicJob(L, 'civil'); L.job.salary = Math.round(last * 0.95); L.job.tag = '转业安置'; L.st.h += 3; log(L, ctx, '你转业到了地方，进了机关。', '+'); }
+        else {
+          const t = W.TRACK('freelance');
+          L.job = { title: t.jobs[0], jobs: t.jobs, salary: Math.round(last * 0.8), base: 0, sector: 'flex', stab: 0.5, level: 0, startYear: L.year, tag: '自主择业', major: L.edu.major, track: 'freelance' };
+          log(L, ctx, '你选了自主择业。每月有一笔退役金，日子自己安排。', '+');
+        }
+        return;
+      }
+      const r = await ask({
+        id: 'ruralStay', kicker: '重大抉择', title: '六年满了，留在乡镇还是出去', meta: meta(L),
+        text: ['定向服务的六年满了。乡镇卫生院想留你，县医院、市医院也要人。'],
+        options: [{ id: 'stay', label: '留在乡镇卫生院', hint: '有编制，守着熟人' }, { id: 'move', label: '去县医院或市医院', hint: '收入高一些，要重新熬资历' }],
+        w: { stay: 0.5, move: 0.5 }
+      });
+      job.kind = undefined;
+      if (r === 'stay') { job.tag = '乡镇卫生院'; L.st.s += 3; log(L, ctx, '你留在了乡镇卫生院。', '+'); }
+      else {
+        job.jobs = ['住院医师', '主治医师', '副主任医师', '主任医师']; job.title = '住院医师'; job.level = 0; job.salary = Math.round(job.salary * 1.3); job.stab = 0.85;
+        L.cityTier = L.cityTier === '三四线' ? '二线' : L.cityTier; L.city = W.cityOfTier(L, L.cityTier, L.cand.prov.name); L.workProv = W.CITY_PROV[L.city] || L.workProv;
+        log(L, ctx, '你进了' + L.city + '的医院，从住院医师重新熬起。', '+');
+      }
+      return;
+    }
+
+    // 跑单是过渡：第二年起每年有三成半的机会找到一份正式工作，薪水不如从前
+    const odd = job.jobs === W.ODD_JOBS;
+    if ((job.jobs === W.GIG_JOBS || odd) && L.year - job.startYear >= 1 && W.chance(L, 0.35)) {
+      const jobs = L.edu.major && L.edu.major.jobs ? L.edu.major.jobs : ['专员', '主管', '经理'];
+      job.jobs = jobs; job.title = jobs[0]; job.sector = 'corporate'; job.stab = 0.6; job.level = 0;
+      // 行当跟着头衔换（出差、受伤、风口都按它算）：头衔的阶梯能对上哪个行当就是哪个，对不上的看专业
+      const byMajor = { cs: 'tech', ee: 'rd', sci: 'rd', bio: 'rd', auto: 'mfg', econ: 'finance', biz: 'sales', lang: 'media' };
+      const t = W.TRACKS.find(x => (x.jobs || []).join('/') === jobs.join('/')) || W.TRACK(byMajor[(L.edu.major && L.edu.major.id) || '']);
+      job.track = t ? t.id : '';
+      job.salary = Math.round(W.provSmiMonthly(L) * 12 * 0.95); job.startYear = L.year;
+      L.st.h += 4;
+      log(L, ctx, (odd ? '打了一年多零工' : '跑了一年多单子') + '以后，你找到了一份正式工作：' + jobs[0] + '。薪水不如从前，但日子稳定了。', '+');
+    }
+
+    // 生意：每年按真实的关闭率抽一次
+    if (job.biz) {
+      const age = L.year + 1 - job.biz.start;
+      if (W.chance(L, W.closeRate(L, age))) {
+        L.flags.bizClosed = L.year;
+        const canRetry = L.money.savings >= 30000;
+        const r = await ctx.ask({
+          id: 'bizFail', kicker: '重大抉择', title: '生意做不下去了', meta: meta(L),
+          text: ['撑了 ' + age + ' 年，账上的钱撑不住了。' + (age <= 3 ? '大多数生意都倒在头三年。' : ''), '你有存款 ' + W.wan(L.money.savings) + '。'],
+          options: [
+            { id: 'work', label: '找一份工作', hint: '回去上班' },
+            { id: 'again', label: '再来一次', hint: '换个项目重新开始，要再投五万', disabled: !canRetry },
+            { id: 'free', label: '干点自由的', hint: '自由职业，收入不稳定' }
+          ]
+        });
+        job.biz = null;
+        if (r === 'again') { W.startBusiness(L, ctx, 'full'); log(L, ctx, '你不甘心，又注册了一家公司。'); }
+        else if (r === 'free') { const t = W.TRACK('freelance'); job.jobs = t.jobs; job.title = t.jobs[0]; job.track = 'freelance'; job.stab = 0.4; job.salary = Math.round(W.provSmiMonthly(L) * 12 * 0.8); job.startYear = L.year; }
+        else { L.job = null; await W.startCareer(L, ctx); }
+        return;
+      }
+    }
+
+    // 高校教职：六年后的「非升即走」考核
+    if (job.tenure && !job.tenured && L.year + 1 - job.startYear >= 6) {
+      const p = clamp(0.45 + ({ top2: 0.15, '985': 0.15, '211': 0.08 }[L.edu.tier] || 0) + (L.st.k - 70) / 200, 0.2, 0.8);
+      if (W.chance(L, p)) {
+        job.tenured = true; job.stab = 0.95; job.level = 1; job.title = '副教授'; job.salary = Math.round(job.salary * 1.2);
+        log(L, ctx, '你通过了「非升即走」的考核，评上了副教授。', '+'); L.st.h += 10;
+      } else {
+        const r = await ctx.ask({
+          id: 'tenureFail', kicker: '重大抉择', title: '考核没过，学校不再续聘', meta: meta(L),
+          text: ['六年了，论文和项目还差一点。学校给你一学期的时间找下家。', '你今年 ' + W.ageNow(L) + ' 岁。'],
+          options: [
+            { id: 'rd', label: '去企业做研发', hint: '薪水更高，不用再写本子' },
+            { id: 'faculty2', label: '去别的学校再试一次', hint: '平台低一些，再走一轮考核' },
+            { id: 'postdoc', label: '再做一期博士后', hint: '缓一缓，攒成果' }
+          ]
+        });
+        job.tenure = false;
+        if (r === 'rd') {
+          const t = W.TRACK('rd');
+          job.jobs = t.jobs; job.title = t.jobs[0]; job.track = 'rd'; job.sector = 'corporate'; job.stab = 0.7; job.salary = Math.round(job.salary * 1.3); job.startYear = L.year;
+          L.cityTier = '一线'; L.city = W.cityOfTier(L, '一线', L.cand.prov.name); L.workProv = W.CITY_PROV[L.city] || L.workProv;
+        } else if (r === 'faculty2') {
+          job.tenure = true; job.tenured = false; job.startYear = L.year; job.salary = Math.round(job.salary * 0.9); job.level = 0; job.title = job.jobs[0];
+        } else {
+          job.jobs = W.TRACK('postdoc').jobs; job.title = '博士后'; job.track = 'postdoc'; job.tempYears = 2; job.startYear = L.year; job.salary = Math.round(job.salary * 0.9);
+        }
+      }
+      return;
+    }
+
+    // 博士后出站
+    if (job.tempYears && !job.tenure && L.year + 1 - job.startYear >= job.tempYears) {
+      const r = await ctx.ask({
+        id: 'postdocEnd', kicker: '重大抉择', title: '博士后出站了', meta: meta(L),
+        text: ['两年到了。全国高校一年新增的教学科研岗位只有三万多个，一年的博士毕业生有十一万。'],
+        options: [
+          { id: 'faculty', label: '应聘高校教职', hint: '能不能留下看运气和成果' },
+          { id: 'rd', label: '去企业研发', hint: '薪水更高' },
+          { id: 'research', label: '去科研院所', hint: '稳定' }
+        ]
+      });
+      job.tempYears = 0;
+      if (r === 'faculty' && L.age <= 38 && W.chance(L, 0.5)) {
+        job.tenure = true; job.tenured = false; job.jobs = W.TRACK('faculty').jobs; job.title = job.jobs[0]; job.track = 'faculty'; job.startYear = L.year;
+        log(L, ctx, '你应聘上了一所高校的教职，又开始一轮「非升即走」。', '+');
+      } else if (r === 'faculty') {
+        log(L, ctx, '教职没应聘上，你去了企业研发。', '-');
+        const t = W.TRACK('rd'); job.jobs = t.jobs; job.title = t.jobs[0]; job.track = 'rd'; job.sector = 'corporate'; job.stab = 0.7; job.salary = Math.round(job.salary * 1.3); job.startYear = L.year;
+      } else if (r === 'rd') {
+        const t = W.TRACK('rd'); job.jobs = t.jobs; job.title = t.jobs[0]; job.track = 'rd'; job.sector = 'corporate'; job.stab = 0.7; job.salary = Math.round(job.salary * 1.3); job.startYear = L.year;
+      } else {
+        const t = W.TRACK('research'); job.jobs = t.jobs; job.title = t.jobs[0]; job.track = 'research'; job.stab = 0.85; job.startYear = L.year;
+      }
+      return;
+    }
+
+    // 创业：有了一些积蓄以后，总有人动过这个念头（1984 年「公司热」以前，个人做生意还没有成气候）
+    if (!asked && !locked && !L.flags.startupAsked && L.year >= 1984 && L.age >= 24 && L.age <= 45 && !job.biz && !job.tenure && job.sector !== 'public' && L.money.savings >= 50000 && W.chance(L, 0.03 * (W.startupEraMult ? W.startupEraMult(L) : 1))) {
+      L.flags.startupAsked = true;
+      const r = await ask({
+        id: 'startup', kicker: '重大抉择', title: '要不要做点自己的生意', meta: meta(L),
+        text: [
+          '有人找你一起做点事。你手里有 ' + W.wan(L.money.savings) + '。',
+          '生意不好做：原国家工商总局追踪的企业里，头三年的当期死亡率是 1.6%、6.3%、9.0%，五年下来大约三成关了门。'
+        ],
+        options: [
+          { id: 'quit', label: '辞职创业', hint: '先投五万；做得大的不到百分之几，但做大了就不一样' },
+          { id: 'side', label: '先做个副业', hint: '不辞职，投两万，每年多一成多的收入' },
+          { id: 'no', label: '不折腾', hint: '把手头的事做好' }
+        ]
+      });
+      if (r === 'quit') { W.startBusiness(L, ctx, 'full'); log(L, ctx, '你辞了职，注册了公司。'); }
+      else if (r === 'side') { L.flags.side = true; const bc = Math.min(L.money.savings, 20000); L.money.savings -= bc; W.ledgerAdd(L, 'biz', bc); log(L, ctx, '你下班以后开始做副业。'); }
+      else log(L, ctx, '你想了想，还是算了。');
+      return;
+    }
+
+    // 转行
+    if (!asked && !L.flags.switchAsked && L.age >= 28 && L.age <= 45 && !job.biz && !job.tenure && (job.sector === 'corporate' || job.sector === 'soe') && !job.gap && W.chance(L, 0.03)) {
+      L.flags.switchAsked = true;
+      const all = W.eligibleTracks(L).filter(t => t.id !== job.track);
+      const alt = [];
+      // 有的年头能换的行当只有一两样，有几个挑几个
+      while (alt.length < Math.min(2, all.length)) { const t = W.pick(L, all.filter(x => alt.indexOf(x) < 0)); alt.push(t); }
+      if (alt.length) {
+      const r = await ask({
+        id: 'switch', kicker: '抉择', title: '想不想换个行当', meta: meta(L),
+        text: ['有个朋友说，' + alt[0].name + '那行缺人。' + (alt[1] ? '另一个朋友在做' + alt[1].name + '。' : '')],
+        options: alt.map((t, i) => ({ id: 't' + i, label: '转去做' + t.name, hint: (W.trackMatch(L, t) >= 1 ? '和你学的对口' : '和你学的不对口，起薪会低一些') + ' · 稳定性 ' + (t.stab >= 0.8 ? '高' : t.stab >= 0.6 ? '中' : '低') })).concat([{ id: 'no', label: '不换', hint: '继续做现在的事' }])
+      });
+      if (r !== 'no') {
+        const t = alt[Number(r.slice(1))];
+        job.jobs = t.jobs; job.title = t.jobs[0]; job.track = t.id; job.sector = t.sector; job.stab = t.stab; job.level = 0; job.startYear = L.year;
+        job.salary = Math.round(job.salary * (W.trackMatch(L, t) >= 1 ? 1.05 : 0.9));
+        L.flags.jobChanges = (L.flags.jobChanges || 0) + 1;
+        log(L, ctx, '你换了行当，开始做' + t.jobs[0] + '。', '+'); L.st.h += 3;
+      } else log(L, ctx, '你觉得现在这行还能做下去。');
+      return;
+      }
+    }
+
+    if (job.sector !== 'flex' && job.level < 2 && L.year > job.startYear && W.chance(L, (L.focus === 'work' ? 0.2 : 0.1) * clamp(L.st.k / 70, 0.6, 1.4) * (job.sector === 'corporate' ? 1 : 1.3) * (L.flags.ptDone ? 1.5 : 1) * (job.fast ? 1.5 : 1))) {
+      job.level++; job.title = job.jobs[job.level]; job.salary = Math.round(job.salary * 1.15);
+      log(L, ctx, ['你升了一级，现在是', '你被提成了', '你又往上走了一步，成了'][(L.flags.promo || 0) % 3] + job.title + '。', '+');
+      L.flags.promo = (L.flags.promo || 0) + 1;
+    }
+
+    // 35 岁前，在职的人也可能动考编的念头（公务员考试 1994 年才有；2012 年以前没有朋友圈）
+    if (!asked && !locked && !L.flags.civilMidAsked && L.year >= 1994 && L.age <= 34 && (job.sector === 'corporate' || job.sector === 'soe') && !job.gap && W.chance(L, 0.045)) {
+      L.flags.civilMidAsked = true;
+      const r = await ask({
+        id: 'civilMid', kicker: '重大抉择', title: '又有人考上编制了', meta: meta(L),
+        text: [
+          (L.year >= 2012 ? '朋友圈里，有人晒出了体制内的录用通知。' : '单位里有人辞了职，考进了机关。') + '你今年 ' + W.ageNow(L) + ' 岁，再过几年就过了 ' + W.civilAgeLimit(L) + ' 岁的报名线。',
+          '辞职备考的话，这一年的收入就没了。'
+        ],
+        options: [
+          { id: 'quit', label: '辞职备考', hint: '最多考两年；都没考上就得重新找工作' },
+          { id: 'stay', label: '不折腾了', hint: '把手头的事做好' }
+        ]
+      });
+      if (r === 'quit') {
+        L.phase = 'civil'; L.flags.civilAttempts = 1; L.flags.civilFromWork = true; L.flags.teacherExam = false; L.flags.grass = false;
+        L.job = null;
+        log(L, ctx, '你辞了职，报了班，开始全职备考。');
+        return;
+      }
+      log(L, ctx, '你想了想，没有动。');
+    }
+
+    if (!asked && !locked && !L.flags.jobChange && L.age <= 35 && job.sector === 'corporate' && !job.gap && W.chance(L, (nz(W.quitRate(L.cfg.prob, L.age), 0.22) * 0.5 + (L.focus === 'learn' ? 0.06 : 0)) * (job.sector === 'soe' ? 0.5 : 1))) {
+      L.flags.jobChange = true;
+      const up = 0.15 + L.rng() * 0.25;
+      const r = await ask({
+        id: 'jobchange', kicker: '重大抉择', title: '一个跳槽的机会', meta: meta(L),
+        text: ['别的公司开出了高 ' + Math.round(up * 100) + '% 的薪水。', '现在的公司你待了 ' + Math.max(1, L.year - job.startYear + 1) + ' 年。'],
+        options: [{ id: 'go', label: '跳', hint: '收入↑ 稳定性↓' }, { id: 'stay', label: '留下', hint: '继续累积资历' }]
+      });
+      if (r === 'go') {
+        job.salary = Math.round(job.salary * (1 + up)); job.stab = Math.max(0.3, job.stab - 0.15);
+        job.level = 0; job.title = job.jobs[0]; job.startYear = L.year; L.flags.jobChanges = (L.flags.jobChanges || 0) + 1;
+        log(L, ctx, '你换了工作，薪水涨了。', '+'); L.st.h += 4;
+      } else log(L, ctx, '你想了想，还是留下了。');
+    }
+
+    if (!asked && !L.flags.ptMaster && !L.flags.ptDone && L.year >= 2003 && L.age >= 25 && L.age <= 32 && job.sector !== 'flex' && W.chance(L, 0.05)) {
+      const r = await ask({
+        id: 'parttimeMaster', kicker: '重大抉择', title: '要不要读个在职研究生', meta: meta(L),
+        text: ['周末上课，读三年，学费加来回的路费大约六万。', '单位里评职称、往上升的时候，学历有时用得上。'],
+        options: [{ id: 'yes', label: '读', hint: '花钱花时间；以后升职的机会多一些' }, { id: 'no', label: '不读', hint: '把周末留给自己' }]
+      });
+      if (r === 'yes') { L.flags.ptMaster = { until: L.year + 3 }; log(L, ctx, '你报了名。周末开始泡在教室里。'); }
+    }
+
+    if (!asked && job && !job.gap && await W.extraDecisions(L, ask, ctx)) return;
+    const mh = W.marriageHazard(L.cfg.prob, L.age, L.cand.gender);
+    const loveP = mh != null ? Math.min(0.5, mh * 2.2) : 0.16 * (0.6 + L.st.s / 100);
+    if (!L.family.partner && !L.flags.noLove && L.age >= 23 && L.age <= 40 && W.chance(L, loveP)) {
+      W.makePartner(L);
+      L.st.h += 6; L.st.s += 3;
+      log(L, ctx, '你恋爱了。', '+');
+    }
+
+    // 刚在一起的这一年不谈婚论嫁；双方到了法定年龄、对方毕了业才谈
+    if (!asked && L.family.partner && !L.family.married && L.year > L.family.since && (!W.spouseReady || W.spouseReady(L)) && !(L.flags.marryLater && L.year - L.flags.marryLater < 3) && W.chance(L, 0.45)) {
+      const p = L.family.partner;
+      const r = await ask({
+        id: 'marriage', kicker: '重大抉择', title: '谈起结婚', meta: meta(L),
+        text: ['你和' + p + (L.year - L.family.since > 0 ? '在一起快 ' + (L.year - L.family.since + 1) + ' 年了。' : '在一起几个月了。') + p + '提起了结婚的事。', L.family.spouse ? W.spouseLine(L) + '你们' + (L.family.spouse.kind === 'same' ? '是同学历。' : '学历' + (L.family.spouse.kind === 'husbandHigher' ? '丈夫高出一层。' : '妻子高出一层。')) : '', L.year >= 2010 ? '你所在的省份，平均初婚年龄大约是 ' + cfg.life.firstMarriageAge.toFixed(1) + ' 岁。' : ''].filter(Boolean),
+        options: [
+          { id: 'yes', label: '结婚', hint: '人际关系↑ 幸福↑ 往后的开销按一个家算' },
+          { id: 'later', label: '再等等', hint: '不急' },
+          { id: 'no', label: '分手', hint: '做回朋友' }
+        ]
+      });
+      if (r === 'yes') {
+        // 彩礼、嫁妆按这个省的行情，农村高两成；酒席按城市；两家的钱合在一起花，自己掏七成
+        const kk = W.eraLevel ? W.eraLevel(L).inc : 1, bride = W.bridePrice(L), banquet = (W.ASSUME.brideBanquet || {})[L.cityTier] || 70000;
+        const need = Math.round((L.cand.gender === 'm' ? bride + banquet : bride * 0.5 + banquet * 0.5) * 0.7 * kk);
+        const cost = Math.min(L.money.savings, need);
+        L.money.savings -= cost; W.ledgerAdd(L, 'wedding', cost);
+        L.family.married = true; L.family.marriedYear = L.year; L.st.h += 10 + (L.family.spouse && L.family.spouse.kind === 'same' ? 1 : 0); L.st.s += 8;
+        log(L, ctx, '你们结了婚。' + (cost >= 20000 * kk ? (L.cand.gender === 'm' ? '彩礼 ' + W.wan(bride * kk) + '，' : '嫁妆 ' + W.wan(bride * 0.5 * kk) + '，') + '酒席 ' + W.wan(banquet * kk) + '，两家一起凑的。' : '领了证，简单办了一桌。'), '+');
+      } else if (r === 'no') { L.family.partner = null; L.family.spouse = null; L.st.h -= 10; L.st.s -= 4; log(L, ctx, '你们分开了。', '-'); }
+      else {
+        L.flags.marryLater = L.year;
+        L.flags.marryLaterCount = (L.flags.marryLaterCount || 0) + 1;
+        if (L.flags.marryLaterCount >= 3) { L.family.partner = null; L.family.spouse = null; L.st.h -= 6; L.flags.marryLaterCount = 0; log(L, ctx, '拖着拖着，你们就散了。', '-'); }
+        else log(L, ctx, '你们说再等等。');
+      }
+    }
+
+    const n = L.family.childBorn.length;
+    const childWaited = L.flags.childWait && L.year - L.flags.childWait < 2;
+    const askChild = !asked && L.family.married && !L.flags.childNo && L.age <= 39 && L.year - L.family.marriedYear >= 1 && !childWaited &&
+      (n === 0 || (n === 1 && L.year - L.family.childBorn[0] >= 3 && L.age <= 37 && W.chance(L, 0.45 * W.child2Factor(L))));
+    if (askChild) {
+      const r = await ask({
+        id: n ? 'child2' : 'child', kicker: '重大抉择', title: n ? '要不要再要一个' : '要不要孩子', meta: meta(L),
+        text: [n ? '大的已经 ' + (L.year - L.family.childBorn[0]) + ' 岁了。' : '两个人的日子，过得也还行。', '把一个孩子养到 17 岁，平均要花 ' + W.wan(nz(cfg.life.childTo17, A.childCostPerYear * 18)) + '。'],
+        options: n
+          ? [{ id: 'yes', label: '要', hint: '热闹，也更紧' }, { id: 'no', label: '不要了', hint: '把精力放在一个孩子身上' }]
+          : [{ id: 'yes', label: '要孩子', hint: '幸福↑ 人际↑ 每年多一笔开销' }, { id: 'later', label: '再过两年', hint: '不急' }, { id: 'no', label: '不要', hint: '两个人过' }]
+      });
+      if (r === 'yes') { L.flags.newborn = L.year + 1; L.family.childBorn.push(L.year + 1); L.st.h += 4; }
+      else if (r === 'later') L.flags.childWait = L.year;
+      else L.flags.childNo = true;
+    }
+
+    // 福利分房（1998 年停止实物分配）：在国营单位、机关、银行干了几年的人，由单位分房，后来房改时按成本价买下
+    if (!asked && !L.money.house && L.year >= 1980 && L.year <= 1997 && L.age >= 25 && (job.sector === 'soe' || job.sector === 'public' || job.track === 'finance') && L.year - job.startYear >= 3 && W.chance(L, 0.3)) {
+      L.money.house = { base: 0, value: 0, balance: 0, rate: 0, pay: 0, paid: 0, year: L.year, allocated: true };
+      L.st.h += 10;
+      log(L, ctx, '单位分给你一套房子。', '+');
+    }
+
+    const houseWaited = L.flags.houseWait && L.year - L.flags.houseWait < 5;
+    // 买房：从「首次置业平均年龄」往前五年开始问，让买下房子的年龄和真实的平均年龄对得上。商品房是 1990 年代才有的事
+    const houseFrom = Math.max(26, Math.round(nz(cfg.prob.firstHomeAge, 31) - 5));
+    if (!asked && L.year >= 1992 && !L.flags.divorceRecent && !L.money.house && !L.flags.houseNo && (L.flags.houseAsks || 0) < (L.family.childBorn.some(by => L.year - by >= 2 && L.year - by <= 11) ? 3 : 2) && L.age >= houseFrom && L.age <= 50 && (L.family.married || L.age >= houseFrom + 2) && !houseWaited && W.chance(L, 0.38)) {
+      L.flags.houseAsks = (L.flags.houseAsks || 0) + 1;
+      // 孩子到了上学的年纪，带学区的房子要贵两成（2021 年多校划片、教师轮岗以后溢价小了）
+      const schoolAge = L.family.childBorn.some(by => L.year - by >= 2 && L.year - by <= 11), schoolPremium = schoolAge && L.year >= 2010 ? (L.year <= 2021 ? 0.2 : 0.05) : 0;
+      const tier = L.cityTier, price = Math.round(nz(cfg.life.priceByTier[tier], A.city[tier].price) * 89 * (1 + schoolPremium));
+      // 那一年实际的房价（按 2026 年物价）：1995 年只有今天的四成，2020 年比今天还略高（W.eraLevel）
+      const cost = Math.round(price * (W.eraLevel ? W.eraLevel(L).house : 1)), down = Math.round(cost * Math.max(0.2, cfg.life.down));
+      // 家里能帮多少：两家里条件好的那一方出手
+      const famQ = L.family.married && L.family.spouse ? Math.max(L.cand.q, L.family.spouse.q) : L.cand.q;
+      const help = Math.round(down * [0, 0.1, 0.35, 0.65, 1][famQ - 1]);
+      // 公积金：账户里的钱可以拿出来付首付；缴过公积金的人，一部分贷款能用利率低的公积金贷款（额度各市不同）
+      const HF = W.ASSUME.fund, cpi = W.eraLevel ? (W.eraLevel(L).cpi || 1) : 1, fundBal = L.fund ? L.fund.balance : 0;
+      const need = Math.max(0, down - help), useFund = Math.min(fundBal, need), fromSavings = need - useFund, loan = cost - down;
+      const gjjLoan = L.flags.fundEver ? Math.min(loan, Math.round((HF.loanCap[tier] || HF.loanCap['二线']) * cpi)) : 0, gjjRate = Math.max(0.015, cfg.life.lpr - HF.rateGap);
+      const pay = gjjLoan > 0 ? W.mortgagePayment(gjjLoan, gjjRate, 30) + W.mortgagePayment(loan - gjjLoan, cfg.life.lpr, 30) : W.mortgagePayment(loan, cfg.life.lpr, 30);
+      const ok = L.money.savings >= fromSavings * 0.95;
+      const r = await ask({
+        id: 'house', kicker: '重大抉择', title: '要买自己的房子吗', meta: meta(L),
+        text: [
+          tier + '的房子，89 平米大约 ' + (W.thenNow ? W.thenNow(L, cost) : W.wan(cost) + ' 元') + (schoolPremium >= 0.2 ? '。孩子要上学，带学区的贵两成' : '') + '。',
+          '首付 ' + W.wan(down) + '，家里能帮 ' + W.wan(help) + '，' + (useFund > 0 ? '公积金里能拿出 ' + W.wan(useFund) + '，' : '') + '你自己要出 ' + W.wan(fromSavings) + '。你现在有存款 ' + W.wan(L.money.savings) + '。',
+          '剩下的 ' + W.wan(loan) + ' 贷 30 年' + (gjjLoan > 0 ? '，其中 ' + W.wan(gjjLoan) + '用公积金贷款，利率低一些' : '') + '，月供约 ' + Math.round(pay) + ' 元。'
+        ],
+        options: [
+          { id: 'buy', label: '付首付，办房贷', hint: '幸福↑ 每个月多一笔月供', disabled: !ok },
+          { id: 'no', label: '先不买', hint: '继续租房，保住存款' }
+        ]
+      });
+      if (r === 'buy') {
+        { const dc = Math.min(L.money.savings, fromSavings); L.money.savings -= dc; W.ledgerAdd(L, 'houseDown', dc + useFund); W.ledgerAdd(L, 'fundUsed', useFund); W.ledgerAdd(L, 'gift', help); }
+        if (useFund > 0 && L.fund) L.fund.balance -= useFund;
+        L.money.house = { base: price, value: cost, balance: loan, rate: gjjLoan > 0 ? (gjjLoan * gjjRate + (loan - gjjLoan) * cfg.life.lpr) / loan : cfg.life.lpr, gjj: gjjLoan, pay, paid: 0, year: L.year };
+        // 2021 年以后的期房：有的延期交付，有的停了工（2022 年的「停贷潮」）。两年以后见分晓（career.js 的 W.lifeEvents）
+        if (L.year >= 2021 && W.chance(L, 0.3)) L.flags.presale = { year: L.year, bust: W.chance(L, 0.3) };
+        L.st.h += 12; log(L, ctx, '你在' + L.city + '买了房。', '+');
+      } else {
+        L.flags.houseWait = L.year;
+        if (L.age >= 45) L.flags.houseNo = true;
+        log(L, ctx, ok ? '你想了想，决定先不买。' : '首付还差一截，先不买了。');
+      }
+    }
+
+    // 私家车进入家庭是 1990 年代末以后的事
+    if (!asked && !L.flags.carAsked && L.year >= 1998 && L.age >= 27 && L.age <= 48 && L.money.savings >= 80000 && job.sector !== 'flex' && W.chance(L, 0.12)) {
+      L.flags.carAsked = true;
+      const price = Math.round((((L.cityTier === '一线' || L.cityTier === '新一线') ? 150000 : 100000) + (L.flags.license ? 0 : 5000)) * (W.eraLevel ? W.eraLevel(L).inc : 1));
+      const carNote = L.cfg.prob.car && L.cfg.prob.car.per100HouseholdsUrban ? '现在城镇居民每百户大约有 ' + L.cfg.prob.car.per100HouseholdsUrban + ' 辆家用汽车。' : '';
+      const r = await ask({
+        id: 'car', kicker: '抉择', title: '想买辆车', meta: meta(L),
+        text: ['落地大约 ' + (W.thenNow ? W.thenNow(L, price) : W.wan(price) + ' 元') + (L.flags.license ? '' : '，里面含考驾照的五千（你还没有驾照）') + '，以后每年养车还要一万多。', '你现在有存款 ' + W.wan(L.money.savings) + '。', carNote],
+        options: [{ id: 'buy', label: L.flags.license ? '买' : '考个驾照，买', hint: '幸福↑ 每年多一笔养车的钱' }, { id: 'no', label: '先不买', hint: '地铁和打车也够用' }]
+      });
+      if (r === 'buy') { const pc = Math.min(L.money.savings, price); L.money.savings -= pc; W.ledgerAdd(L, 'carBuy', pc); L.flags.car = true; L.flags.license = true; L.st.h += 8; log(L, ctx, '你提了一辆车，周末开始往郊外跑。', '+'); }
+    }
+
+    // 被裁的年概率：以同年龄段的调查失业率为基准（失业的人里大约六成是被动离开的），没有数据时用原来的估计；
+    // 过去的年份里，国企在下岗潮那几年、企业在金融危机和疫情那几年更容易被裁（era.js 的年代乘数）
+    const eraMult = W.layoffEraMult ? W.layoffEraMult(L, job.sector) : 1, eraCut = eraMult > 1;
+    if (((job.sector === 'corporate' && L.age >= 32 && L.age <= 56) || (job.sector === 'soe' && eraCut && L.age <= 52)) && !(L.flags.laid && L.year - L.flags.laid < 6)) {
+      const ur = W.unempRate(L.cfg.prob, L.age);
+      const hz = (ur != null ? ur * 0.6 : A.layoff.find(x => L.age <= x[0])[1]) * (2 - job.stab) * eraMult * (job.sector === 'soe' && !eraCut ? 0.2 : 1);
+      const soeCut = job.sector === 'soe', old = L.year < 2013;
+      if (W.chance(L, hz)) {
+        L.flags.laid = L.year;
+        // 经济补偿（2008 年《劳动合同法》起的企业职工）：每满一年补一个月工资，最多 12 年；月工资超过当地平均工资 3 倍的按 3 倍算。
+        // 九十年代国企的下岗没有这个（买断工龄是另一回事）
+        const sv = W.severance(L, job, soeCut), sev = sv.amount, sevMonths = sv.months;
+        if (sev > 0) { L.money.savings += sev; if (L.ledger) L.ledger.gain += sev; }
+        // 失业保险金：企业职工缴过失业保险的，空窗期间能领；机关里的不算
+        L.flags.doleOk = job.sector !== 'public';
+        // 备考是在下一年进行的，所以要按下一年是否还没过线来判断
+        const limit = W.civilAgeLimit(L), canCivil = L.age + 1 <= limit;
+        const r = await ask({
+          id: 'layoff', kicker: '重大抉择', title: soeCut ? '厂里减员增效，你下岗了' : (job.track === 'edutrain' && L.year >= 2021 ? '「双减」来了，校区关了' : '公司调整，你的岗位没了'), meta: meta(L),
+          text: [soeCut ? '厂门口贴出了名单，你的名字在上面。' : (sev > 0 ? '公司按工龄赔了 ' + sevMonths + ' 个月的工资，一共 ' + W.wan(sev) + '。到账那天，你在楼下坐了很久。' : '赔偿金到账那天，你在楼下坐了很久。'), '你有存款 ' + W.wan(L.money.savings) + '。' + (W.dole && W.dole(L) > 0 ? '往后几个月能领失业保险金。' : '')],
+          options: [
+            { id: 'find', label: soeCut && old ? '自谋出路' : '找下家', hint: L.age >= 40 ? '过了 40 岁，空窗会更久，薪资也会降' : '可能空窗几个月，薪资会降一点' },
+            ...(L.year >= 1993 ? [{ id: 'civil', label: '去考编', hint: canCivil ? '备考一年，机会不大' : limit + ' 岁以后就不能报考了', disabled: !canCivil }] : []),
+            { id: 'flex', label: '自己干点小生意', hint: '收入不稳定，时间自由' },
+            { id: 'gig', label: old ? '先打零工过渡' : '先送外卖、开网约车过渡', hint: old ? '蹬三轮、摆地摊、给人看摊，干一天有一天的钱' : '门槛低，干一天有一天的钱' },
+            { id: 'rest', label: '先歇一年', hint: '存款撑一年' }
+          ]
+        });
+        // 补偿金这件事留在纪事里（卡片上的字不进纪事）
+        if (sev > 0) log(L, ctx, '公司按工龄赔了 ' + sevMonths + ' 个月的工资，一共 ' + W.wan(sev) + ' 元。', '+');
+        if (r === 'find') {
+          job.gap = 1; L.flags.gapFind = true; L.flags.gapSalary = (L.age >= 40 ? 0.82 : 0.9);
+          log(L, ctx, '你开始投简历。' + (W.dole && W.dole(L) > 0 ? '办了失业登记，往后几个月每月能领失业保险金。' : ''), '-', null, 3); L.st.h -= 4;
+        } else if (r === 'civil' && canCivil) {
+          L.phase = 'civil'; L.flags.civilAttempts = 1; L.flags.civilFromWork = true; L.flags.teacherExam = false; L.job = null;
+          log(L, ctx, '你决定去考编。');
+        } else if (r === 'flex') {
+          W.startBusiness(L, ctx, 'full');
+          log(L, ctx, '你拿出积蓄，盘了个小门面，开始自己干。');
+        } else if (r === 'gig') {
+          const gigs = old ? W.ODD_JOBS : W.GIG_JOBS;
+          job.sector = 'flex'; job.stab = 0.3; job.jobs = gigs; job.title = gigs[0]; job.level = 0; job.track = old ? 'odd' : 'gig';
+          job.salary = Math.round(W.provSmiMonthly(L) * 12 * 0.8); job.startYear = L.year;
+          L.st.h -= 6; log(L, ctx, old ? '你蹬起了三轮，给人看摊、搬货，干一天有一天的钱。' : '你在平台上注册了账号，开始跑单。', '-');
+        } else { L.phase = 'gap'; L.flags.afterRest = true; log(L, ctx, '你决定先歇一年。' + (W.dole && W.dole(L) > 0 ? '办了失业登记，往后几个月每月能领失业保险金。' : '')); }
+        return;
+      }
+    }
+
+    const alive = [];
+    if (!L.flags.lostFather) alive.push('父亲');
+    if (!L.flags.lostMother) alive.push('母亲');
+    if (!asked && !L.flags.parentIll && alive.length && L.age >= 44 && L.age <= 56 && W.chance(L, 0.22)) {
+      L.flags.parentIll = L.year;
+      const who = W.pick(L, alive);
+      const r = await ask({
+        id: 'parents', kicker: '重大抉择', title: who + '住院了', meta: meta(L),
+        text: [who + '在老家的医院住了下来。医生说，要看后续的治疗。', '你有存款 ' + W.wan(L.money.savings) + '。'],
+        options: [
+          { id: 'full', label: '全力治疗', hint: '花一笔大的钱' },
+          { id: 'money', label: '寄钱回去', hint: '出钱，人继续在外面' },
+          { id: 'home', label: '回老家照顾一段时间', hint: '工作受影响' }
+        ]
+      });
+      if (r === 'full') { const fc = Math.min(L.money.savings, 80000 * (W.eraLevel ? W.eraLevel(L).inc : 1)); L.money.savings -= fc; W.ledgerAdd(L, 'parents', fc); L.st.s += 6; L.st.h -= 6; log(L, ctx, '你把能用的办法都用上了。', '-'); }
+      else if (r === 'money') { const fc = Math.min(L.money.savings, 30000 * (W.eraLevel ? W.eraLevel(L).inc : 1)); L.money.savings -= fc; W.ledgerAdd(L, 'parents', fc); L.st.s += 2; L.st.h -= 3; log(L, ctx, '钱寄回去了，人没能回去。'); }
+      else { job.gap = 1; L.st.s += 8; L.st.h -= 4; L.st.he -= 2; log(L, ctx, '你请了长假回老家。', '-'); }
+    }
+    // 父母过了八十岁、走不动了：在家照顾、请护工，还是送养老院（一生问一回；以后每年都有照护的花销或收入的损失，见 W.careCost）
+    const pa = [];
+    if (!L.flags.lostFather && L.age + 28 >= W.ASSUME.elderCare.fromAge) pa.push('父亲');
+    if (!L.flags.lostMother && L.age + 26 >= W.ASSUME.elderCare.fromAge) pa.push('母亲');
+    if (!asked && !L.flags.careAsked && pa.length) {
+      L.flags.careAsked = true;
+      const who = pa.join('和'), E = W.ASSUME.elderCare;
+      const r = await ask({
+        id: 'care', kicker: '重大抉择', title: who + '走不动了', meta: meta(L),
+        text: [who + '过了八十岁，吃饭、上厕所都要人帮。' + (L.cand.only ? '你是独生子女，这件事没人分担。' : '你和兄弟姐妹商量着来。'), '你有存款 ' + W.wan(L.money.savings) + '。'],
+        options: [
+          { id: 'home', label: '留在身边自己照顾', hint: '工作受影响，收入打八折' },
+          { id: 'nurse', label: '请个护工', hint: '一年三四万' + (L.cand.only ? '' : '，和兄弟姐妹分摊') },
+          { id: 'home-inst', label: '送养老院', hint: '一年六万上下，心里不好受' }
+        ],
+        w: { home: 0.35, nurse: 0.4, 'home-inst': 0.25 }
+      });
+      L.flags.care = r; L.st.h -= 5;
+      log(L, ctx, r === 'home' ? '你把' + who + '接到了身边，两头跑。' : r === 'nurse' ? '你请了个住家护工，隔天回去看一趟。' : '你把' + who + '送进了养老院，周末去陪半天。', '-');
+      return;
+    }
+
+    // 婚姻危机出现的频率：让「危机 × 离婚占比」约等于真实的年离婚概率（离婚登记 ÷ 已婚夫妻数）
+    const DV = L.cfg.prob.divorce || {};
+    const dYears = DV.registrations ? Object.keys(DV.registrations).filter(y => DV.registrations[y]).sort() : [];
+    const divorceHazard = (dYears.length && DV.marriedCouples) ? DV.registrations[dYears[dYears.length - 1]] / DV.marriedCouples : null;
+    const crisisP = divorceHazard != null ? divorceHazard / 0.3 : 0.03;
+    if (!asked && L.family.married && L.age >= 28 && L.age <= 50 && W.chance(L, crisisP * ((L.st.h < 60 || L.focus === 'work') ? 1.6 : 1) * W.divorceRiskMult(L))) {
+      const r = await ask({
+        id: 'marriageCrisis', kicker: '重大抉择', title: '家里吵得厉害', meta: meta(L),
+        text: ['为钱、为孩子、为一些说不清的旧账，你们已经冷战了一个月。'],
+        options: [
+          { id: 'fix', label: '多花时间陪家人', hint: '往后两年把重心放回家里' },
+          { id: 'stay', label: '就这样过', hint: '谁也不先开口' },
+          { id: 'divorce', label: '离婚', hint: '财产分一半，一个人过' }
+        ]
+      });
+      if (r === 'fix') { L.flags.familyUntil = L.year + 2; L.st.s += 6; L.st.h += 3; log(L, ctx, '你推掉了几个饭局，周末开始在家做饭。', '+'); }
+      else if (r === 'divorce') {
+        let sold = '';
+        // 单位分的房子还是单位的，离婚时不存在卖房分钱
+        if (L.money.house && !(L.money.house.allocated && !L.money.house.bought)) {
+          sold = '房子卖了，还完贷款的钱一人一半。';
+          { const eq = Math.max(0, (W.houseValue ? W.houseValue(L) : L.money.house.value) - L.money.house.balance), half = Math.round(eq / 2);
+          L.money.savings += half; if (L.ledger) W.ledgerAdd(L, 'loss', Math.max(0, eq - half)); W.houseSold(L, half); }
+          L.money.house = null; L.flags.houseNo = true;
+        }
+        // 孩子八成跟母亲：不带孩子的一方每月给抚养费（收入的两成），到最小的孩子 18 岁；带孩子的收到对方给的
+        const minors = L.family.childBorn.filter(by => L.year - by < 18);
+        if (minors.length) {
+          const withMother = W.chance(L, W.ASSUME.childSupport.motherCustody), withMe = (L.cand.gender === 'f') === withMother;
+          L.flags.support = { n: minors.length, until: Math.max.apply(null, minors) + 18, pay: !withMe };
+          log(L, ctx, withMe ? '孩子跟着你，对方每月给抚养费。' : '孩子跟了对方，你每月给抚养费。', '');
+        }
+        L.family.married = false; L.family.partner = null; L.family.spouse = null; L.flags.divorced = L.year; L.flags.divorceRecent = L.year;
+        { const sv = L.money.savings; L.money.savings = Math.round(sv * 0.7); W.ledgerAdd(L, 'loss', sv - L.money.savings); }
+        // 婚后缴的公积金是两个人的
+        if (L.fund && L.fund.balance > 0) L.fund.balance = Math.round(L.fund.balance / 2);
+        L.st.h -= 12; L.st.s -= 8;
+        log(L, ctx, '你们把婚离了。' + (sold || '存款一人一半。'), '-');
+      } else { L.st.h -= 5; L.st.s -= 4; log(L, ctx, '谁也没先开口。日子还是这样过。', '-'); }
+    }
+
+    if (!asked && !L.flags.healthScare && L.age >= 40 && L.st.he < 62 && W.chance(L, 0.3)) {
+      L.flags.healthScare = L.year;
+      const r = await ask({
+        id: 'health', kicker: '重大抉择', title: '体检报告上有几个箭头', meta: meta(L),
+        text: ['医生建议进一步检查。'],
+        options: [
+          { id: 'treat', label: '认真检查、治疗', hint: '花一笔钱，把身体当回事' },
+          { id: 'wait', label: '先观察观察', hint: '忙过这阵再说' }
+        ]
+      });
+      if (r === 'treat') {
+        { const hc = Math.min(L.money.savings, 15000 * (W.eraLevel ? W.eraLevel(L).inc : 1)); L.money.savings -= hc; W.ledgerAdd(L, 'medical', hc); } L.st.he += 8; L.st.h += 2;
+        // 抽了烟的约三成把烟停了，喝了酒的约五成把酒停了（模型设定）
+        const qs = !!L.flags.smoke && W.chance(L, 0.3), qd = !!L.flags.drink && W.chance(L, 0.5);
+        if (qs) { L.flags.quitSmoke = L.year; L.flags.smoke = 0; }
+        if (qd) { L.flags.quitDrink = L.year; L.flags.drink = 0; }
+        log(L, ctx, qs && qd ? '你把烟酒都停了，按时去复查。' : qs ? '你把烟戒了，按时去复查。' : qd ? '你把酒戒了，按时去复查。' : '你按时去复查，把医生叮嘱的都记了下来。', '+');
+      }
+      else { L.st.he -= 10; L.st.h -= 3; log(L, ctx, '报告被你塞进了抽屉。', '-'); }
+    }
+
+    // 弹性退休 2025 年才实施：在那以前到退休年龄的人不问。按主循环里记下的年龄问（临近退休换了工作性质的人，照原来的年龄退）。
+    // 提前 3 年的人要在「还差 4 岁到退休年龄」的那一格末尾停下来才正好早 3 年，所以提前一年问
+    const base = L.retireBase != null ? L.retireBase : W.retireAgeFor(L);
+    if (!L.flags.elasticAsked && L.year + 3 >= 2025 && L.age >= base - 4) {
+      L.flags.elasticAsked = true;
+      const r = await ctx.ask({
+        id: 'elastic', kicker: '重大抉择', title: '离退休年龄不远了', meta: meta(L),
+        text: ['按规定，你可以弹性提前退休，最多 3 年，但不能低于原来的法定退休年龄；也可以和单位商量多干几年。'],
+        options: [
+          { id: 'on', label: '到点就退', hint: '按新的法定年龄退休' },
+          { id: 'early', label: '弹性提前 3 年', hint: '养老金会少一些' },
+          { id: 'late', label: '多干 3 年', hint: '多缴多得，养老金多一些' }
+        ]
+      });
+      const orig = L.cand.gender === 'm' ? 60 : base === cfg.ret.retire.fWhite ? 55 : 50;
+      // 提前的年数不能多过：规定的最多 3 年、延迟退休新加的那些年、还没走完的格子（在某一格的末尾选提前，最早也只能在这一格走完以后退，也就是从下一岁起算）
+      if (r === 'early') L.elastic = -Math.min(nz(cfg.ret.elasticEarlier, 3), Math.max(0, base - orig), Math.max(0, base - L.age - 1));
+      else if (r === 'late') L.elastic = Math.min(nz(cfg.ret.elasticLater, 3), 3);
+      else L.elastic = 0;
+      log(L, ctx, r === 'early' ? '你申请了弹性提前退休。' : r === 'late' ? '你和单位说好，把退休时间延后三年。' : '你打算到点就退。');
+    }
+  };
+
+  // ---------- 工作上的几样事：考证、外派、远程办公、体制内的去留、买保险、超龄进不了工地 ----------
+  // ask 是 workDecisions 里的那个（这一年问过就不再问）；返回 true 说明这一年问了卡片
+  const CERTS = {
+    bar: { name: '法律职业资格证书', pass: 0.14, gain: 1.25, why: '法考的通过率一成多。有了它才能做律师、当法官和检察官。' },
+    cpa: { name: '注册会计师', pass: 0.2, gain: 1.2, why: '专业阶段六科，一年过几科就算顺利。会计师事务所和财务岗位认它。' },
+    build: { name: '一级建造师', pass: 0.1, gain: 1.15, why: '通过率一成上下。工地上当项目负责人要有它。' },
+    soft: { name: '软考（中级）', pass: 0.27, gain: 1.08, why: '软件设计师这些，评职称、落户有些地方用得上。' },
+    teach: { name: '教师资格证', pass: 0.4, gain: 1.0, why: '笔试加面试，通过率四成上下。有了它才能考教师编。' }
+  };
+  // 这个人该考哪个证：看学的和干的
+  W.CERT_FOR = function (L) {
+    const m = L.edu.major && L.edu.major.id, t = L.job && L.job.track;
+    if (m === 'law' || t === 'law') return CERTS.bar;
+    if (m === 'econ' || m === 'biz' || t === 'finance') return CERTS.cpa;
+    if (m === 'civil' || t === 'build') return CERTS.build;
+    if (m === 'cs' || m === 'ee' || t === 'tech' || t === 'rd') return CERTS.soft;
+    if (L.edu.level === 'bachelor' && m && m !== 'teach') return CERTS.teach;
+    return null;
+  };
+  W.extraDecisions = async function (L, ask, ctx) {
+    const job = L.job, F = L.flags, y = L.year;
+    if (!job || job.gap || job.biz) return false;
+    // 超龄进不了工地：2021 年起多地清退 60 岁以上男性、50 岁以上女性农民工
+    const heavy = ['build', 'mfg', 'skilled', 'worker', 'plant'].indexOf(job.track) >= 0;
+    if (y >= 2021 && heavy && L.edu.level === 'highschool' && L.age >= (L.cand.gender === 'm' ? 60 : 50) && !F.tooOld) {
+      F.tooOld = true;
+      job.jobs = ['保安', '保洁', '零工']; job.title = L.cand.gender === 'm' ? '保安' : '保洁'; job.track = 'odd'; job.sector = 'flex'; job.stab = 0.5; job.level = 0; job.startYear = y;
+      job.salary = Math.round(job.salary * 0.55);
+      log(L, ctx, '工地上开始清退超龄的农民工。你年纪到了，回不了工地，找了个' + job.title + '的活。', '-');
+    }
+    // 考证
+    const cert = W.CERT_FOR(L);
+    if (cert && !F.certAsked && L.age >= 23 && L.age <= 38 && job.sector !== 'public' && W.chance(L, 0.05)) {
+      F.certAsked = true;
+      const r = await ask({
+        id: 'cert', kicker: '抉择', title: '要不要考个' + cert.name, meta: meta(L),
+        text: [cert.why, '备考要花上大半年。'],
+        options: [{ id: 'yes', label: '考', hint: '知识↑ 健康↓ 花两千块' }, { id: 'no', label: '先不考', hint: '把手头的事做好' }],
+        w: { yes: 0.4, no: 0.6 }
+      });
+      if (r === 'yes') {
+        L.st.k += 3; L.st.he -= 1; { const cc = Math.min(L.money.savings, 2000 * (W.eraLevel ? W.eraLevel(L).inc : 1)); L.money.savings -= cc; W.ledgerAdd(L, 'study', cc); }
+        if (W.chance(L, cert.pass)) { F.cert = cert.name; job.salary = Math.round(job.salary * cert.gain); log(L, ctx, cert.name + '考过了。' + (cert.gain > 1 ? '跳槽、加薪都有了底气。' : ''), '+'); L.st.h += 4; }
+        else log(L, ctx, cert.name + '没考过。', '-');
+      }
+      return true;
+    }
+    // 外派：「一带一路」上的工程和工厂，一去两三年，补贴是工资的一倍多
+    if (y >= 2013 && !F.expatAsked && L.age >= 25 && L.age <= 45 && (job.sector === 'soe' || job.sector === 'corporate') && ['build', 'mfg', 'rd', 'tech'].indexOf(job.track) >= 0 && W.chance(L, 0.02)) {
+      F.expatAsked = true;
+      const r = await ask({
+        id: 'expat', kicker: '重大抉择', title: '公司要派人去海外的项目', meta: meta(L),
+        text: ['海外的工程、工厂缺人，一去两三年，补贴是工资的一倍多。', '家里的事只能靠另一半。'],
+        options: [{ id: 'go', label: '去', hint: '收入 ×1.6 · 幸福↓ 人际↓' }, { id: 'no', label: '不去', hint: '守着家里' }],
+        w: { go: 0.3, no: 0.7 }
+      });
+      if (r === 'go') { F.expat = { from: y, until: y + 3 }; L.st.h -= 3; L.st.s -= 3; log(L, ctx, '你被派去了海外的项目。', '+'); }
+      else log(L, ctx, '你想了想，没有报名。');
+      return true;
+    }
+    // 远程办公（2020 年起）
+    if (y >= 2020 && !F.remoteAsked && L.age <= 45 && ['tech', 'rd', 'media', 'selfmedia', 'freelance'].indexOf(job.track) >= 0 && W.chance(L, 0.06)) {
+      F.remoteAsked = true;
+      const r = await ask({
+        id: 'remote', kicker: '抉择', title: '公司允许远程办公了', meta: meta(L),
+        text: ['疫情以后，公司说一周有几天可以在家办公。'],
+        options: [{ id: 'yes', label: '多数时间在家办公', hint: '幸福↑ 人际↓' }, { id: 'no', label: '照常去公司', hint: '见着同事踏实' }],
+        w: { yes: 0.45, no: 0.55 }
+      });
+      if (r === 'yes') { F.remote = true; log(L, ctx, '你把书桌收拾出来，多数时间在家办公了。', '+'); }
+      else log(L, ctx, '你还是天天去公司。');
+      return true;
+    }
+    if (job.sector === 'public' && !job.tenure) {
+      // 体制内的辞职下海（1992 年、2015 年前后各有一阵）和遴选
+      if (y >= 1992 && y <= 2015 && !F.govLeaveAsked && L.age <= 40 && W.chance(L, 0.01)) {
+        F.govLeaveAsked = true;
+        const r = await ask({
+          id: 'leaveGov', kicker: '重大抉择', title: y < 2000 ? '有人辞了公职去南方' : '有人辞了公职「下海」', meta: meta(L),
+          text: [y < 2000 ? '报纸上说南边的机关干部辞职「下海」，一两年就开了上公司。' : '朋友圈里，辞了公职去企业、自己做生意的人越来越多了。', '机关里的日子一眼看得到头。'],
+          options: [{ id: 'go', label: '辞职下海', hint: '收入看运气，没了编制' }, { id: 'stay', label: '留在机关', hint: '稳当' }],
+          w: { go: 0.15, stay: 0.85 }
+        });
+        if (r === 'go') { W.startBusiness(L, ctx, 'full'); L.flags.govLeft = y; log(L, ctx, '你辞了公职，下了海。', '+'); }
+        else log(L, ctx, '你想了想，还是留在了机关。');
+        return true;
+      }
+      if (y >= 2012 && !F.selectAsked && y - job.startYear >= 3 && job.level < 2 && L.age <= 35 && W.chance(L, 0.03)) {
+        F.selectAsked = true;
+        const r = await ask({
+          id: 'select', kicker: '重大抉择', title: '上级机关公开遴选', meta: meta(L),
+          text: ['省里、中央的机关面向基层公开遴选，考上了就上调。'],
+          options: [{ id: 'yes', label: '报名', hint: '考上的不到两成' }, { id: 'no', label: '不报', hint: '留在现在的岗位' }],
+          w: { yes: 0.3, no: 0.7 }
+        });
+        if (r === 'yes') {
+          if (W.chance(L, 0.2)) { job.level++; job.title = job.jobs[job.level]; job.salary = Math.round(job.salary * 1.25); L.st.h += 6; log(L, ctx, '遴选考上了，你调到了上级机关。', '+'); }
+          else log(L, ctx, '遴选没考上。', '-');
+        } else log(L, ctx, '你没有报名。');
+        return true;
+      }
+    }
+    // 商业保险：重疾险加百万医疗险，一年六千上下
+    if (!F.insureAsked && L.age >= 26 && L.age <= 45 && L.money.savings >= 30000 * (W.eraLevel ? W.eraLevel(L).inc : 1) && W.chance(L, 0.04)) {
+      F.insureAsked = true;
+      const r = await ask({
+        id: 'insure', kicker: '抉择', title: '有人向你推荐保险', meta: meta(L),
+        text: ['重疾险加百万医疗险，一年六千多，缴二十年；真得了大病，重疾险一次赔三十万，住院的医疗费扣掉一万以后都能报。'],
+        options: [{ id: 'yes', label: '买', hint: '每年多一笔保费，大病时有底气' }, { id: 'no', label: '先不买', hint: '以后再说' }],
+        w: { yes: 0.35, no: 0.65 }
+      });
+      if (r === 'yes') { F.insure = y; log(L, ctx, '你给自己配了一份重疾险和百万医疗险。', '+'); }
+      else log(L, ctx, '你想了想，没有买。');
+      return true;
+    }
+    return false;
+  };
+})(window.D750);

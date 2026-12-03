@@ -1,0 +1,45 @@
+{
+  "setup": {
+    "title": "花钱与行动 · 存款 0 元",
+    "buttons": [
+      {
+        "id": "quitSmoke",
+        "disabled": false,
+        "cls": "spend-btn danger",
+        "color": "rgb(163, 49, 43)"
+      },
+      {
+        "id": "quitDrink",
+        "disabled": false,
+        "cls": "spend-btn danger",
+        "color": "rgb(163, 49, 43)"
+      }
+    ],
+    "contrast": 5.901839862698075,
+    "overflow": false
+  },
+  "outcomes": {
+    "success": {
+      "smoke": 0,
+      "quitSmoke": 2026,
+      "disabled": true,
+      "text": "你把烟和打火机收起来，决定戒烟。头几天，你总想摸口袋，脾气也急了起来。 / 熬过开头那段难受，你终于没有再买烟。"
+    },
+    "relapse": {
+      "smoke": 2,
+      "quitSmoke": 2026,
+      "disabled": true,
+      "text": "你把烟和打火机收起来，决定戒烟。最难熬的是饭后和开会前，你坐立不安，总想着再来一根。 / 烟戒了一阵子，老同事又来递烟，你说「就这一根」。"
+    },
+    "failed": {
+      "smoke": 2,
+      "quitSmoke": 2026,
+      "disabled": true,
+      "text": "你把烟和打火机收起来，决定戒烟。最难熬的是饭后和开会前，你坐立不安，总想着再来一根。 / 试了几次，你还是戒不掉。家人劝你去戒烟门诊，你一直没去。"
+    },
+    "drink": {
+      "drink": 2,
+      "text": "你把家里的酒收走，决定戒酒。应酬时你把酒推回去，回家却烦躁得在屋里来回走。 / 酒停了几个月，家里吵过一架，你当晚又开了瓶酒。"
+    }
+  }
+}

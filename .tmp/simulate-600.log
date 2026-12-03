@@ -1,0 +1,23 @@
+数据年份 2026 · 生源地 29 · 全国考生 12900000 · 毕业生 12700000
+用到的假设： smiMonthly、hazard、chronic、elderCare、childCost、bridePrice、dole、onlyChild、fund、social
+
+完成 600 段，用时 4.1 s · 成功 600 · 出错 0 · 数值异常 0
+月养老金           p10 3406  p50 6279  p90 13288
+养老金替代率         p10 19%  p50 51%  p90 80%
+缴费年限           p10 29  p50 36  p90 41
+净资产            p10 46万  p50 347万  p90 848万
+起薪(年)          p10 2.8万  p50 5.0万  p90 12.8万
+收入峰值(年)        p10 13.8万  p50 23.6万  p90 49.3万
+工作年数           p10 34  p50 37  p90 42
+平均幸福           p10 63  p50 71  p90 77
+退休时健康          p10 8  p50 48  p90 68
+
+录取到最多的学校： 齐齐哈尔工程学院 1.0% · 广州商学院 1.0% · 沈阳农业大学 0.8% · 省内的一所公安院校 0.8% · 省内的一所医学院（免费医学生） 0.8% · 大连艺术学院 0.8% · 高职专科 0.8% · 安徽三联学院 0.7% · 北师香港浸会大学 0.7% · 上海中医药大学 0.7% · 聊城大学 0.7% · 武汉体育学院 0.7%
+学历： 本科 53.0% · 专科 37.8% · 硕士 7.8% · 博士 1.3%
+最后的工作类型： corporate 72.7% · flex 13.3% · public 9.3% · soe 4.7%
+退休年龄： 58 45.5% · 63 39.7% · 60 4.3% · 61 4.0% · 66 2.8% · 55 2.0% · 56 0.8% · 57 0.7%
+弹性退休： 0 85.2% · 3 6.3% · -3 6.3% · -2 1.3% · -1 0.8%
+抉择出现率： path 1.08 · priority 1.08 · strategy 1.08 · early 0.70 · major 1.05 · admit 1.08 · club 0.94 · love 0.39 · party 0.18 · minor 1.00 · exchange 1.00 · graduate 0.97 · jobCluster 2.42 · jobIndustry 1.91 · jobRole 1.91 · careerStart 1.49 · volunteer 0.37 · pause 4.22 · marriage 1.29 · expat 0.12 · internalMove 0.99 · overtime 0.92 · parttimeMaster 0.34 · switch 0.37 · emergencyFund 0.83 · child 0.95 · jobchange 0.55 · parentingSplit 0.66 · legalDispute 0.25 · house 1.53 · layoff 0.44 · schoolChoice 0.62 · marriageCrisis 0.41 · gamble 0.64 · workVisible 0.27 · remote 0.15 · kidPath 0.04 · parents 0.82 · patent 0.28 · care 0.75 · parentsNear 0.46 · elastic 0.99 · retireWork 1.00 · retireMove 1.00 · lab 0.37 · jobMiss 1.10 · lottery 0.64 · car 0.49 · companyRestructure 0.20 · partnerMove 0.15 · lend 0.25 · chronicPlan 0.76 · health 0.72 · legacy 0.17 · smoke 0.37 · industryOffer 0.15 · civilMid 0.41 · relocate 0.61 · partnerBiz 0.14 · gambleMore 0.08 · drink 1.00 · gambleQuit 0.02 · disasterMove 0.15 · army 0.28 · drinkMore 0.12 · drinkQuit 0.03 · bizFail 0.11 · insure 0.28 · startup 0.28 · prepayMortgage 0.47 · returnHome 0.14 · familyBusiness 0.07 · careSpouse 0.21 · buyHukou 0.09 · policyShift 0.02 · viral 0.26 · child2 0.22 · megaProject 0.21 · jointTraining 0.10 · civilAgain 0.06 · third 0.02 · parttime 0.22 · communityLead 0.13 · bankcard 0.09 · transfer 0.08 · dui 0.06 · team 0.09 · sbld 0.09 · masterGrad 0.08 · invest 0.23 · newVenture 0.11 · cross 0.08 · second 0.05 · gongfei 0.06 · cert 0.17 · mental 0.07 · degreeRequired 0.07 · demob 0.01 · immigrate 0.09 · grassEnd 0.03 · prenup 0.03 · gambleBroke 0.00 · pyramid 0.05 · smokeQuit 0.04 · researchTransfer 0.03 · firstJob 0.01 · tenureFail 0.00 · ruralStay 0.01 · select 0.01 · adopt 0.00 · postdocEnd 0.01
+生源地抽选： 河南 实际9.7%/应得11.5% · 广东 实际7.8%/应得9.3% · 山东 实际7.5%/应得8.7% · 湖南 实际7.0%/应得5.8% · 安徽 实际6.0%/应得5.5% · 江苏 实际5.5%/应得4.4%
+已有一分一段表的生源地： 29 / 29
+每段人生的抉择卡片： 34 ～ 84 张 · 同一条纪事最多出现 6 次：「你叫了代驾，在后座上睡着了。」

@@ -1,0 +1,1136 @@
+{
+ "schema": "education/admission_probabilities",
+ "verifiedOn": "2026-11-25",
+ "undergradRate": {
+  "year": 2026,
+  "national": 0.403,
+  "nationalByYear": {
+   "2025": 0.367,
+   "2026": 0.403
+  },
+  "nationalEstimated": true,
+  "byProvince": [
+   {
+    "province": "北京",
+    "rate": 0.7239,
+    "year": 2026,
+    "estimated": true,
+    "applicants": 71090,
+    "admitted": 51454,
+    "basis": "统考人数"
+   },
+   {
+    "province": "天津",
+    "rate": 0.6229,
+    "year": 2026,
+    "estimated": true,
+    "applicants": 82000,
+    "admitted": 51080,
+    "basis": "统考人数(8.2万余)"
+   },
+   {
+    "province": "河北",
+    "rate": 0.4326,
+    "year": 2026,
+    "estimated": true,
+    "applicants": 609800,
+    "admitted": 263826,
+    "basis": "统考人数"
+   },
+   {
+    "province": "山西",
+    "rate": 0.6083,
+    "year": 2026,
+    "estimated": true,
+    "applicants": 262326,
+    "admitted": 159562,
+    "basis": "统考人数"
+   },
+   {
+    "province": "内蒙古",
+    "rate": 0.5692,
+    "year": 2026,
+    "estimated": true,
+    "applicants": 154000,
+    "admitted": 87653,
+    "basis": "统考人数"
+   },
+   {
+    "province": "辽宁",
+    "rate": 0.5815,
+    "year": 2026,
+    "estimated": true,
+    "applicants": 199366,
+    "admitted": 115937,
+    "basis": "统考人数"
+   },
+   {
+    "province": "吉林",
+    "rate": 0.7048,
+    "year": 2026,
+    "estimated": true,
+    "applicants": 110868,
+    "admitted": 78140,
+    "basis": "统考人数"
+   },
+   {
+    "province": "黑龙江",
+    "rate": 0.5876,
+    "year": 2026,
+    "estimated": true,
+    "applicants": 167000,
+    "admitted": 98133,
+    "basis": "统考人数"
+   },
+   {
+    "province": "上海",
+    "rate": 0.6508,
+    "year": 2026,
+    "estimated": true,
+    "applicants": 66700,
+    "admitted": 43409,
+    "basis": "统考人数(约6.67万)"
+   },
+   {
+    "province": "江苏",
+    "rate": 0.4481,
+    "year": 2026,
+    "estimated": true,
+    "applicants": 521000,
+    "admitted": 233457,
+    "basis": "报名人数"
+   },
+   {
+    "province": "浙江",
+    "rate": 0.4466,
+    "year": 2026,
+    "estimated": true,
+    "applicants": 312000,
+    "admitted": 139337,
+    "basis": "统考人数"
+   },
+   {
+    "province": "安徽",
+    "rate": 0.4766,
+    "year": 2026,
+    "estimated": true,
+    "applicants": 451000,
+    "admitted": 214837,
+    "basis": "统考人数"
+   },
+   {
+    "province": "福建",
+    "rate": 0.5445,
+    "year": 2026,
+    "estimated": true,
+    "applicants": 267900,
+    "admitted": 145930,
+    "basis": "统考人数"
+   },
+   {
+    "province": "江西",
+    "rate": 0.4468,
+    "year": 2026,
+    "estimated": true,
+    "applicants": 474900,
+    "admitted": 212182,
+    "basis": "统考人数"
+   },
+   {
+    "province": "山东",
+    "rate": 0.3996,
+    "year": 2026,
+    "estimated": true,
+    "applicants": 720000,
+    "admitted": 287723,
+    "basis": "夏季高考统考人数"
+   },
+   {
+    "province": "河南",
+    "rate": 0.4338,
+    "year": 2026,
+    "estimated": true,
+    "applicants": 881500,
+    "admitted": 382392,
+    "basis": "统考人数"
+   },
+   {
+    "province": "湖北",
+    "rate": 0.3363,
+    "year": 2026,
+    "estimated": true,
+    "applicants": 522900,
+    "admitted": 175823,
+    "basis": "报名人数"
+   },
+   {
+    "province": "湖南",
+    "rate": 0.5053,
+    "year": 2026,
+    "estimated": true,
+    "applicants": 469600,
+    "admitted": 237271,
+    "basis": "统考人数"
+   },
+   {
+    "province": "广东",
+    "rate": 0.4085,
+    "year": 2026,
+    "estimated": true,
+    "applicants": 780000,
+    "admitted": 318595,
+    "basis": "夏季高考报名人数"
+   },
+   {
+    "province": "广西",
+    "rate": 0.5337,
+    "year": 2026,
+    "estimated": true,
+    "applicants": 371000,
+    "admitted": 197994,
+    "basis": "统考人数"
+   },
+   {
+    "province": "海南",
+    "rate": 0.4624,
+    "year": 2026,
+    "estimated": true,
+    "applicants": 78000,
+    "admitted": 36069,
+    "basis": "报名人数(7.8万余)"
+   },
+   {
+    "province": "重庆",
+    "rate": 0.5552,
+    "year": 2026,
+    "estimated": true,
+    "applicants": 209000,
+    "admitted": 116029,
+    "basis": "统考人数"
+   },
+   {
+    "province": "四川",
+    "rate": 0.4588,
+    "year": 2026,
+    "estimated": true,
+    "applicants": 535000,
+    "admitted": 245435,
+    "basis": "统考人数"
+   },
+   {
+    "province": "贵州",
+    "rate": 0.5385,
+    "year": 2026,
+    "estimated": true,
+    "applicants": 299000,
+    "admitted": 161003,
+    "basis": "统考人数"
+   },
+   {
+    "province": "云南",
+    "rate": 0.3726,
+    "year": 2026,
+    "estimated": true,
+    "applicants": 377900,
+    "admitted": 140802,
+    "basis": "报名人数"
+   },
+   {
+    "province": "西藏",
+    "rate": null,
+    "year": 2026,
+    "estimated": true,
+    "applicants": null,
+    "admitted": null,
+    "basis": "未找到"
+   },
+   {
+    "province": "陕西",
+    "rate": 0.522,
+    "year": 2026,
+    "estimated": true,
+    "applicants": 290000,
+    "admitted": 151359,
+    "basis": "统考人数(29万余)"
+   },
+   {
+    "province": "甘肃",
+    "rate": 0.5603,
+    "year": 2026,
+    "estimated": true,
+    "applicants": 190000,
+    "admitted": 106456,
+    "basis": "高考100给出的高考人数(报名人数为21.87万)"
+   },
+   {
+    "province": "青海",
+    "rate": 0.4707,
+    "year": 2026,
+    "estimated": true,
+    "applicants": 47300,
+    "admitted": 22264,
+    "basis": "统考人数"
+   },
+   {
+    "province": "宁夏",
+    "rate": 0.5606,
+    "year": 2026,
+    "estimated": true,
+    "applicants": 64000,
+    "admitted": 35881,
+    "basis": "统考人数(6.4万余人)"
+   },
+   {
+    "province": "新疆",
+    "rate": null,
+    "year": 2026,
+    "estimated": true,
+    "applicants": 230000,
+    "admitted": null,
+    "basis": "仅有报名人数23万，未找到本科录取人数"
+   }
+  ],
+  "note": "全国：2026年报名1290万人（教育部，2026-06-03），本科录取约520万人为高考100等媒体汇总的各省本科招生计划数之和（媒体口径，非教育部公布），520万/1290万=0.403；2025年报名1335万人（教育部），普通本科招生489.97万人（媒体转引教育部），0.367。分省：rate=本科录取人数(普通类本科招生计划数)÷分母，分母优先用统考人数(实际参考人数)，缺统考人数时用报名人数，见basis字段；报名人数含职教高考/单招，口径不一致，故全部标 estimated。来源为高考100（媒体）2026-09-03整理表。媒体口径差异提示：星球数据派按夏季高考实际参考人数计算，河南为0.3346、广东0.4052、北京0.7737、吉林0.7713、江苏0.7297；高考100自报吉林0.793、内蒙古0.7454（分母更小）。使用时请按本表 basis 自行决定是否调整。"
+ },
+ "c985": {
+  "year": 2026,
+  "national": 0.015,
+  "nationalEstimated": true,
+  "byProvince": [
+   {
+    "province": "北京",
+    "rate": 0.0464,
+    "estimated": true,
+    "source": "星球数据派(搜狐)"
+   },
+   {
+    "province": "天津",
+    "rate": null,
+    "estimated": true
+   },
+   {
+    "province": "河北",
+    "rate": null,
+    "estimated": true
+   },
+   {
+    "province": "山西",
+    "rate": null,
+    "estimated": true
+   },
+   {
+    "province": "内蒙古",
+    "rate": null,
+    "estimated": true
+   },
+   {
+    "province": "辽宁",
+    "rate": null,
+    "estimated": true
+   },
+   {
+    "province": "吉林",
+    "rate": 0.0436,
+    "estimated": true,
+    "source": "星球数据派(搜狐)"
+   },
+   {
+    "province": "黑龙江",
+    "rate": null,
+    "estimated": true
+   },
+   {
+    "province": "上海",
+    "rate": 0.045,
+    "estimated": true,
+    "source": "星球数据派(搜狐)"
+   },
+   {
+    "province": "江苏",
+    "rate": 0.0195,
+    "estimated": true,
+    "source": "星球数据派(搜狐)"
+   },
+   {
+    "province": "浙江",
+    "rate": null,
+    "estimated": true
+   },
+   {
+    "province": "安徽",
+    "rate": null,
+    "estimated": true
+   },
+   {
+    "province": "福建",
+    "rate": null,
+    "estimated": true
+   },
+   {
+    "province": "江西",
+    "rate": null,
+    "estimated": true
+   },
+   {
+    "province": "山东",
+    "rate": 0.0192,
+    "estimated": true,
+    "source": "择校通教育(网易号，录取1.4万人)"
+   },
+   {
+    "province": "河南",
+    "rate": 0.0133,
+    "estimated": true,
+    "source": "星球数据派(搜狐)；择校通教育口径为0.0117(录取1.17万人)"
+   },
+   {
+    "province": "湖北",
+    "rate": null,
+    "estimated": true
+   },
+   {
+    "province": "湖南",
+    "rate": 0.0213,
+    "estimated": true,
+    "source": "星球数据派(搜狐)"
+   },
+   {
+    "province": "广东",
+    "rate": 0.0169,
+    "estimated": true,
+    "source": "择校通教育(网易号，录取1.23万人)"
+   },
+   {
+    "province": "广西",
+    "rate": null,
+    "estimated": true
+   },
+   {
+    "province": "海南",
+    "rate": null,
+    "estimated": true
+   },
+   {
+    "province": "重庆",
+    "rate": null,
+    "estimated": true
+   },
+   {
+    "province": "四川",
+    "rate": null,
+    "estimated": true
+   },
+   {
+    "province": "贵州",
+    "rate": null,
+    "estimated": true
+   },
+   {
+    "province": "云南",
+    "rate": null,
+    "estimated": true
+   },
+   {
+    "province": "西藏",
+    "rate": null,
+    "estimated": true
+   },
+   {
+    "province": "陕西",
+    "rate": null,
+    "estimated": true
+   },
+   {
+    "province": "甘肃",
+    "rate": null,
+    "estimated": true
+   },
+   {
+    "province": "青海",
+    "rate": null,
+    "estimated": true
+   },
+   {
+    "province": "宁夏",
+    "rate": null,
+    "estimated": true
+   },
+   {
+    "province": "新疆",
+    "rate": null,
+    "estimated": true
+   }
+  ],
+  "note": "全国：高考100称2026年985高校录取约19.4万人，19.4万/1290万=0.015（媒体估算，分母为高考报名人数）；搜狐自媒体口径为1.6%以内。分省为媒体按招生计划÷实际参考人数估算，仅能提取到部分省份（表格为图片，无法抓取全文），其余null=未找到可读数值。两媒体口径略有出入，见source字段。"
+ },
+ "c211": {
+  "year": 2026,
+  "national": 0.05,
+  "nationalEstimated": true,
+  "byProvince": [
+   {
+    "province": "北京",
+    "rate": 0.1097,
+    "estimated": true,
+    "source": "神州榜探社(头条)"
+   },
+   {
+    "province": "天津",
+    "rate": null,
+    "estimated": true
+   },
+   {
+    "province": "河北",
+    "rate": null,
+    "estimated": true
+   },
+   {
+    "province": "山西",
+    "rate": null,
+    "estimated": true
+   },
+   {
+    "province": "内蒙古",
+    "rate": null,
+    "estimated": true
+   },
+   {
+    "province": "辽宁",
+    "rate": null,
+    "estimated": true
+   },
+   {
+    "province": "吉林",
+    "rate": 0.137,
+    "estimated": true,
+    "source": "星球数据派(搜狐)/神州榜探社(头条)"
+   },
+   {
+    "province": "黑龙江",
+    "rate": null,
+    "estimated": true
+   },
+   {
+    "province": "上海",
+    "rate": 0.1049,
+    "estimated": true,
+    "source": "神州榜探社(头条)"
+   },
+   {
+    "province": "江苏",
+    "rate": null,
+    "estimated": true
+   },
+   {
+    "province": "浙江",
+    "rate": 0.0874,
+    "estimated": true,
+    "source": "神州榜探社(头条)"
+   },
+   {
+    "province": "安徽",
+    "rate": 0.0306,
+    "estimated": true,
+    "source": "星球数据派(搜狐)/神州榜探社(头条)"
+   },
+   {
+    "province": "福建",
+    "rate": null,
+    "estimated": true
+   },
+   {
+    "province": "江西",
+    "rate": null,
+    "estimated": true
+   },
+   {
+    "province": "山东",
+    "rate": null,
+    "estimated": true
+   },
+   {
+    "province": "河南",
+    "rate": 0.0249,
+    "estimated": true,
+    "source": "择校通教育(网易号，录取2.2万人)；星球数据派称<0.04"
+   },
+   {
+    "province": "湖北",
+    "rate": 0.0598,
+    "estimated": true,
+    "source": "择校通教育(网易号，录取2.32万人)"
+   },
+   {
+    "province": "湖南",
+    "rate": 0.0487,
+    "estimated": true,
+    "source": "择校通教育(网易号，录取2.29万人)"
+   },
+   {
+    "province": "广东",
+    "rate": null,
+    "estimated": true
+   },
+   {
+    "province": "广西",
+    "rate": null,
+    "estimated": true
+   },
+   {
+    "province": "海南",
+    "rate": null,
+    "estimated": true
+   },
+   {
+    "province": "重庆",
+    "rate": null,
+    "estimated": true
+   },
+   {
+    "province": "四川",
+    "rate": null,
+    "estimated": true
+   },
+   {
+    "province": "贵州",
+    "rate": null,
+    "estimated": true
+   },
+   {
+    "province": "云南",
+    "rate": null,
+    "estimated": true
+   },
+   {
+    "province": "西藏",
+    "rate": 0.11,
+    "estimated": true,
+    "source": "神州榜探社(头条)；择校通教育口径为0.078"
+   },
+   {
+    "province": "陕西",
+    "rate": 0.0914,
+    "estimated": true,
+    "source": "星球数据派(搜狐)/神州榜探社(头条)"
+   },
+   {
+    "province": "甘肃",
+    "rate": null,
+    "estimated": true
+   },
+   {
+    "province": "青海",
+    "rate": null,
+    "estimated": true
+   },
+   {
+    "province": "宁夏",
+    "rate": null,
+    "estimated": true
+   },
+   {
+    "province": "新疆",
+    "rate": null,
+    "estimated": true
+   }
+  ],
+  "note": "211含985。全国：高考100称2026年211高校录取约64.5万人，64.5万/1290万=0.05（媒体估算）；搜狐自媒体口径5.1%。分省为媒体按招生计划估算，表格为图片，仅提取到部分省份；不同媒体口径差异较大（如吉林0.137 vs 接近0.10），见source字段。"
+ },
+ "repeat": {
+  "year": 2024,
+  "shareOfCandidates": 0.119,
+  "shareEstimated": true,
+  "scoreGainMean": 40,
+  "scoreGainSd": null,
+  "publisher": "占比：熊丙奇（教育学者，澎湃新闻评论，媒体转引）；提分：复读机构/自媒体汇总",
+  "note": "复读生占比无官方统计。0.119=熊丙奇推算2024年复读生约160万÷报名1342万（普高毕业生约880万、中职参加职教高考约300万倒推），其明确反驳了“400万、30%”说法；自媒体另有“2025年350万、26%–28%”说法，无权威来源。提分：无权威调查，仅见机构/自媒体口径“平均提分30–50分”“30–80分”，以及“约30%复读生提分不超过10分、12%提分80分以上、35%在10–40分”的分布（来源不明），scoreGainMean取30–50的中值40，仅作模型先验。"
+ },
+ "tuimian": {
+  "year": 2025,
+  "admitted": 364600,
+  "masterAdmitted": 1236800,
+  "share": 0.295,
+  "estimated": true,
+  "byTier": [
+   {
+    "tier": "双一流高校",
+    "share": 0.45,
+    "shareMin": 0.4,
+    "shareMax": 0.5,
+    "estimated": true
+   },
+   {
+    "tier": "普通院校(双非)",
+    "share": 0.025,
+    "shareMin": 0.02,
+    "shareMax": 0.03,
+    "estimated": true
+   },
+   {
+    "tier": "教育部规定上限(各高校推免不得超过本校硕士招生计划)",
+    "share": 0.5,
+    "shareMin": null,
+    "shareMax": null,
+    "estimated": false
+   }
+  ],
+  "note": "masterAdmitted=2025年全国硕士招生123.68万人（教育部《2025年全国教育事业发展统计公报》，2026-07-06）。全国推免录取总数无官方公布；admitted为推算：123.68万−2025年全国统考计划招生约87.22万（网易号自媒体口径）=36.46万，share=0.295，标 estimated；新东方在线亦称“2026年全国推免生比例已突破30%”。byTier：中国教育在线《2025年全国研究生招生调查报告》称各高校接收推免均未超过本校硕士招生计划的50%、“双非”高校仅2%–3%；新东方在线2026-11称双一流高校普遍40%–50%，取中值。"
+ },
+ "crossMajor": {
+  "year": 2020,
+  "shareOfPostgrad": 0.26,
+  "rangeRecent5Years": [
+   0.26,
+   0.28
+  ],
+  "byMajor": {
+   "biz": 0.44,
+   "econ": 0.4,
+   "med": 0.12
+  },
+  "hotTargets": [
+   "法律硕士（非法学）",
+   "教育硕士",
+   "新闻与传播",
+   "会计专硕",
+   "翻译硕士",
+   "金融专硕"
+  ],
+  "restricted": "临床医学专硕只招五年制临床医学本科生；法律硕士（非法学）只许本科不是法律的人报",
+  "publisher": "麦可思研究院（《中国科学报》2021-12-28 报道）",
+  "note": "shareOfPostgrad=2020 届本科毕业生里读研的人转换专业的比例 26%（麦可思），近五年多在 26%～28%；地方本科院校 27%、双一流 23%。byMajor 是读研的人里跨专业的比例：管理学 44%、经济学 40%、医学 12%（麦可思，媒体转引）。其余本科专业没有逐项的数，取 25%。热门方向来自新东方考研网等机构的整理（法硕非法学、教育硕士、新传、会计专硕、翻译硕士、金融专硕、计算机），各方向的热度权重是模型估计。"
+ },
+ "civilService": {
+  "national": {
+   "byYear": {
+    "2025": {
+     "applicants": 3416000,
+     "hired": 39700
+    },
+    "2026": {
+     "applicants": 3718000,
+     "hired": 38119
+    },
+    "2027": {
+     "applicants": 3450000,
+     "hired": 35691
+    }
+   },
+   "note": "applicants=通过资格审查人数（国家公务员局通报）。2025年度：过审341.6万、计划招录3.97万；2026年度：过审371.8万、招录3.81万（2027年度比其减少2428人，推算38119）；2027年度：过审345万、招录35691（2026-10-26国家公务员局）。2026年度实际参考283.1万人。"
+  },
+  "provincial": {
+   "year": 2026,
+   "applicants": 5869500,
+   "hired": 125901,
+   "note": "2026年3月14日23省公务员联考（媒体/公考机构统计，非官方汇总）：报名586.95万人，招录125901人（较2025年缩招15.3%），平均竞争比约47:1。2025年联考：23省计划招录16.6万人、报名超530万（华图教育，证券时报）。不含北京、上海、江苏、浙江、广东、山东等单独组织省考的省份。"
+  },
+  "publicInstitution": {
+   "year": 2021,
+   "hired": 941000,
+   "note": "人社部《2021年度人力资源和社会保障事业发展统计公报》：2021年全国公开招聘事业单位工作人员94.1万人（中央6.4万、地方87.7万）；2019年为82.2万人。2024年度公报已不再公布该数字，2024/2025年全国口径未找到。"
+  }
+ },
+ "teacher": {
+  "recruitYear": null,
+  "recruited": null,
+  "certApplicants": 12650000,
+  "certApplicantsYear": 2023,
+  "specialPostRecruited": 20976,
+  "note": "全国中小学教师年度招聘总数无官方汇总，recruited=未找到；可参考趋势：湖北2026年公开招聘中小学教师2740名（2025年5799名），江西从2023年7821人降至2026年1190人（网易号2026-10-08）。certApplicants=2023年教师资格考试报名1265万人次（教育部数据，媒体转引）；2021年为1144.2万（教育部发布会）。specialPostRecruited=2025年全国计划招聘特岗教师20976名（教育部办公厅、财政部办公厅，2025-05）；2024年为37000名。"
+ },
+ "servicePrograms": {
+  "year": 2025,
+  "sanzhiyifu": 32000,
+  "xibu": 48000,
+  "note": "sanzhiyifu：第四轮“三支一扶”计划(2021–2025)每年选派3.2万名左右（人社部等十部门通知），2025年实际全国数未找到；2026年起第五轮每年招募3.64万名（人社部等九部门，2026-07）。xibu：2025年新招募西部计划志愿者4.8万余名（共青团中央，新华网2025-07-22）；2026年为5.3万余名。"
+ },
+ "soeShare": {
+  "year": 2023,
+  "bachelor": 0.2,
+  "college": null,
+  "publisher": "麦可思研究院《就业蓝皮书》（商业报告，媒体转引）",
+  "note": "bachelor=2023届本科毕业生就业于国有企业的比例20%（麦可思，百家号转引“高于全国本科平均水平20%”）。高职口径未找到。另：智联招聘2024届47.7%为“期望进入国企”比例，非实际就业。"
+ },
+ "abroad": {
+  "year": 2025,
+  "studentsOut": 570600,
+  "returned": 535600,
+  "note": "教育部留学服务中心2026年4月发布：2025年出国留学57.06万人，留学回国53.56万人（较2024年增加4.06万）。"
+ },
+ "partTimeMaster": {
+  "year": null,
+  "admitted": null,
+  "shareOfMaster": null,
+  "note": "未找到全国非全日制硕士年度招生人数的官方统计。可参考：复旦大学2025年硕士招生中非全日制占29%（校内数据）；“非全占比28%→35%”为报考人数占比（中国教育在线），非招生占比。"
+ },
+ "enlistment": {
+  "year": 2026,
+  "enlistedTotal": null,
+  "collegeEnlisted": null,
+  "collegeShare": 0.7,
+  "collegeShareEstimated": true,
+  "inSchoolEnlisted": null,
+  "allowance": {
+   "private": 1100,
+   "privateFirstClass": 1200,
+   "severancePerYear": 4500,
+   "tuitionCompensationPerYear": 20000,
+   "tuitionCompensationGradPerYear": 25000,
+   "localSubsidyMin": 9000,
+   "localSubsidyMax": 80000
+  },
+  "note": "年度征集总数与大学生入伍人数无官方公布，均null。collegeShare=2026年全国征兵工作视频会议目标“推动高校学生入伍占比超70%”（国防部征兵办，2026-01-15，为目标值非统计值）；地方实际：上海2025年新兵大学生占96.7%、大学毕业生74.9%，国防部2025-09称“大学生已成为新兵主体”。津贴：义务兵第一年（列兵）1100元/月、第二年（上等兵）1200元/月（新浪财经2026-10-26汇总，不含骨干/边远补贴）。退役金：部队一次性退役金4500元/服役年，两年9000元（自媒体口径）。学费补偿/代偿：本专科每年最高20000元、研究生25000元（2024年秋季学期起，中国石油大学（华东）2026年度资助通知）。localSubsidy为两年合计口径且地区差异极大：min=地方自主就业经济补助不低于4500元/年×2；max=东部沿海发达城市两年家庭优待金可达6–8万元（自媒体口径，不含经济补助）；湖南优待金底线不低于每年1.2万。"
+ },
+ "masterStartingSalary": {
+  "year": 2025,
+  "monthly": 13749,
+  "publisher": "前程无忧《2026校园招聘白皮书》（商业报告，企业端应届生起薪均值）",
+  "note": "非“毕业半年后实际月收入”口径：麦可思就业蓝皮书仅公开本科（2025届6435元）与高职（4882元），无硕士公开口径。同口径参考：本科8698元、专科6387元、博士25082元（前程无忧）；川渝地区2025年硕士年薪中位数130696元（重庆人社局，约合10891元/月）。 本文件另记同口径本科起薪 sameReportBachelorMonthly=8698（同一报告），站点按「硕士÷本科」的比例去折算，口径与本科、高职的毕业半年后收入保持一致。",
+  "sameReportBachelorMonthly": 8698
+ },
+ "sources": [
+  {
+   "field": "undergradRate.national",
+   "publisher": "教育部（媒体转引）",
+   "title": "2026年全国高考报名人数1290万，较2025年（1335万）减少45万",
+   "url": "https://k.sina.cn/article_7879776513_1d5abd90106801uapq.html",
+   "date": "2026-08-21"
+  },
+  {
+   "field": "undergradRate.byProvince / c985.national / c211.national",
+   "publisher": "高考100（媒体）",
+   "title": "2026年高考人数和本科录取人数：附全国各省本科录取率一览表",
+   "url": "https://www.gk100.com/read_50626582.htm",
+   "date": "2026-09-03"
+  },
+  {
+   "field": "c985.national / c211.national",
+   "publisher": "高考100（媒体）",
+   "title": "2026年全国高考人数及录取人数：985高校录取约19.4万、211高校录取约64.5万",
+   "url": "https://www.gk100.com/read_28122576.htm",
+   "date": "2026-08-11"
+  },
+  {
+   "field": "undergradRate.nationalByYear.2025",
+   "publisher": "国家统计局（界面新闻转引）",
+   "title": "2025年国民经济和社会发展统计公报：研究生招生143.8万，普通、职业本专科招生1070.8万",
+   "url": "https://m.jiemian.com/article/14050080.html",
+   "date": "2026-10-15"
+  },
+  {
+   "field": "c985.byProvince / c211.byProvince / undergradRate.note",
+   "publisher": "星球数据派（搜狐自媒体）",
+   "title": "2026各省985/211录取率排名：北京上海吉林前3",
+   "url": "https://www.sohu.com/a/1078876089_121651744",
+   "date": "2026-09-21"
+  },
+  {
+   "field": "c985.byProvince / c211.byProvince",
+   "publisher": "择校通教育（网易号自媒体）",
+   "title": "2026高考各省985、211录取率一览",
+   "url": "https://m.163.com/dy/article/L6F340KR0518EQD9.html",
+   "date": "2026-09-10"
+  },
+  {
+   "field": "c211.byProvince",
+   "publisher": "神州榜探社（今日头条自媒体）",
+   "title": "2026全国31省市985/211录取率榜单",
+   "url": "https://m.toutiao.com/a7691196031509266999/",
+   "date": "2026-09-30"
+  },
+  {
+   "field": "undergradRate.note",
+   "publisher": "教书心（网易号自媒体）",
+   "title": "关于2026年各省高考录取难易度的分析",
+   "url": "https://m.163.com/dy/article/LAPSDDO80556GUE6.html",
+   "date": "2026-11-03"
+  },
+  {
+   "field": "repeat.shareOfCandidates",
+   "publisher": "今日头条自媒体转引熊丙奇（澎湃新闻）",
+   "title": "15年后，大学可能真没人考？——2024年复读生约160万、占比10%出头的推算",
+   "url": "https://m.toutiao.com/article/7690924290119664179/",
+   "date": "2026-09-29"
+  },
+  {
+   "field": "repeat.scoreGainMean",
+   "publisher": "大志愿网（自媒体）",
+   "title": "2026年高考复读还是上大学：复读一年平均提分30-50分",
+   "url": "http://m.dazibo.com/167561.html",
+   "date": "2026-08-01"
+  },
+  {
+   "field": "repeat.scoreGainMean",
+   "publisher": "baijiao.org（复读学校网站）",
+   "title": "复读分数会提高吗：复读生平均提分集中在30-80分",
+   "url": "https://www.baijiao.org/school/haerbinaidegaokaoxuexiao/news/51535.html",
+   "date": "2026-09-02"
+  },
+  {
+   "field": "repeat.scoreGainMean",
+   "publisher": "百家号自媒体",
+   "title": "复读生提分分布：约30%提分不超过10分、35%在10-40分、12%在80分以上",
+   "url": "https://baijiahao.baidu.com/s?id=1874816555952101500",
+   "date": "2026-08-28"
+  },
+  {
+   "field": "tuimian.masterAdmitted",
+   "publisher": "教育部（36氪转引）",
+   "title": "2025年全国教育事业发展统计公报：招收研究生143.85万，其中硕士生123.68万",
+   "url": "https://www.36kr.com/p/3893990608780548",
+   "date": "2026-07-13"
+  },
+  {
+   "field": "tuimian.admitted(推算)",
+   "publisher": "网易号自媒体",
+   "title": "2025年全国统考计划招生约87.22万人",
+   "url": "https://m.163.com/dy/article/LBABK9HL0552IZCQ.html",
+   "date": "2026-11-09"
+  },
+  {
+   "field": "tuimian.byTier",
+   "publisher": "中国教育在线",
+   "title": "2025年研招报告：各高校推免生数量均未超过本校硕士招生计划的50%，双非高校仅2%-3%",
+   "url": "https://kaoyan.eol.cn/e_ky/zt/report/2025/content02.html",
+   "date": "2024-12"
+  },
+  {
+   "field": "tuimian.byTier / tuimian.share",
+   "publisher": "新东方在线",
+   "title": "报名人数降了三年，统考录取率为什么只有14%：2026年全国推免生比例已突破30%，双一流高校40%到50%",
+   "url": "https://kaoyan.xdf.cn/202611/15479909.html",
+   "date": "2026-11-05"
+  },
+  {
+   "field": "civilService.national.2027",
+   "publisher": "国家公务员局（中新网转引）",
+   "title": "2027年国考345万人通过资格审查，计划招录3.57万人，平均报录比97:1",
+   "url": "https://www.jwview.com/jingwei/html/10-26/694265.shtml",
+   "date": "2026-10-26"
+  },
+  {
+   "field": "civilService.national.2026/2027",
+   "publisher": "财新",
+   "title": "国考报名过审人数7年首降：2027年度345万，2026年度371.8万",
+   "url": "https://m.caixin.com/m/2026-10-28/102498219.html",
+   "date": "2026-10-28"
+  },
+  {
+   "field": "civilService.national.2025/2026",
+   "publisher": "新京报（新浪转引）",
+   "title": "国考过审人数7年首次回落：2026年度371.8万、2025年度341.6万；2026年度实际参考283.1万",
+   "url": "https://finance.sina.cn/tech/2026-10-25/detail-iniwmpav6475042.d.html",
+   "date": "2026-10-25"
+  },
+  {
+   "field": "civilService.provincial",
+   "publisher": "百家号自媒体（汇总公考机构统计）",
+   "title": "2026省考联考收官：586.95万人报名，招录12.59万人，缩招15.3%，平均竞争47:1",
+   "url": "https://baijiahao.baidu.com/s?id=1859808270069234514",
+   "date": "2026-03-16"
+  },
+  {
+   "field": "civilService.provincial.2025",
+   "publisher": "证券时报（引华图教育）",
+   "title": "2025年23省公务员联考计划招录16.6万人，报名总人数超530万",
+   "url": "https://www.stcn.com/article/detail/1587767.html",
+   "date": "2025-03"
+  },
+  {
+   "field": "civilService.publicInstitution",
+   "publisher": "人力资源和社会保障部（中国新闻网转引）",
+   "title": "2021年度人力资源和社会保障事业发展统计公报：全国公开招聘事业单位工作人员94.1万人",
+   "url": "https://www.chinanews.com.cn/cj/2022/06-07/9773561.shtml",
+   "date": "2022-06-07"
+  },
+  {
+   "field": "teacher.specialPostRecruited",
+   "publisher": "教育部办公厅、财政部办公厅（中国教育在线转引）",
+   "title": "2025年全国计划招聘特岗教师20976名",
+   "url": "https://news.eol.cn/yaowen/202505/t20250523_2670453.shtml",
+   "date": "2025-05-23"
+  },
+  {
+   "field": "teacher.certApplicants",
+   "publisher": "教育部（财经网/网易转引）",
+   "title": "教师资格考试报名人数由2012年的22.9万人次跃升至2023年的1265万人次",
+   "url": "https://www.163.com/dy/article/JC56AKQ005568W0A.html",
+   "date": "2024-09-15"
+  },
+  {
+   "field": "teacher.note",
+   "publisher": "网易号自媒体",
+   "title": "多地中小学教师招聘计划腰斩：湖北2026年招聘2740名，江西降至1190人",
+   "url": "https://www.163.com/dy/article/L8NLLECV055616WA.html",
+   "date": "2026-10-08"
+  },
+  {
+   "field": "servicePrograms.sanzhiyifu",
+   "publisher": "人力资源和社会保障部等十部门（中公教育转引）",
+   "title": "2021年至2025年实施第四轮三支一扶计划，每年选派3.2万名左右",
+   "url": "https://page.sm.cn/blm/node-page-new-995/index?h=bj.offcn.com&id=13_e5c1d8a7dcc1392b12535eace02b07e9",
+   "date": "2021"
+  },
+  {
+   "field": "servicePrograms.note",
+   "publisher": "人力资源和社会保障部等九部门（陕西理工大学就业网转引）",
+   "title": "第五轮三支一扶计划启动，2026–2030年每年招募3.64万人",
+   "url": "https://job.snut.edu.cn/info/1024/61055.htm",
+   "date": "2026-07-16"
+  },
+  {
+   "field": "servicePrograms.xibu",
+   "publisher": "共青团中央（新华网，百度百科转引）",
+   "title": "2025年全国4.8万余名新招募西部计划志愿者陆续出征",
+   "url": "https://baike.baidu.com/item/2025%E5%B9%B4%E5%A4%A7%E5%AD%A6%E7%94%9F%E5%BF%97%E6%84%BF%E6%9C%8D%E5%8A%A1%E8%A5%BF%E9%83%A8%E8%AE%A1%E5%88%92/65452261",
+   "date": "2025-07-22"
+  },
+  {
+   "field": "servicePrograms.note",
+   "publisher": "中国青年志愿者（综合新华社、中国青年报）",
+   "title": "2026年新招募5.3万余名西部计划志愿者陆续出征",
+   "url": "http://www.zgzyz.org.cn/gb/articles/2026-08/19/content_nyYwpf0J.html",
+   "date": "2026-08-19"
+  },
+  {
+   "field": "soeShare.bachelor",
+   "publisher": "麦可思研究院（百家号转引）",
+   "title": "2023届本科毕业生就业于国有企业的比例为20%",
+   "url": "https://baijiahao.baidu.com/s?id=1808065975941010548",
+   "date": "2024-08-22"
+  },
+  {
+   "field": "abroad",
+   "publisher": "教育部留学服务中心（中国教育在线转引）",
+   "title": "2025年出国留学57.06万人，留学回国53.56万人",
+   "url": "https://www.eol.cn/kaoshi/xhdyp/zixun/202611/t20261119_2796505.shtml",
+   "date": "2026-11-19"
+  },
+  {
+   "field": "abroad",
+   "publisher": "人民日报客户端",
+   "title": "出国留学的人多少回国了：2025年度出国留学超57万，回国53.56万",
+   "url": "https://www.peopleapp.com/rmharticle/30051942882",
+   "date": "2026-04-21"
+  },
+  {
+   "field": "enlistment.collegeShare",
+   "publisher": "百家号自媒体转引国防部征兵办全国征兵工作视频会议",
+   "title": "2026年征兵目标：推动高校学生入伍占比超70%",
+   "url": "https://baijiahao.baidu.com/s?id=1858560443817230606",
+   "date": "2026-03-02"
+  },
+  {
+   "field": "enlistment.note",
+   "publisher": "澎湃新闻",
+   "title": "下半年上海新兵起运，2025年新兵中大学生占比96.7%；大学生已成新兵主体",
+   "url": "https://m.thepaper.cn/searchResult?id=%E5%A4%A7%E5%AD%A6%E7%94%9F%20%E5%BE%81%E5%85%B5",
+   "date": "2025-09-16"
+  },
+  {
+   "field": "enlistment.allowance.private/privateFirstClass/tuitionCompensation",
+   "publisher": "新浪财经（政策汇总）",
+   "title": "2026年应征入伍优待政策汇总：义务兵津贴第一年1100元/月、第二年1200元/月；学费补偿本专科每年不超过20000元、研究生25000元",
+   "url": "https://finance.sina.cn/2026-10-26/detail-iniwqhxr2064085.d.html",
+   "date": "2026-10-26"
+  },
+  {
+   "field": "enlistment.allowance.tuitionCompensation",
+   "publisher": "中国石油大学（华东）",
+   "title": "2026年度服兵役学生国家教育资助通知：2024年9月1日后入伍，本专科20000元/年、研究生25000元/年",
+   "url": "https://csun.upc.edu.cn/2026/0911/c21834a499649/page.htm",
+   "date": "2026-09-11"
+  },
+  {
+   "field": "enlistment.allowance.severancePerYear/localSubsidy",
+   "publisher": "今日头条自媒体",
+   "title": "2026当兵福利待遇全解析：一次性退役金每年4500元；家庭优待金东部沿海两年6-8万元，普通地级市3-5万元",
+   "url": "https://m.toutiao.com/article/7687550266421330461/",
+   "date": "2026-09-20"
+  },
+  {
+   "field": "masterStartingSalary",
+   "publisher": "前程无忧《2026校园招聘白皮书》（今日头条转引）",
+   "title": "2025届毕业生平均起薪：博士25082元、硕士13749元、本科8698元、专科6387元",
+   "url": "https://m.toutiao.com/a7661951201512129024/",
+   "date": "2026-07-13"
+  },
+  {
+   "field": "masterStartingSalary.note",
+   "publisher": "重庆市人力资源和社会保障局（果壳网转引）",
+   "title": "川渝地区2025年度人力资源市场工资价位：硕士研究生年薪中位数130696元",
+   "url": "https://www.guokr.com/article/470673/",
+   "date": "2026-11-11"
+  },
+  {
+   "field": "masterStartingSalary.note",
+   "publisher": "第一财经（麦可思《2026年中国大学生就业报告》）",
+   "title": "2025届本科毕业生平均月收入6435元",
+   "url": "https://bbs.my0511.com/f152b-t9042121z-1",
+   "date": "2026-06-15"
+  },
+  {
+   "field": "crossMajor.shareOfPostgrad",
+   "publisher": "麦可思研究院（《中国科学报》报道）",
+   "title": "中国学生为何不青睐跨专业考研：2020 届本科毕业生读研转换专业的比例为 26%，近五年多保持在 26%～28%",
+   "url": "https://news.sciencenet.cn/htmlnews/2021/12/471583.shtm",
+   "date": "2021-12-28"
+  },
+  {
+   "field": "crossMajor.byMajor",
+   "publisher": "麦可思研究院（网易号转引）",
+   "title": "跨专业报考比例攀升：管理学 44%、经济学 40%、医学 12%",
+   "url": "https://3g.163.com/news/article/JQCJFE0J0556BN3X.html",
+   "date": "2025-03-11"
+  },
+  {
+   "field": "crossMajor.hotTargets",
+   "publisher": "新东方考研网",
+   "title": "跨专业考研难度怎么评估？热门跨考方向与备考建议",
+   "url": "https://kaoyan.xdf.cn/202611/15497020.html",
+   "date": "2026-11-14"
+  }
+ ],
+ "phd": {
+  "year": 2025,
+  "admitted": 201600,
+  "enrolled": 753600,
+  "graduated": 112900,
+  "admitted2024": 171100,
+  "graduated2024": 97200,
+  "directShareMax": 0.1,
+  "directRule": "2010 年以前已在教育部备案开展招收直博生工作的高校，直博生招生人数原则上不超过本校博士生招生计划的 10%；其他高校一般不超过本专业招生人数的 20%",
+  "destinations": {
+   "enterpriseRandDShare": 0.5,
+   "enterpriseRandDNote": "高校人才网分析：进入企业研发的博士占比超过半数",
+   "academiaShare": 0.4,
+   "academiaNote": "教育部 2023 年 12 月披露：当年应届博士毕业生中进入高校和科研机构的约四成",
+   "newFacultyPostsPerYear": 35000
+  },
+  "sameReportPhdMonthly": 25082,
+  "note": "招生、在学、毕业为教育部《2025年全国教育事业发展统计公报》（2026-07-06）；25082 为前程无忧《2026校园招聘白皮书》同口径博士起薪，站点按其与本科之比折算。博士期间收入（助学金加补贴）没有全国统一口径，为假设值。",
+  "sources": [
+   {
+    "field": "phd",
+    "publisher": "教育部",
+    "title": "2025年全国教育事业发展统计公报",
+    "url": "https://baike.baidu.com/item/2025%E5%B9%B4%E5%85%A8%E5%9B%BD%E6%95%99%E8%82%B2%E4%BA%8B%E4%B8%9A%E5%8F%91%E5%B1%95%E7%BB%9F%E8%AE%A1%E5%85%AC%E6%8A%A5/68182461",
+    "date": "2026-07-06"
+   },
+   {
+    "field": "phd.directRule",
+    "publisher": "教育部（百度百科「博士研究生」词条转引）",
+    "title": "直博生招生人数原则上不超过本校博士生招生计划的 10%",
+    "url": "https://baike.baidu.com/item/%E5%8D%9A%E5%A3%AB%E7%A0%94%E7%A9%B6%E7%94%9F/8613650",
+    "date": "2026-11-14"
+   },
+   {
+    "field": "phd.destinations",
+    "publisher": "高校人才网",
+    "title": "博士培养规模创新高，就业流向呈现多元化",
+    "url": "https://www.gaoxiaojob.com/column/10.html",
+    "date": "2026-10-30"
+   }
+  ]
+ }
+}

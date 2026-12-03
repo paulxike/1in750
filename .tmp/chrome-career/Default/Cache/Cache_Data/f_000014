@@ -1,0 +1,191 @@
+{
+  "schema": "education/higher_edu",
+  "verifiedOn": "2026-11-24",
+  "tuitionPerYear": {
+    "publicBachelor": {
+      "min": 2500,
+      "max": 10000,
+      "typical": 5000,
+      "note": "元/年。min=江苏公办本科农林类2500（江苏省政府网公布的省定标准，2014年调整）；max=艺术类10000（辽宁、广东等省现行标准，汕头大学2025级艺术类10000）；typical=普通文理类中位数约5000。各省省定标准举例：河南文科4400/理工5000/医学5500/艺术8000；安徽2021起文科4900-5390/理科5200-5720/医学5500-6050/艺术8000；甘肃哲学-文学4600-4800/理学5200/工学5600/医学5800/艺术8100；湖南文史哲理类按学校层次3800-5300、经法教管4000-5500、工科4800-6500、医药公安5500-7800；辽宁上限文史/理工/医学4400/4900/5200（无硕士点）或4800/5200/5500（有硕士点）。不含中外合作办学（通常2万元以上）和软件工程等单独定价专业。"
+    },
+    "privateBachelor": {
+      "min": 15000,
+      "max": 50000,
+      "typical": 24000,
+      "note": "元/年。无全国统一官方标准，民办高校学费实行市场调节价/政府指导价，由各省批复或备案。数据来自媒体汇总（今日头条教育自媒体2026年多篇汇总）：普通文理专业普遍1.8万-3万元；'2025年全国民办本科最低学费平均值'约23930元/年；广东、江浙均价约3.1万；艺术/医学类可达3.5万-5.39万。非官方来源，仅作量级参考。"
+    },
+    "publicCollege": {
+      "min": 3200,
+      "max": 6500,
+      "typical": 5000,
+      "note": "元/年。官方省定标准举例：安徽高职文科3500/理科3900/艺术6500（专科文科3200/理科3500）；河南文科3700/理工4200/医学4800/艺术6000；江苏文科4700/理科5100/工科5300/农林2200/医学6200；湖北武汉公办高职普通专业统一5000（艺术6500）。媒体汇总区间3500-6000，艺术类可到8000。不含中外合作（1.2万-1.8万）。"
+    },
+    "privateCollege": {
+      "min": 8000,
+      "max": 20000,
+      "typical": 12000,
+      "note": "元/年。无官方统一标准，来自媒体汇总（6617.com 2026-09、sina 2026-08）：普通类8000-15000，医学/护理/艺术/热门工科12000-20000，个别地区超过20000。非官方来源，仅作量级参考。"
+    },
+    "masterPublic": {
+      "min": 8000,
+      "max": 8000,
+      "typical": 8000,
+      "note": "元/年。学术型硕士（全日制学术学位硕士）。国家规定上限：财政部、发改委、教育部《关于完善研究生教育投入机制的意见》（财教〔2013〕19号，2014秋季起）'现阶段全日制学术学位研究生学费标准，原则上硕士生每生每年不超过8000元'；各省各校实际基本按8000执行（安徽皖价费〔2014〕12号 8000；天津工业大学8000）。专业学位硕士无全国统一上限，各省8000-数万不等（如安徽专硕10000-11000），未计入本字段。"
+    }
+  },
+  "livingCostMonthly": {
+    "typical": 1744,
+    "note": "元/月。麦可思研究院2025年《在校大学生消费行为研究》：受访在校大学生平均每月生活费1744元（样本2783，较2016年1212元增长43.9%）；42.7%学生每月1500元以内，超一半在1500-2500元。另一项2026年全国大学生消费调研给出月均1860元。按城市层级（媒体/调研汇总，非官方）：一线城市基础2000-2400、宽裕2500+；新一线（成都武汉杭州西安）主流1600-2200、1800为常态；二三线城市1200-1600。"
+  },
+  "financialAid": {
+    "nationalStudentLoanMaxPerYear": 20000,
+    "loanRateNote": "国家助学贷款利率=同期同档次LPR减70个基点（2024年秋季学期起，此前为减60个基点），在校期间利息由财政全额补贴，贷款期限学制加15年、最长22年，毕业后5年还本宽限期。研究生每人每年最高25000元。依据：财政部、教育部、中国人民银行、金融监管总局《关于调整完善国家助学贷款有关政策的通知》财教〔2024〕188号（2024-10-31印发）。",
+    "nationalScholarshipPerYear": 10000,
+    "motivationalScholarshipPerYear": 6000,
+    "nationalGrantPerYear": 3700,
+    "note": "元/年，本专科生标准，自2024年起执行。国家奖学金名额由每年6万增加到12万；国家助学金为平均资助标准3700元（高校可在每生每年2500-5000元范围内分2-3档自主确定）。依据：财政部、教育部、人社部《关于调整高等教育阶段和高中阶段国家奖助学金政策的通知》财教〔2024〕181号及财政部政策解读（2024-10-29）。"
+  },
+  "enrollment": {
+    "year": 2025,
+    "bachelorAdmitted": 503.71,
+    "collegeAdmitted": 551.70,
+    "note": "单位：万人。教育部《2025年全国教育事业发展统计公报》（2026-07-07发布）：普通本科招生503.71万人，另有专科起点本科（专升本）招生85.42万人；职业本科招生15.41万人（另专升本4.66万人）；高职（专科）招生551.70万人，另有五年制高职转入专科招生58.74万人。bachelorAdmitted不含职业本科与专升本；collegeAdmitted不含五年制转入。全国共招收研究生143.85万人，其中硕士生123.68万人。"
+  },
+  "graduates": {
+    "byYear": {
+      "2023": 1158,
+      "2024": 1179,
+      "2025": 1222,
+      "2026": 1270
+    },
+    "note": "单位：万人，教育部在每年11月全国高校毕业生就业创业工作会议上公布的'预计规模'。2026届1270万（同比+48万，2025-11-20教育部）；2025届1222万；2024届1179万；2023届1158万。另：2027届预计1299万（2026-11-19教育部等五部门会议）。"
+  },
+  "postgrad": {
+    "applicantsByYear": {
+      "2022": 457,
+      "2023": 474,
+      "2024": 438,
+      "2025": 388,
+      "2026": 343,
+      "2027": 347
+    },
+    "admittedByYear": {
+      "2022": 110.35,
+      "2023": 114.84,
+      "2024": 118.57,
+      "2025": 123.68,
+      "2026": null,
+      "2027": null
+    },
+    "note": "单位：万人。applicants为教育部公布的'全国硕士研究生招生考试报名人数'（年份=初试所在年，如2026考研初试在2025年12月）：2023年474万为历史峰值，2027年347万为三连降后首次回升（教育部2026-11-13公布）。admitted为当年《全国教育事业发展统计公报》'招收硕士生'数（含统考、推免、直博前硕士阶段，不含博士），2025年123.68万；2026、2027年入学数据需等2026/2027年统计公报，暂为null。2025年高校硕士统考计划（不含推免）约87.22万人（教育在线研招报告，非官方）。"
+  },
+  "civilService": {
+    "nationalApplicantsByYear": {
+      "2023": 259.77,
+      "2024": 303.3,
+      "2025": 341.6,
+      "2026": 371.8,
+      "2027": 345
+    },
+    "nationalHiredByYear": {
+      "2023": 37100,
+      "2024": 39561,
+      "2025": 39721,
+      "2026": 38119,
+      "2027": 35691
+    },
+    "note": "applicants单位：万人，为国家公务员局公布的'通过资格审查人数'（年度国考，初试在上一年11-12月）。2027年度：网上报名393.5万、过审345万（2026-10-26国家公务员局，财新转引），为连涨7年后首次下降；2026年度过审371.8万为历史最高，实际参考283.1万。nationalHiredByYear实为'计划招录人数'（单位：人），官方不集中公布实际录用数，以计划数近似。省考数据未找到全国汇总（未找到）。"
+  },
+  "startingSalary": {
+    "year": 2025,
+    "bachelorMonthly": 6435,
+    "collegeMonthly": 4882,
+    "masterMonthly": null,
+    "byMajorCategory": [
+      {"category": "计算机类", "bachelorMonthly": 6897, "level": "专业类"},
+      {"category": "电子信息类", "bachelorMonthly": null, "level": "专业类", "note": "2025届专业类数据未找到；2023届为6802元（麦可思2024年报告）"},
+      {"category": "机械类", "bachelorMonthly": 7026, "level": "专业类"},
+      {"category": "土木建筑类", "bachelorMonthly": null, "level": "专业类", "note": "未找到"},
+      {"category": "医学类", "bachelorMonthly": 5700, "level": "门类（医学）"},
+      {"category": "师范教育学类", "bachelorMonthly": 5521, "level": "门类（教育学）"},
+      {"category": "经济金融类", "bachelorMonthly": 6495, "level": "门类（经济学）"},
+      {"category": "工商管理类", "bachelorMonthly": 6325, "level": "门类（管理学）"},
+      {"category": "法学类", "bachelorMonthly": 5868, "level": "门类（法学）"},
+      {"category": "语言文学类", "bachelorMonthly": 5997, "level": "门类（文学）"},
+      {"category": "新闻传播类", "bachelorMonthly": null, "level": "专业类", "note": "未找到独立数据，可参考文学门类5997"},
+      {"category": "生物化学环境材料类", "bachelorMonthly": null, "level": "专业类", "note": "未找到；材料科学与工程专业2025届为7304元（专业级）"},
+      {"category": "数学物理等理学类", "bachelorMonthly": 6415, "level": "门类（理学）"},
+      {"category": "农学类", "bachelorMonthly": 6061, "level": "门类（农学）"},
+      {"category": "艺术设计类", "bachelorMonthly": 5926, "level": "门类（艺术学）"},
+      {"category": "历史学类", "bachelorMonthly": 5796, "level": "门类（历史学）"},
+      {"category": "工学（全部）", "bachelorMonthly": 7033, "level": "门类（工学）"}
+    ],
+    "byCityTier": [
+      {"tier": "一线", "bachelorMonthly": 8051},
+      {"tier": "新一线", "bachelorMonthly": 6622},
+      {"tier": "其它", "bachelorMonthly": 5942, "estimated": true, "note": "推算：(全国均值6435 − 8051×15% − 6622×26%) ÷ 59% ≈ 5942，权重为麦可思公布的2025届本科在一线/新一线/二三线及以下就业比例15%/26%/59%"}
+    ],
+    "note": "元/月。商业报告：麦可思研究院《2026年中国大学生就业报告》（就业蓝皮书，2026-06-11发布，2026年6月出版），口径=2025届毕业生毕业半年后的月收入（工资、奖金、提成、现金补贴等全部月度现金收入，税前），样本本科约19.5万人/522个专业、高职约17万人/584个专业。学科门类数据来自麦可思-中国2025届大学毕业生培养质量跟踪评价（优志愿转引）。masterMonthly：麦可思未公开硕士口径数据，填null；企业端口径参考：前程无忧《2026校园招聘白皮书》2025届企业标注起薪博士25082/硕士13749/本科8698/专科6387元（商业报告，与麦可思口径不可直接比较）。职业类口径：电气/电子7625、计算机与数据处理7582、互联网开发及应用7314、电力/能源7243、机械/仪器仪表7131。双一流院校本科8366元，普通地方本科6095元（媒体转引）。"
+  },
+  "employmentRate": {
+    "bachelor": 85.1,
+    "college": 88.1,
+    "note": "百分比（%），2025届毕业生毕业半年后'毕业去向落实率'，商业报告：麦可思《2026年中国本科生就业报告》《2026年中国高职生就业报告》（社会科学文献出版社2026年6月出版）。教育部未公开发布全国统一的2025届/2026届落实率。2023届参考：本科86.4%、高职88.9%（麦可思2024年报告，财新转引）。"
+  },
+  "collegeToBachelor": {
+    "admitted": 90.08,
+    "rate": 15.7,
+    "note": "admitted单位：万人，2025年专科起点本科（专升本）招生合计90.08万（普通本科学校专升本85.42万+职业本科学校专升本4.66万），来自教育部《2025年全国教育事业发展统计公报》。rate=15.7%，口径为'专升本录取人数 ÷ 当年专科应届毕业生总数'（教育部口径升学率，搜狐教育汇总计算，2025年高职专科毕业生573.36万），非报考录取率；各省'招生计划/报名人数'口径的录取率多在30%-75%之间（如2025年广西75.9%、湖南约30%），差异极大。历史：2019年31.75万（8.73%）、2020年61.79万、2023年峰值95.92万。"
+  },
+  "studyAbroad": {
+    "costPerYear": 350000,
+    "min": 80000,
+    "max": 600000,
+    "note": "元/年，学费+生活费，自费授课型硕士一年。costPerYear取英港新一年制硕士主流区间中值（约30-45万）。商业机构估算（新东方前途出国2026-11汇率版；上海育路2026-09；高途2026-09），非官方：英国35-60万（非伦敦30-40万，伦敦+10-15万；2026年国际学生综合开销均值38200英镑）；中国香港25-45万；新加坡19-42万（授课硕30-42万）；澳大利亚30-60万；美国30-74万；加拿大20-48万；日本8-15万；韩国7-15万；马来西亚5-12万。min/max对应日本/韩国低档与英美高档。"
+  },
+  "sources": [
+    {"field": "enrollment; graduates; postgrad.admittedByYear; collegeToBachelor.admitted", "publisher": "教育部（中国教育在线转载）", "title": "教育部：2025年全国普通本科招生503.71万人（《2025年全国教育事业发展统计公报》要点）", "url": "http://www.eol.cn/news/yaowen/202607/t20260708_2753911.shtml", "date": "2026-07-08"},
+    {"field": "enrollment; postgrad.admittedByYear", "publisher": "教育部（济宁学院发展规划处转载）", "title": "2025年全国教育事业发展统计公报（全文）", "url": "https://fgc.jnxy.edu.cn/info/1006/2164.htm", "date": "2026-07"},
+    {"field": "graduates.byYear", "publisher": "网易（综合教育部历次会议数据）", "title": "1299万！2027年高校人海奔涌（含2020-2027届毕业生规模）", "url": "https://m.163.com/dy/article/LC4784F70536NZ17.html", "date": "2026-11-19"},
+    {"field": "graduates.byYear.2026", "publisher": "中国新闻社（新浪转载）", "title": "教育部：2026届高校毕业生规模预计1270万人，同比增加48万人", "url": "https://news.sina.cn/minsheng/2025-11-20/detail-infxzzsu3642383.d.html", "date": "2025-11-20"},
+    {"field": "postgrad.applicantsByYear", "publisher": "《财经》杂志（网易转载）", "title": "2027年考研报名人数止跌，但'考研热'回不来了（教育部2026-11-13公布347万）", "url": "https://3g.163.com/news/article/LC6IC8JM0519DDOA.html", "date": "2026-11-20"},
+    {"field": "postgrad.applicantsByYear; postgrad.admittedByYear", "publisher": "教育在线掌上考研（汇总教育部数据）", "title": "全国研究生年度录取（招生）官方数据；全国硕士研究生历年报名人数（官方）", "url": "https://kaoyan.eol.cn/zaizhi/article/p8095/", "date": "2026-08-21"},
+    {"field": "civilService.nationalApplicantsByYear.2027; nationalHiredByYear.2027", "publisher": "财新网（转引国家公务员局）", "title": "国考报名过审人数7年首降'考公热'要降温了吗？（2027年度国考393.5万报名、345万过审、计划招录3.57万）", "url": "https://m.caixin.com/m/2026-10-28/102498219.html", "date": "2026-10-28"},
+    {"field": "civilService.nationalApplicantsByYear.2026; nationalHiredByYear.2026", "publisher": "新浪新闻（综合央视/国家公务员局）", "title": "2026年度国考371.8万人通过审核，计划招录38119人，实际参考283.1万人", "url": "https://3g.sina.com.cn/news/detail/5360368231645424.html", "date": "2025-11"},
+    {"field": "civilService.nationalApplicantsByYear; nationalHiredByYear", "publisher": "今日头条自媒体（汇总历年国家公务员局数据）", "title": "考公热还在继续吗？2022-2027年国考报名与报录比数据", "url": "https://m.toutiao.com/article/1880027307030531/", "date": "2026-10-25"},
+    {"field": "civilService.nationalApplicantsByYear.2025", "publisher": "上岸鸭公考", "title": "国家公务员报名人数（2025年度国考341.6万过审）", "url": "https://m.gwy.com/gjgwy/bmrs", "date": "2025-10-27"},
+    {"field": "civilService.nationalHiredByYear.2023", "publisher": "上岸鸭公考", "title": "历年国考报名人数数据分析（2023年度计划招录3.71万人，259.77万过审）", "url": "https://m.gwy.com/gjgwy/210065.html", "date": "2026-10-28"},
+    {"field": "financialAid.nationalStudentLoanMaxPerYear; loanRateNote", "publisher": "财政部、教育部、中国人民银行、金融监管总局", "title": "关于调整完善国家助学贷款有关政策的通知（财教〔2024〕188号）", "url": "https://jkw.mof.gov.cn/zhengcefabu/202411/t20241104_3946847.htm", "date": "2024-11-04"},
+    {"field": "financialAid.nationalScholarshipPerYear; motivationalScholarshipPerYear; nationalGrantPerYear", "publisher": "财政部、教育部、人力资源社会保障部", "title": "有关司局负责人就调整学生资助政策答记者问（财教〔2024〕181号解读）", "url": "https://jkw.mof.gov.cn/zhengcejiedu/202410/t20241029_3946422.htm", "date": "2024-10-29"},
+    {"field": "tuitionPerYear.publicBachelor; publicCollege", "publisher": "河南省发展和改革委员会、财政厅、教育厅", "title": "关于调整公办普通高校学费标准的通知（文科4400/理工5000/医学5500/艺术8000；专科3700/4200/4800/6000）", "url": "https://www.faxin.cn/lib/dffl/dfflContent.aspx?gid=B1122573", "date": "2020"},
+    {"field": "tuitionPerYear.publicBachelor; publicCollege; masterPublic", "publisher": "阜阳师范大学（依据安徽省发改委皖发改价费〔2021〕348号、皖价费〔2014〕12号）", "title": "收费项目及标准公示（本科文科4900-5390/理科5200-5720/医学5500-6050/艺术8000；高职3500/3900/6500；学硕8000）", "url": "https://www.fynu.edu.cn/system/resource/pdfjs/viewer.html?file=/__local/5/42/07/AF873E3048BF97D52369B19836A_642C42EE_320BC.pdf", "date": "2026-11"},
+    {"field": "tuitionPerYear.publicBachelor; publicCollege", "publisher": "湖南省中方县人民政府（行政事业性收费目录清单）", "title": "2026年中方县行政事业性收费目录清单（公办本科按学科分档3800-7800）", "url": "https://www.zhongfang.gov.cn/zhongfang/c104962/202610/9e4b9984c7084a319ba57c7e96602dfc.shtml", "date": "2026-10-10"},
+    {"field": "tuitionPerYear.publicBachelor; publicCollege", "publisher": "江苏省人民政府网", "title": "我省大学执行的学费标准是什么（公办本科文科5200/理科5500/工科5800/农林2500/医学6800；专科4700/5100/5300/2200/6200）", "url": "https://www.js.gov.cn/300/files/basic-html/page200.html", "date": "2024-09-01"},
+    {"field": "tuitionPerYear.publicBachelor", "publisher": "甘肃省发展和改革委员会、财政厅、教育厅（合作市政府转载）", "title": "关于调整我省公办普通高校本科专业学费标准的通知（哲学4700…工学5600/医学5800/艺术8100）", "url": "http://www.hezuo.gov.cn/info/1764/65032.htm", "date": "2026-09"},
+    {"field": "tuitionPerYear.publicBachelor", "publisher": "大连大学（转发辽宁省发改委等通知）", "title": "关于调整我省公办普通高校本科学费政策的通知（上限：文史/理工/医学4400/4900/5200或4800/5200/5500，艺术10000）", "url": "http://at_cwc.dlou.edu.cn/sjfg/list.htm", "date": "2026-10"},
+    {"field": "tuitionPerYear.publicBachelor", "publisher": "汕头大学招生信息网（依据粤发改价格〔2016〕367号）", "title": "2025级学生收费标准（普通类5510-7660，艺术类10000）", "url": "https://zs2022.stu.edu.cn/zsxx/sfbz.htm", "date": "2026-11"},
+    {"field": "tuitionPerYear.privateBachelor", "publisher": "今日头条教育自媒体（媒体汇总，非官方）", "title": "民办本科四年学费超10万（2025年全国民办本科最低学费平均值约2.4万元/年）", "url": "https://m.toutiao.com/article/7678929447781450274/", "date": "2026-08-28"},
+    {"field": "tuitionPerYear.privateBachelor; privateCollege", "publisher": "新浪（媒体汇总，非官方）", "title": "高职起薪反超本科真相（民办本科年均学费1.8万-3万；民办专科部分超两万）", "url": "https://k.sina.cn/article_7879995995_1d5af325b06801oysw.html", "date": "2026-08-23"},
+    {"field": "tuitionPerYear.privateCollege", "publisher": "6617.com（媒体汇总，非官方）", "title": "专科学费一年一般多少钱？公办与民办高职学费对比（民办高职普通类8000-15000，热门12000-20000）", "url": "https://m.6617.com/p_11441640.html", "date": "2026-09-14"},
+    {"field": "tuitionPerYear.masterPublic", "publisher": "财政部、国家发展改革委、教育部", "title": "有关负责人就《关于完善研究生教育投入机制的意见》答问（全日制学术学位硕士学费原则上每生每年不超过8000元）", "url": "https://jkw.mof.gov.cn/zhengcejiedu/201303/t20130301_743905.htm", "date": "2013-03-01"},
+    {"field": "tuitionPerYear.masterPublic", "publisher": "天津工业大学研究生院", "title": "学费标准（全日制学术学位硕士8000元/生·学年）", "url": "https://yjsb.tiangong.edu.cn/xfbz/list.htm", "date": "2026-08"},
+    {"field": "livingCostMonthly.typical", "publisher": "百度百科（引麦可思研究院2025年《在校大学生消费行为研究》）", "title": "大学生生活费（月均1744元；按城市分档参考）", "url": "https://baike.baidu.com/item/%E5%A4%A7%E5%AD%A6%E7%94%9F%E7%94%9F%E6%B4%BB%E8%B4%B9/68858597", "date": "2026-10-17"},
+    {"field": "livingCostMonthly.note", "publisher": "今日头条（2026年全国大学生消费调研转述）", "title": "大学生月均生活费1860元，你家给多少？", "url": "https://m.toutiao.com/article/7706429166664843802/", "date": "2026-11-10"},
+    {"field": "livingCostMonthly.note", "publisher": "高考100（媒体汇总）", "title": "大学生生活费到底一个月多少合适？2026最新标准一览表", "url": "https://www.gk100.com/read_1521711367.htm", "date": "2026-10-19"},
+    {"field": "startingSalary.bachelorMonthly; collegeMonthly; note", "publisher": "百度百科（引麦可思研究院《2026年中国大学生就业报告》）", "title": "2026年中国大学生就业报告（2025届本科6435元、高职4882元）", "url": "https://baike.baidu.com/item/2026%E5%B9%B4%E4%B8%AD%E5%9B%BD%E5%A4%A7%E5%AD%A6%E7%94%9F%E5%B0%B1%E4%B8%9A%E6%8A%A5%E5%91%8A/68611184", "date": "2026-06-11"},
+    {"field": "startingSalary.byMajorCategory", "publisher": "优志愿（数据来源：麦可思-中国2025届大学毕业生培养质量跟踪评价）", "title": "2025届本科月收入排行榜出炉（11大学科门类）", "url": "https://www.youzy.cn/news/article-6abcc06ddb89220001f85384.html", "date": "2026-09-30"},
+    {"field": "startingSalary.byMajorCategory.计算机类", "publisher": "百家号（引麦可思《2026年中国本科生就业报告》）", "title": "2025届计算机类本科毕业生月收入6897元", "url": "https://baijiahao.baidu.com/s?id=1878949906025435923", "date": "2026-10-13"},
+    {"field": "startingSalary.byMajorCategory.机械类", "publisher": "搜狐（优志愿）", "title": "2026年机械类专业现状分析（2025届机械类月收入7026元）", "url": "https://m.sohu.com/a/1081850623_190832/", "date": "2026-09-28"},
+    {"field": "startingSalary.note（职业类、高薪专业）", "publisher": "麦可思研究（红网/湖南日报转载）", "title": "2026年本科生高薪职业类排行出炉（电气/电子7625等；微电子7814等TOP10专业）", "url": "https://m.voc.com.cn/xhn/news/202607/33167375.html", "date": "2026-07-16"},
+    {"field": "startingSalary.byCityTier.一线; 新一线", "publisher": "第一财经（UC转载）", "title": "应届本科生一线城市就业平均月薪8051元，新一线城市6622元；一线/新一线/二三线及以下就业比例15%/26%/59%", "url": "https://mparticle.uc.cn/article_org.html", "date": "2026-08-27"},
+    {"field": "startingSalary.note（硕士，企业端口径）", "publisher": "今日头条（引前程无忧《2026校园招聘白皮书》）", "title": "读研月薪能多多少？2025届真实起薪数据（硕士13749/本科8698/专科6387）", "url": "https://m.toutiao.com/article/7692809559815094799/", "date": "2026-10-06"},
+    {"field": "employmentRate.bachelor", "publisher": "社会科学文献出版社皮书数据库（麦可思研究院《2026年中国本科生就业报告》）", "title": "2026年中国本科生就业报告（2025届本科毕业半年后毕业去向落实率85.1%）", "url": "http://www.pishu.com.cn/skwx_ps/bookdetail?ID=16855060&SiteID=14", "date": "2026-06"},
+    {"field": "employmentRate.college", "publisher": "社会科学文献出版社皮书数据库（麦可思研究院《2026年中国高职生就业报告》）", "title": "2026年中国高职生就业报告（2025届高职毕业半年后毕业去向落实率88.1%）", "url": "https://www.pishu.com.cn/skwx_ps/bookdetail?ID=16871832&SiteID=14", "date": "2026-06"},
+    {"field": "employmentRate.note（2023届）", "publisher": "财新（格隆汇转载，引麦可思2024年就业蓝皮书）", "title": "2023届本科/高职毕业半年后月收入6050/4683元，去向落实率86.4%/88.9%", "url": "https://m.gelonghui.com/live?liveId=1602656&type=chineseMainland", "date": "2024-07-16"},
+    {"field": "collegeToBachelor.rate; note", "publisher": "搜狐教育（汇总教育部统计公报数据）", "title": "全国近7年专升本招生数据（2025年专升本招生90.08万人，专科升学率15.70%）", "url": "https://m.sohu.com/a/1052732651_100198890", "date": "2026-07-21"},
+    {"field": "collegeToBachelor.note（各省录取率）", "publisher": "酷学网（各省考试院数据整理）", "title": "2025-2026各省份专升本录取率整理", "url": "https://www.kuke99.com/news/1229584224661196800", "date": "2026-06-30"},
+    {"field": "studyAbroad", "publisher": "新东方前途出国（商业机构估算）", "title": "出国留学一年费用大概要多少钱？九大热门目的地对照表（2026年11月汇率版）", "url": "https://qiantum.xdf.cn/news/hefei_8098574.shtml", "date": "2026-11-02"},
+    {"field": "studyAbroad.note（英国）", "publisher": "新东方出国考试（商业机构估算）", "title": "英国留学读研一年花多少钱？学费、生活费、2026年政策变化（一年制硕士总花费25万-65万）", "url": "https://goabroad.xdf.cn/202609/15376911.html", "date": "2026-09-08"},
+    {"field": "studyAbroad.note（英美港新澳）", "publisher": "搜狐（商业机构估算）", "title": "英美港新澳留学费用对比，普通家庭怎么选性价比路线", "url": "https://m.sohu.com/a/1104203467_99930557/", "date": "2026-11-20"}
+  ]
+}
